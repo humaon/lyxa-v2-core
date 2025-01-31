@@ -5,9 +5,10 @@ import {ConfigurationOptions, ConfigurationService} from "./libraries/configurat
 import {EnvironmentConfigurationType} from "./libraries/configuration/types/EnvironmentConfigurationType";
 import {LyxaLogger} from "./libraries/logger";
 import {RedisService} from "./libraries/redis";
-import {initEventBus, subscribeToEvent} from "./libraries/event";
-import {SubscriptionRegistry} from "./libraries/event/registry/SubscriptionRegistry";
 import {initGlobalConnection} from "./libraries/mongo";
+import {SecretManagerService} from "./libraries/secrets";
+import {MicroServiceDispatcher} from "./libraries/dispatcher";
+import {TwilioService} from "./libraries/twilio";
 
 export { ConfigurationOptions } from "./libraries/configuration";
 export { EnvironmentConfigurationType } from "./libraries/configuration/types/EnvironmentConfigurationType";
@@ -21,6 +22,8 @@ export async function bootstrapCore(options?: ConfigurationOptions) {
     try {
         await registerLibraries(options);
 
+        getLibraries().getLogger().logger.info("Successfully bootstrapped lyxa-core.");
+
         const gracefulShutdown = async () => {
             getLibraries().getLogger().logger.info('Received shutdown signal, shutting down gracefully...');
         };
@@ -31,10 +34,13 @@ export async function bootstrapCore(options?: ConfigurationOptions) {
             getLibraries().getLogger().logger.error('Uncaught exception, shutting down...', err);
             gracefulShutdown();
         });
+
+        console.log("Created hooks.");
     } catch (e) {
         console.error(e);
     }
 }
+
 export async function registerLibraries(options?: ConfigurationOptions) {
     // Setup configuration.
     const configurationInstance = new ConfigurationService(options);
@@ -44,18 +50,29 @@ export async function registerLibraries(options?: ConfigurationOptions) {
     const redisInstance = new RedisService(configurationInstance.options.redisURL!);
     Container.set(RedisService, redisInstance);
 
+    const secretInstance = new SecretManagerService(configurationInstance, redisInstance);
+    Container.set(SecretManagerService, secretInstance);
+
     const mongoUrl = await getLibraries().getSecretsService()
         .getKey("MONGO_URL");
 
-    await mongoose.connect(mongoUrl!, { dbName: `lyxa-${options!.tenet}` });
+    await mongoose.connect(mongoUrl!, { dbName: `lyxa-${options!.environment}-${options!.tenet}` });
     mongoose.set('debug', getLibraries().getConfigurationService().options.environment == EnvironmentConfigurationType.DEV);
 
-    await initGlobalConnection(mongoUrl!);
+    await initGlobalConnection(mongoUrl!, options!.environment);
 
     const loggerInstance = new LyxaLogger(options!.instanceType!, mongoUrl!);
     Container.set(LyxaLogger, loggerInstance);
 
-    // Load subscriptions.
+    const microserviceDispatcherInstance = new MicroServiceDispatcher(secretInstance);
+    Container.set(MicroServiceDispatcher, microserviceDispatcherInstance);
+
+    const twilioServiceInstance = new TwilioService();
+    Container.set(TwilioService, twilioServiceInstance);
+
+    console.log("Initialized everything");
+
+    /*
     await initEventBus("amqp://localhost");
     const allSubscriptions = SubscriptionRegistry.getAllSubscriptions();
 
@@ -72,8 +89,15 @@ export async function registerLibraries(options?: ConfigurationOptions) {
             return instance[methodName](payload);
         });
     }
+     */
 }
 
 export function getLibraries(): LibraryManager {
     return Container.get(LibraryManager)
 }
+
+bootstrapCore({
+    environment: EnvironmentConfigurationType.DEV,
+    instanceType: "catalogue",
+    tenet: "lb"
+})

@@ -4,10 +4,10 @@ import {AnyParamConstructor, IModelOptions} from "@typegoose/typegoose/lib/types
 
 let globalConnection: Connection | undefined;
 
-export async function initGlobalConnection(uri: string) {
+export async function initGlobalConnection(uri: string, environment: string) {
     if (!globalConnection) {
         globalConnection = createConnection(uri, {
-            dbName: 'lyxa-global',
+            dbName: `lyxa-${environment}-global`,
         });
     }
     return globalConnection;

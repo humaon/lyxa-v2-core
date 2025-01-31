@@ -7,7 +7,7 @@ import {SecretManagerService} from "../secrets";
 export class MicroServiceDispatcher {
     private _secretService!: SecretManagerService;
 
-    public MicroServiceDispatcher(secretService: SecretManagerService) {
+    constructor(secretService: SecretManagerService) {
         this._secretService = secretService;
     }
 
