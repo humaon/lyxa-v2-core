@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 export interface EntityContext extends jwt.JwtPayload {
     id: string,
     type: AuthEntityType,
+    parameters: Record<string, unknown>
 }
 
 export interface LyxaContextParams {

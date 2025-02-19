@@ -4,7 +4,7 @@ import {EntityContext} from "../trpc/context";
 
 export enum AuthEntityType {
     USER = "USER",
-    SHOP = "SHOP",
+    SELLER = "SELLER",
     DELIVERY_BOY = "DELIVERY_BOY",
     CRM = "CRM"
 }
@@ -14,7 +14,7 @@ export enum AuthEntityType {
  * It will fetch the secret for that entity type and create a token.
  */
 export async function signToken(
-    entity: { id: string; type: AuthEntityType },
+    entity: { id: string; type: AuthEntityType, parameters: Record<string, unknown> },
     options?: SignOptions
 ): Promise<string> {
     if (!entity?.type) {
@@ -32,6 +32,7 @@ export async function signToken(
     const payload = {
         id: entity.id,
         type: entity.type,
+        parameters: entity.parameters,
     };
 
     return jwt.sign(payload, secret, options);
