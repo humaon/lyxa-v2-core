@@ -51,7 +51,7 @@ export const FilterSchema = z.object({
   query: MongoQuerySchema.optional(),
   select: z.array(z.string()).optional(),
   populate: z.array(z.string()).optional(),
-});
+}).optional();
 
 /**
  * Infer TypeScript type from Zod schema
