@@ -9,6 +9,7 @@ import {initGlobalConnection} from "./libraries/mongo";
 import {SecretManagerService} from "./libraries/secrets";
 import {MicroServiceDispatcher} from "./libraries/dispatcher";
 import {TwilioService} from "./libraries/twilio";
+import {FirebaseService} from "./libraries/firebase";
 
 export { ConfigurationOptions } from "./libraries/configuration";
 export { EnvironmentConfigurationType } from "./libraries/configuration/types/EnvironmentConfigurationType";
@@ -50,6 +51,7 @@ export async function registerLibraries(options?: ConfigurationOptions) {
     const redisInstance = new RedisService(configurationInstance.options.redisURL!);
     Container.set(RedisService, redisInstance);
 
+    // Setup secret
     const secretInstance = new SecretManagerService(configurationInstance, redisInstance);
     Container.set(SecretManagerService, secretInstance);
 
@@ -61,12 +63,19 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 
     await initGlobalConnection(mongoUrl!, options!.environment);
 
+    // Setup logger
     const loggerInstance = new LyxaLogger(options!.instanceType!, mongoUrl!);
     Container.set(LyxaLogger, loggerInstance);
 
+    // Setup firebase
+    const firebaseInstance = new FirebaseService(configurationInstance!);
+    Container.set(FirebaseService, firebaseInstance);
+
+    // Setup microservice dispatcher
     const microserviceDispatcherInstance = new MicroServiceDispatcher(secretInstance);
     Container.set(MicroServiceDispatcher, microserviceDispatcherInstance);
 
+    // Setup twilio
     const twilioServiceInstance = new TwilioService();
     Container.set(TwilioService, twilioServiceInstance);
 
@@ -95,9 +104,3 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 export function getLibraries(): LibraryManager {
     return Container.get(LibraryManager)
 }
-
-bootstrapCore({
-    environment: EnvironmentConfigurationType.DEV,
-    instanceType: "catalogue",
-    tenet: "lb"
-})

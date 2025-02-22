@@ -5,6 +5,8 @@ import {MicroServiceDispatcher} from "./dispatcher";
 import {SecretManagerService} from "./secrets";
 import {RedisService} from "./redis";
 import {ConfigurationService} from "./configuration";
+import {UploadService} from "./upload";
+import {FirebaseService} from "./firebase";
 
 @Service()
 export class LibraryManager {
@@ -25,5 +27,14 @@ export class LibraryManager {
     }
     public getConfigurationService(): ConfigurationService {
         return Container.get(ConfigurationService);
+    }
+    public getFirebaseService(): FirebaseService {
+        return Container.get(FirebaseService);
+    }
+    public getGlobalUploadService(): UploadService {
+        return new UploadService();
+    }
+    public getTenetUploadService(): UploadService {
+        return new UploadService("lyxa-" + this.getConfigurationService().options.tenet);
     }
 }
