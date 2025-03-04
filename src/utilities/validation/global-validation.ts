@@ -16,24 +16,6 @@ import { mongoose } from "@typegoose/typegoose";
  */
 export class ZodValidation {
   /**
-   * Creates a MongoDB ObjectId validator that validates string input
-   * against MongoDB's ObjectId format.
-   * 
-   * @param errorMessage - Custom error message to display when validation fails
-   * @returns A Zod schema that validates strings as MongoDB ObjectIds
-   * 
-   * @example
-   * ```typescript
-   * const userIdSchema = ZodValidation.objectId("Invalid user ID");
-   * ```
-   */
-  static objectId(errorMessage: string = "Invalid ObjectID format") {
-    return z.string().refine(val => mongoose.Types.ObjectId.isValid(val), {
-      message: errorMessage
-    });
-  }
-
-  /**
    * Creates a union type that accepts both string ObjectId and mongoose ObjectId instance.
    * This is useful when dealing with both raw string IDs and Mongoose ObjectId instances.
    * 
@@ -42,11 +24,11 @@ export class ZodValidation {
    * 
    * @example
    * ```typescript
-   * const idSchema = ZodValidation.objectIdUnion();
+   * const idSchema = ZodValidation.objectId();
    * // Accepts "507f1f77bcf86cd799439011" or new mongoose.Types.ObjectId("507f1f77bcf86cd799439011")
    * ```
    */
-  static objectIdUnion(errorMessage: string = "Invalid ObjectID format") {
+  static objectId(errorMessage: string = "Invalid ObjectID format") {
     return z.union([
       z.string().refine(val => mongoose.Types.ObjectId.isValid(val), {
         message: errorMessage,
@@ -422,7 +404,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
    */
   getEntitySchema() {
     return this.baseSchema.extend({
-      _id: ZodValidation.objectIdUnion(),
+      _id: ZodValidation.objectId(),
     });
   }
 
