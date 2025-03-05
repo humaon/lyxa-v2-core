@@ -2,6 +2,10 @@ import { Connection, createConnection } from 'mongoose';
 import {getDiscriminatorModelForClass, getModelForClass, ReturnModelType} from '@typegoose/typegoose';
 import {AnyParamConstructor, IModelOptions} from "@typegoose/typegoose/lib/types";
 
+import { applySoftDeletePlugin } from './plugins/soft-delete-plugin';
+
+// Apply the soft delete plugin globally before any connections or models
+applySoftDeletePlugin();
 let globalConnection: Connection | undefined;
 
 export async function initGlobalConnection(uri: string, environment: string) {
