@@ -477,33 +477,6 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 }
 
 /**
- * Common address validation schema that can be reused across models.
- * Provides validation for address-related fields.
- *
- * @example
- * ```typescript
- * const userSchema = z.object({
- *   name: z.string(),
- *   address: AddressSchema
- * });
- * ```
- */
-export const AddressSchema = z.object({
-	address: z.string().optional(),
-	addressDescription: z.string().optional(),
-	locationType: z.enum(['Point', 'Polygon']).default('Point'),
-	coordinates: z.tuple([z.number(), z.number()]),
-	latitude: z.number().optional(),
-	longitude: z.number().optional(),
-	country: z.string().optional(),
-	state: z.string().optional(),
-	city: z.string().optional(),
-	postCode: z.string().optional(),
-	note: z.string().optional(),
-	placeId: z.string().optional(),
-});
-
-/**
  * Type helper for creating DTO types from creation schemas.
  * Used to derive the type for creating new entities.
  *
