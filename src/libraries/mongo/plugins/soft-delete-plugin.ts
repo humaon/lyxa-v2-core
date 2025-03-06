@@ -121,8 +121,10 @@ export class SoftDelete {
    * @param schema Schema to add methods to
    */
   private static addStaticMethods(schema: Schema): void {
-    schema.statics.softDelete = function(id: string) {
-      return this.updateOne({ _id: id }, { deletedAt: new Date() });
+    schema.statics.softDelete = async function(id: string) {
+     
+      const result = await this.updateOne({ _id: id }, { deletedAt: new Date() });
+      return result.modifiedCount > 0;
     };
 
     schema.statics.softDeleteMany = function(filter = {}) {
