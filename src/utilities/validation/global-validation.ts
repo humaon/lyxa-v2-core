@@ -29,12 +29,18 @@ export class ZodValidation {
 	 * ```
 	 */
 	static objectId(field: string = 'Field') {
-		return z.union([
-			z.string().refine(val => mongoose.Types.ObjectId.isValid(val), {
-				message: `Invalid ${field} ObjectID format`,
-			}),
-			z.instanceof(mongoose.Types.ObjectId).transform(val => val.toString()),
-		]);
+		return z.union(
+			[
+				z
+					.string({ required_error: `${field} is required` })
+					.refine(val => mongoose.Types.ObjectId.isValid(val), {
+						message: `${field} must be a valid ObjectID`,
+					})
+					.transform(val => new mongoose.Types.ObjectId(val)),
+				z.instanceof(mongoose.Types.ObjectId, { message: `${field} must be a valid ObjectID` }),
+			],
+			{ message: `${field} is required` }
+		);
 	}
 
 	/**
@@ -63,7 +69,9 @@ export class ZodValidation {
 	 * The number is also trimmed to remove leading/trailing whitespace.
 	 *
 	 * @param field - The name of the field to be included in the error message
-	 * @param minLength - Minimum required length (default: 1)
+	 * @param min - Minimum number (optional)
+	 * @param max - MAximum number (optional)
+	 * @param options - options (optional)
 	 * @returns A Zod schema that validates numbers with minimum length
 	 *
 	 * @example
@@ -71,14 +79,49 @@ export class ZodValidation {
 	 * const nameSchema = ZodValidation.Number("Price");
 	 * ```
 	 */
-	static number(field: string = 'Field', minLength?: number) {
-		const numberSchema = z.number({
+	static number(
+		field: string = 'Field',
+		min?: number,
+		max?: number,
+		options?: {
+			isInt?: boolean;
+			isPositive?: boolean;
+			isNonpositive?: boolean;
+			isNegative?: boolean;
+			isNonnegative?: boolean;
+		}
+	) {
+		let schema = z.number({
 			required_error: `${field} is required`,
 			invalid_type_error: `${field} must be a number`,
 		});
-		return minLength !== undefined
-			? numberSchema.min(minLength, `${field} value must be greater than or equal to ${minLength}`)
-			: numberSchema;
+	
+		// Range validation
+		if (min !== undefined) {
+			schema = schema.gte(min, { message: `${field} must be at least ${min}` });
+		}
+		if (max !== undefined) {
+			schema = schema.lte(max, { message: `${field} must be at most ${max}` });
+		}
+	
+		// Option validation
+		if (options?.isInt) {
+			schema = schema.int({ message: `${field} must be an integer` });
+		}
+		if (options?.isPositive) {
+			schema = schema.positive({ message: `${field} must be positive` });
+		}
+		if (options?.isNonpositive) {
+			schema = schema.nonpositive({ message: `${field} must be non-positive` });
+		}
+		if (options?.isNegative) {
+			schema = schema.negative({ message: `${field} must be negative` });
+		}
+		if (options?.isNonnegative) {
+			schema = schema.nonnegative({ message: `${field} must be non-negative` });
+		}
+	
+		return schema;
 	}
 
 	/**
@@ -86,7 +129,9 @@ export class ZodValidation {
 	 * The string is also trimmed to remove leading/trailing whitespace.
 	 *
 	 * @param field - The name of the field to be included in the error message
-	 * @param minLength - Minimum required length (default: 1)
+	 * @param minLength - Minimum required length (optional)
+	 * @param maxLength - Maximum required length (optional)
+	 * @param regex - Regular erpression (optional) 
 	 * @returns A Zod schema that validates strings with minimum length
 	 *
 	 * @example
@@ -94,14 +139,28 @@ export class ZodValidation {
 	 * const nameSchema = ZodValidation.String("Name");
 	 * ```
 	 */
-	static string(field: string = 'Field', minLength?: number) {
-		const stringSchema = z
-			.string({ required_error: `${field} is required`, invalid_type_error: `${field} must be a string` })
-			.trim();
-
-		return minLength !== undefined
-			? stringSchema.min(minLength, `${field} value length must be greater than or equal to ${minLength}`)
-			: stringSchema;
+	static string(
+		field: string = 'Field',
+		minLength?: number,
+		maxLength?: number,
+		regex?: { pattern: RegExp; message: string }
+	) {
+		let schema = z.string({
+			required_error: `${field} is required`,
+			invalid_type_error: `${field} must be a string`,
+		});
+	
+		if (minLength !== undefined) {
+			schema = schema.min(minLength, `${field} value length must be greater than or equal to ${minLength}`);
+		}
+		if (maxLength !== undefined) {
+			schema = schema.max(maxLength, `${field} value length must be less than or equal to ${maxLength}`);
+		}
+		if (regex !== undefined) {
+			schema = schema.regex(regex.pattern, regex.message);
+		}
+	
+		return schema;
 	}
 
 	/**
@@ -177,6 +236,8 @@ export class ZodValidation {
 	 * Creates a date validation.
 	 * Validates that the input is a JavaScript Date object.
 	 *@param field - The name of the field to be included in the error message
+	 *@param minDate - Minimum required date (optional)
+	 *@param maxDate - Maximum required date (optional)
 	 * @returns A Zod schema that validates Date objects
 	 *
 	 * @example
@@ -184,11 +245,20 @@ export class ZodValidation {
 	 * const createdAtSchema = ZodValidation.date();
 	 * ```
 	 */
-	static date(field: string = 'Field') {
-		return z.date({
+	static date(field: string = 'Field', minDate?: Date, maxDate?: Date) {
+		let schema = z.date({
 			required_error: `${field} is required`,
-			invalid_type_error: `${field} must be a date`,
+			invalid_type_error: `${field} must be a valid date`,
 		});
+	
+		if (minDate !== undefined) {
+			schema = schema.min(minDate, `${field} must be on or after ${minDate.toISOString()}`);
+		}
+		if (maxDate !== undefined) {
+			schema = schema.max(maxDate, `${field} must be on or before ${maxDate.toISOString()}`);
+		}
+	
+		return schema;
 	}
 
 	/**
@@ -216,6 +286,7 @@ export class ZodValidation {
 	 * @param schema - The schema for validating array items
 	 * @param field - The name of the field to be included in the error message
 	 * @param minItems - Minimum number of items required (optional)
+	 * @param maxItems - Maximum number of items required (optional)
 	 * @returns A Zod schema that validates arrays
 	 *
 	 * @example
@@ -223,9 +294,25 @@ export class ZodValidation {
 	 * const tagsSchema = ZodValidation.array(z.string(), "At least one tag required", 1);
 	 * ```
 	 */
-	static array<T extends z.ZodTypeAny>(schema: T, field: string = 'Array', minItems?: number) {
-		const arraySchema = z.array(schema);
-		return minItems !== undefined ? arraySchema.min(minItems, `${field} cannot be empty`) : arraySchema;
+	static array<T extends z.ZodTypeAny>(
+		schema: T,
+		field: string = 'Array',
+		minItems?: number,
+		maxItems?: number
+	) {
+		let arraySchema = z.array(schema, { required_error: `${field} is required` });
+	
+		if (minItems === 1) {
+			arraySchema = arraySchema.min(1, `${field} cannot be empty`);
+		}
+		if (minItems !== undefined && minItems !== 1) {
+			arraySchema = arraySchema.min(minItems, `${field} must have at least ${minItems} items`);
+		}
+		if (maxItems !== undefined) {
+			arraySchema = arraySchema.max(maxItems, `${field} must have at most ${maxItems} items`);
+		}
+	
+		return arraySchema;
 	}
 
 	/**
