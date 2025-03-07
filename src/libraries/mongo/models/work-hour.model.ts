@@ -39,7 +39,7 @@ export class HolidayHour {
   public closingHour?: StartEndTime;
 }
 
-export class WrokHourSetting {
+export class WorkHourSetting {
   @prop({ type: () => [NormalHour], default: [] })
   public normalHours?: NormalHour[];
 

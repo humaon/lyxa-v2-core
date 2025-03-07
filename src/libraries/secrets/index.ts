@@ -29,6 +29,8 @@ export class SecretManagerService {
     public async getKey(key: string): Promise<string | undefined> {
         const environmentTransformedKey = this._configurationService.options.environment + "_" + key;
 
+        console.log("Attempting to fetch the following secret key: " + environmentTransformedKey);
+
         try {
             const data = await this._redisManager.getCachedObjectByGroup<string>(this._configurationService.options.environment + "_KEYS", key)
 
