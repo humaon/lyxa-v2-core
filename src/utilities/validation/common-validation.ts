@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ZodValidation } from "./global-validation";
 
 /**
  * Define allowed MongoDB sort orders
@@ -94,3 +95,22 @@ export const AddressSchema = z.object({
   note: z.string().optional(),
   placeId: z.string().optional(),
 });
+
+
+/**
+ * Common duration validation schema that can be reused across models.
+ * Provides validation for duration fields.
+ *
+ * @example
+ * ```typescript
+ * const subscriptionSchema = z.object({
+ *   fee: z.number(),
+ *   duration: DurationSchema
+ * });
+ * ```
+ */
+
+export const DurationSchema = z.object({
+  start: z.union([ZodValidation.dateString('Start'), ZodValidation.date('Start')]),
+  end: z.union([ZodValidation.dateString('End'), ZodValidation.date('End')]).optional()
+})
