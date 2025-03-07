@@ -2,7 +2,7 @@ import { getModelForClass, index, modelOptions, mongoose, prop, ReturnModelType 
 
 
 export class Duration {
-	@prop({ type: Date, default: new Date(), required: true })
+	@prop({ required: true, type: Date, default: new Date() })
 	public start!: Date;
 
 	@prop({ type: Date })
