@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { mongoose } from '@typegoose/typegoose';
+import { z } from "zod";
+import { mongoose } from "@typegoose/typegoose";
 
 /**
  * Enhanced validation utilities for creating robust Zod schemas.
@@ -15,351 +15,366 @@ import { mongoose } from '@typegoose/typegoose';
  * ```
  */
 export class ZodValidation {
-	/**
-	 * Creates a union type that accepts both string ObjectId and mongoose ObjectId instance.
-	 * This is useful when dealing with both raw string IDs and Mongoose ObjectId instances.
-	 *
-	 * @param field - The name of the field to be included in the error message
-	 * @returns A Zod union schema that accepts both string and ObjectId
-	 *
-	 * @example
-	 * ```typescript
-	 * const idSchema = ZodValidation.objectIdUnion();
-	 * // Accepts "507f1f77bcf86cd799439011" or new mongoose.Types.ObjectId("507f1f77bcf86cd799439011")
-	 * ```
-	 */
-	static objectId(field: string = 'Field') {
-		return z.union(
-			[
-				z
-					.string({ required_error: `${field} is required` })
-					.refine(val => mongoose.Types.ObjectId.isValid(val), {
-						message: `${field} must be a valid ObjectID`,
-					})
-					.transform(val => new mongoose.Types.ObjectId(val)),
-				z.instanceof(mongoose.Types.ObjectId, { message: `${field} must be a valid ObjectID` }),
-			],
-			{ message: `${field} is required` }
-		);
-	}
+  /**
+   * Creates a union type that accepts both string ObjectId and mongoose ObjectId instance.
+   * This is useful when dealing with both raw string IDs and Mongoose ObjectId instances.
+   *
+   * @param field - The name of the field to be included in the error message
+   * @returns A Zod union schema that accepts both string and ObjectId
+   *
+   * @example
+   * ```typescript
+   * const idSchema = ZodValidation.objectIdUnion();
+   * // Accepts "507f1f77bcf86cd799439011" or new mongoose.Types.ObjectId("507f1f77bcf86cd799439011")
+   * ```
+   */
+  static objectId(field: string = "Field") {
+    return z.union(
+      [
+        z
+          .string({ required_error: `${field} is required` })
+          .refine((val) => mongoose.Types.ObjectId.isValid(val), {
+            message: `${field} must be a valid ObjectID`
+          })
+          .transform((val) => new mongoose.Types.ObjectId(val)),
+        z.instanceof(mongoose.Types.ObjectId, {
+          message: `${field} must be a valid ObjectID`
+        })
+      ],
+      { message: `${field} is required` }
+    );
+  }
 
-	/**
-	 * Creates an enum validation with custom error message.
-	 * This validates that a value is one of the values defined in the enum.
-	 *
-	 * @template T - Type of the enum
-	 * @param enumObj - The enum object to validate against
-	 * @param field - The name of the field to be included in the error message
-	 * @returns A Zod schema that validates against the provided enum
-	 *
-	 * @example
-	 * ```typescript
-	 * enum UserRole { ADMIN = "admin", USER = "user" }
-	 * const roleSchema = ZodValidation.enumType(UserRole, "Invalid user role");
-	 * ```
-	 */
-	static enumType<T extends z.EnumLike>(enumObj: T, field: string = 'Field') {
-		return z.nativeEnum(enumObj, {
-			message: `${field} must be one of: ${Object.values(enumObj).join(', ')}`,
-		});
-	}
+  /**
+   * Creates an enum validation with custom error message.
+   * This validates that a value is one of the values defined in the enum.
+   *
+   * @template T - Type of the enum
+   * @param enumObj - The enum object to validate against
+   * @param field - The name of the field to be included in the error message
+   * @returns A Zod schema that validates against the provided enum
+   *
+   * @example
+   * ```typescript
+   * enum UserRole { ADMIN = "admin", USER = "user" }
+   * const roleSchema = ZodValidation.enumType(UserRole, "Invalid user role");
+   * ```
+   */
+  static enumType<T extends z.EnumLike>(enumObj: T, field: string = "Field") {
+    return z.nativeEnum(enumObj, {
+      message: `${field} must be one of: ${Object.values(enumObj).join(", ")}`
+    });
+  }
 
-	/**
-	 * Creates a required number validation with a minimum length.
-	 * The number is also trimmed to remove leading/trailing whitespace.
-	 *
-	 * @param field - The name of the field to be included in the error message
-	 * @param min - Minimum number (optional)
-	 * @param max - MAximum number (optional)
-	 * @param options - options (optional)
-	 * @returns A Zod schema that validates numbers with minimum length
-	 *
-	 * @example
-	 * ```typescript
-	 * const nameSchema = ZodValidation.Number("Price");
-	 * ```
-	 */
-	static number(
-		field: string = 'Field',
-		min?: number,
-		max?: number,
-		options?: {
-			isInt?: boolean;
-			isPositive?: boolean;
-			isNonpositive?: boolean;
-			isNegative?: boolean;
-			isNonnegative?: boolean;
-		}
-	) {
-		let schema = z.number({
-			required_error: `${field} is required`,
-			invalid_type_error: `${field} must be a number`,
-		});
-	
-		// Range validation
-		if (min !== undefined) {
-			schema = schema.gte(min, { message: `${field} must be at least ${min}` });
-		}
-		if (max !== undefined) {
-			schema = schema.lte(max, { message: `${field} must be at most ${max}` });
-		}
-	
-		// Option validation
-		if (options?.isInt) {
-			schema = schema.int({ message: `${field} must be an integer` });
-		}
-		if (options?.isPositive) {
-			schema = schema.positive({ message: `${field} must be positive` });
-		}
-		if (options?.isNonpositive) {
-			schema = schema.nonpositive({ message: `${field} must be non-positive` });
-		}
-		if (options?.isNegative) {
-			schema = schema.negative({ message: `${field} must be negative` });
-		}
-		if (options?.isNonnegative) {
-			schema = schema.nonnegative({ message: `${field} must be non-negative` });
-		}
-	
-		return schema;
-	}
+  /**
+   * Creates a required number validation with a minimum length.
+   * The number is also trimmed to remove leading/trailing whitespace.
+   *
+   * @param field - The name of the field to be included in the error message
+   * @param min - Minimum number (optional)
+   * @param max - MAximum number (optional)
+   * @param options - options (optional)
+   * @returns A Zod schema that validates numbers with minimum length
+   *
+   * @example
+   * ```typescript
+   * const nameSchema = ZodValidation.Number("Price");
+   * ```
+   */
+  static number(
+    field: string = "Field",
+    min?: number,
+    max?: number,
+    options?: {
+      isInt?: boolean;
+      isPositive?: boolean;
+      isNonpositive?: boolean;
+      isNegative?: boolean;
+      isNonnegative?: boolean;
+    }
+  ) {
+    let schema = z.number({
+      required_error: `${field} is required`,
+      invalid_type_error: `${field} must be a number`
+    });
 
-	/**
-	 * Creates a required string validation with a minimum length.
-	 * The string is also trimmed to remove leading/trailing whitespace.
-	 *
-	 * @param field - The name of the field to be included in the error message
-	 * @param minLength - Minimum required length (optional)
-	 * @param maxLength - Maximum required length (optional)
-	 * @param regex - Regular erpression (optional) 
-	 * @returns A Zod schema that validates strings with minimum length
-	 *
-	 * @example
-	 * ```typescript
-	 * const nameSchema = ZodValidation.String("Name");
-	 * ```
-	 */
-	static string(
-		field: string = 'Field',
-		minLength?: number,
-		maxLength?: number,
-		regex?: { pattern: RegExp; message: string }
-	) {
-		let schema = z.string({
-			required_error: `${field} is required`,
-			invalid_type_error: `${field} must be a string`,
-		});
-	
-		if (minLength !== undefined) {
-			schema = schema.min(minLength, `${field} value length must be greater than or equal to ${minLength}`);
-		}
-		if (maxLength !== undefined) {
-			schema = schema.max(maxLength, `${field} value length must be less than or equal to ${maxLength}`);
-		}
-		if (regex !== undefined) {
-			schema = schema.regex(regex.pattern, regex.message);
-		}
-	
-		return schema;
-	}
+    // Range validation
+    if (min !== undefined) {
+      schema = schema.gte(min, { message: `${field} must be at least ${min}` });
+    }
+    if (max !== undefined) {
+      schema = schema.lte(max, { message: `${field} must be at most ${max}` });
+    }
 
-	/**
-	 * Creates an email validation.
-	 * Validates that the string is a valid email address format.
-	 *
-	 * @param field - The name of the field to be included in the error message
-	 * @returns A Zod schema that validates email addresses
-	 *
-	 * @example
-	 * ```typescript
-	 * const emailSchema = ZodValidation.email("Please enter a valid email");
-	 * ```
-	 */
-	static email(field: string = 'Field') {
-		return z
-			.string({ required_error: `${field} is required` })
-			.email(`${field} must be a valid email address`);
-	}
+    // Option validation
+    if (options?.isInt) {
+      schema = schema.int({ message: `${field} must be an integer` });
+    }
+    if (options?.isPositive) {
+      schema = schema.positive({ message: `${field} must be positive` });
+    }
+    if (options?.isNonpositive) {
+      schema = schema.nonpositive({ message: `${field} must be non-positive` });
+    }
+    if (options?.isNegative) {
+      schema = schema.negative({ message: `${field} must be negative` });
+    }
+    if (options?.isNonnegative) {
+      schema = schema.nonnegative({ message: `${field} must be non-negative` });
+    }
 
-	/**
-	 * Creates a URL validation.
-	 * Validates that the string is a valid URL format.
-	 *
-	 * @param field - The name of the field to be included in the error message
-	 * @returns A Zod schema that validates URLs
-	 *
-	 * @example
-	 * ```typescript
-	 * const websiteSchema = ZodValidation.url("Please enter a valid URL");
-	 * ```
-	 */
-	static url(field: string = 'Field') {
-		return z.string({ required_error: `${field} is required` }).url(`${field} must be a valid URL`);
-	}
+    return schema;
+  }
 
-	/**
-	 * Creates a phone number validation schema using a regex pattern for global phone numbers.
-	 *
-	 * @param field - The name of the field to be included in the error message
-	 * @returns A Zod schema that validates phone numbers
-	 *
-	 * @example
-	 * ```typescript
-	 * const phoneSchema = ZodValidation.phoneNumber("Phone number");
-	 * ```
-	 */
-	static phoneNumber(field: string = 'Field') {
-		return z
-			.string({ required_error: `${field} is required` })
-			.regex(/^[+]{1}(?:[0-9\-\\(\\)\\/.]\s?){6,15}[0-9]{1}$/, `${field} must be a valid phone number`);
-	}
+  /**
+   * Creates a required string validation with a minimum length.
+   * The string is also trimmed to remove leading/trailing whitespace.
+   *
+   * @param field - The name of the field to be included in the error message
+   * @param minLength - Minimum required length (optional)
+   * @param maxLength - Maximum required length (optional)
+   * @param regex - Regular erpression (optional)
+   * @returns A Zod schema that validates strings with minimum length
+   *
+   * @example
+   * ```typescript
+   * const nameSchema = ZodValidation.String("Name");
+   * ```
+   */
+  static string(
+    field: string = "Field",
+    minLength?: number,
+    maxLength?: number,
+    regex?: { pattern: RegExp; message: string }
+  ) {
+    let schema = z.string({
+      required_error: `${field} is required`,
+      invalid_type_error: `${field} must be a string`
+    });
 
-	/**
-	 * Creates a date string validation that ensures the input is a valid date.
-	 * Validates that the string can be parsed as a valid date.
-	 *
-	 * @param field - The name of the field to be included in the error message
-	 * @returns A Zod schema that validates date strings
-	 *
-	 * @example
-	 * ```typescript
-	 * const birthDateSchema = ZodValidation.dateString("Please enter a valid date");
-	 * ```
-	 */
-	static dateString(field: string = 'Field') {
-		return z.string({ required_error: `${field} is required` }).refine(val => !isNaN(Date.parse(val)), {
-			message: `${field} must be a valid date format`,
-		});
-	}
+    if (minLength !== undefined) {
+      schema = schema.min(
+        minLength,
+        `${field} value length must be greater than or equal to ${minLength}`
+      );
+    }
+    if (maxLength !== undefined) {
+      schema = schema.max(
+        maxLength,
+        `${field} value length must be less than or equal to ${maxLength}`
+      );
+    }
+    if (regex !== undefined) {
+      schema = schema.regex(regex.pattern, regex.message);
+    }
 
-	/**
-	 * Creates a date validation.
-	 * Validates that the input is a JavaScript Date object.
-	 *@param field - The name of the field to be included in the error message
-	 *@param minDate - Minimum required date (optional)
-	 *@param maxDate - Maximum required date (optional)
-	 * @returns A Zod schema that validates Date objects
-	 *
-	 * @example
-	 * ```typescript
-	 * const createdAtSchema = ZodValidation.date();
-	 * ```
-	 */
-	static date(field: string = 'Field', minDate?: Date, maxDate?: Date) {
-		let schema = z.date({
-			required_error: `${field} is required`,
-			invalid_type_error: `${field} must be a valid date`,
-		});
-	
-		if (minDate !== undefined) {
-			schema = schema.min(minDate, `${field} must be on or after ${minDate.toISOString()}`);
-		}
-		if (maxDate !== undefined) {
-			schema = schema.max(maxDate, `${field} must be on or before ${maxDate.toISOString()}`);
-		}
-	
-		return schema;
-	}
+    return schema;
+  }
 
-	/**
-	 * Creates a boolean validation with an optional default value.
-	 *
-	 * @param field - The name of the field to be included in the error message
-	 * @returns A Zod schema that validates booleans
-	 *
-	 * @example
-	 * ```typescript
-	 * const isActiveSchema = ZodValidation.boolean(true); // Defaults to true
-	 * ```
-	 */
-	static boolean(field: string = 'Field') {
-		return z.boolean({
-			required_error: `${field} is required`,
-			invalid_type_error: `${field} must be a boolean`,
-		});
-	}
+  /**
+   * Creates an email validation.
+   * Validates that the string is a valid email address format.
+   *
+   * @param field - The name of the field to be included in the error message
+   * @returns A Zod schema that validates email addresses
+   *
+   * @example
+   * ```typescript
+   * const emailSchema = ZodValidation.email("Please enter a valid email");
+   * ```
+   */
+  static email(field: string = "Field") {
+    return z
+      .string({ required_error: `${field} is required` })
+      .email(`${field} must be a valid email address`);
+  }
 
-	/**
-	 * Creates an array validation with optional minimum items constraint.
-	 *
-	 * @template T - Type of the schema for array items
-	 * @param schema - The schema for validating array items
-	 * @param field - The name of the field to be included in the error message
-	 * @param minItems - Minimum number of items required (optional)
-	 * @param maxItems - Maximum number of items required (optional)
-	 * @returns A Zod schema that validates arrays
-	 *
-	 * @example
-	 * ```typescript
-	 * const tagsSchema = ZodValidation.array(z.string(), "At least one tag required", 1);
-	 * ```
-	 */
-	static array<T extends z.ZodTypeAny>(
-		schema: T,
-		field: string = 'Array',
-		minItems?: number,
-		maxItems?: number
-	) {
-		let arraySchema = z.array(schema, { required_error: `${field} is required` });
-	
-		if (minItems === 1) {
-			arraySchema = arraySchema.min(1, `${field} cannot be empty`);
-		}
-		if (minItems !== undefined && minItems !== 1) {
-			arraySchema = arraySchema.min(minItems, `${field} must have at least ${minItems} items`);
-		}
-		if (maxItems !== undefined) {
-			arraySchema = arraySchema.max(maxItems, `${field} must have at most ${maxItems} items`);
-		}
-	
-		return arraySchema;
-	}
+  /**
+   * Creates a URL validation.
+   * Validates that the string is a valid URL format.
+   *
+   * @param field - The name of the field to be included in the error message
+   * @returns A Zod schema that validates URLs
+   *
+   * @example
+   * ```typescript
+   * const websiteSchema = ZodValidation.url("Please enter a valid URL");
+   * ```
+   */
+  static url(field: string = "Field") {
+    return z
+      .string({ required_error: `${field} is required` })
+      .url(`${field} must be a valid URL`);
+  }
 
-	/**
-	 * Standard timestamp fields for entities.
-	 * Includes createdAt, updatedAt, and deletedAt fields.
-	 *
-	 * @returns An object containing timestamp field schemas
-	 *
-	 * @example
-	 * ```typescript
-	 * const userSchema = z.object({
-	 *   name: z.string(),
-	 *   ...ZodValidation.timestamps()
-	 * });
-	 * ```
-	 */
-	static timestamps() {
-		return {
-			createdAt: z.date().nullable().optional(),
-			updatedAt: z.date().nullable().optional(),
-			deletedAt: z.date().nullable().optional(),
-		};
-	}
+  /**
+   * Creates a phone number validation schema using a regex pattern for global phone numbers.
+   *
+   * @param field - The name of the field to be included in the error message
+   * @returns A Zod schema that validates phone numbers
+   *
+   * @example
+   * ```typescript
+   * const phoneSchema = ZodValidation.phoneNumber("Phone number");
+   * ```
+   */
+  static phoneNumber(field: string = "Field") {
+    return z
+      .string({ required_error: `${field} is required` })
+      .regex(
+        /^[+]{1}(?:[0-9\-\\(\\)\\/.]\s?){6,15}[0-9]{1}$/,
+        `${field} must be a valid phone number`
+      );
+  }
 
-	/**
-	 * Common fields for tracking model metadata.
-	 * Includes timestamps and user tracking fields (createdBy, updatedBy, deletedBy).
-	 *
-	 * @returns An object containing tracking field schemas
-	 *
-	 * @example
-	 * ```typescript
-	 * const postSchema = z.object({
-	 *   title: z.string(),
-	 *   content: z.string(),
-	 *   ...ZodValidation.trackingFields()
-	 * });
-	 * ```
-	 */
-	static trackingFields() {
-		return {
-			createdBy: ZodValidation.objectId().optional(),
-			updatedBy: ZodValidation.objectId().optional(),
-			deletedBy: ZodValidation.objectId().optional(),
-			...ZodValidation.timestamps(),
-		};
-	}
+  /**
+   * Creates a date validation.
+   * Validates that the input is a JavaScript Date object.
+   *@param field - The name of the field to be included in the error message
+   *@param minDate - Minimum required date (optional)
+   *@param maxDate - Maximum required date (optional)
+   * @returns A Zod schema that validates Date objects
+   *
+   * @example
+   * ```typescript
+   * const createdAtSchema = ZodValidation.date();
+   * ```
+   */
+  static date(field: string = "Field", minDate?: Date, maxDate?: Date) {
+    return z
+      .union(
+        [
+          z
+            .string({ required_error: `${field} is required` })
+            .refine((val) => {
+              const date = new Date(val);
+              return !isNaN(date.getTime());
+            }, `${field} must be a valid date`)
+            .transform((val) => new Date(val)),
+          z.date({
+            required_error: `${field} is required`,
+            invalid_type_error: `${field} must be a valid date`
+          })
+        ],
+        { message: `${field} is required` }
+      )
+      .refine(
+        (val) => minDate === undefined || val >= minDate,
+        `${field} must be on or after ${minDate?.toISOString()}`
+      )
+      .refine(
+        (val) => maxDate === undefined || val <= maxDate,
+        `${field} must be on or before ${maxDate?.toISOString()}`
+      );
+  }
+
+  /**
+   * Creates a boolean validation with an optional default value.
+   *
+   * @param field - The name of the field to be included in the error message
+   * @returns A Zod schema that validates booleans
+   *
+   * @example
+   * ```typescript
+   * const isActiveSchema = ZodValidation.boolean(true); // Defaults to true
+   * ```
+   */
+  static boolean(field: string = "Field") {
+    return z.boolean({
+      required_error: `${field} is required`,
+      invalid_type_error: `${field} must be a boolean`
+    });
+  }
+
+  /**
+   * Creates an array validation with optional minimum items constraint.
+   *
+   * @template T - Type of the schema for array items
+   * @param schema - The schema for validating array items
+   * @param field - The name of the field to be included in the error message
+   * @param minItems - Minimum number of items required (optional)
+   * @param maxItems - Maximum number of items required (optional)
+   * @returns A Zod schema that validates arrays
+   *
+   * @example
+   * ```typescript
+   * const tagsSchema = ZodValidation.array(z.string(), "At least one tag required", 1);
+   * ```
+   */
+  static array<T extends z.ZodTypeAny>(
+    schema: T,
+    field: string = "Array",
+    minItems?: number,
+    maxItems?: number
+  ) {
+    let arraySchema = z.array(schema, {
+      required_error: `${field} is required`
+    });
+
+    if (minItems === 1) {
+      arraySchema = arraySchema.min(1, `${field} cannot be empty`);
+    }
+    if (minItems !== undefined && minItems !== 1) {
+      arraySchema = arraySchema.min(
+        minItems,
+        `${field} must have at least ${minItems} items`
+      );
+    }
+    if (maxItems !== undefined) {
+      arraySchema = arraySchema.max(
+        maxItems,
+        `${field} must have at most ${maxItems} items`
+      );
+    }
+
+    return arraySchema;
+  }
+
+  /**
+   * Standard timestamp fields for entities.
+   * Includes createdAt, updatedAt, and deletedAt fields.
+   *
+   * @returns An object containing timestamp field schemas
+   *
+   * @example
+   * ```typescript
+   * const userSchema = z.object({
+   *   name: z.string(),
+   *   ...ZodValidation.timestamps()
+   * });
+   * ```
+   */
+  static timestamps() {
+    return {
+      createdAt: z.date().nullable().optional(),
+      updatedAt: z.date().nullable().optional(),
+      deletedAt: z.date().nullable().optional()
+    };
+  }
+
+  /**
+   * Common fields for tracking model metadata.
+   * Includes timestamps and user tracking fields (createdBy, updatedBy, deletedBy).
+   *
+   * @returns An object containing tracking field schemas
+   *
+   * @example
+   * ```typescript
+   * const postSchema = z.object({
+   *   title: z.string(),
+   *   content: z.string(),
+   *   ...ZodValidation.trackingFields()
+   * });
+   * ```
+   */
+  static trackingFields() {
+    return {
+      createdBy: ZodValidation.objectId().optional(),
+      updatedBy: ZodValidation.objectId().optional(),
+      deletedBy: ZodValidation.objectId().optional(),
+      ...ZodValidation.timestamps()
+    };
+  }
 }
 
 /**
@@ -376,11 +391,11 @@ export class ZodValidation {
  * ```
  */
 export type ExcludeFromUpdate = {
-	createdAt?: true;
-	updatedAt?: true;
-	deletedAt?: true;
-	createdBy?: true;
-	_id?: true;
+  createdAt?: true;
+  updatedAt?: true;
+  deletedAt?: true;
+  createdBy?: true;
+  _id?: true;
 } & Record<string, true>;
 
 /**
@@ -400,167 +415,167 @@ export type ExcludeFromUpdate = {
  * ```
  */
 export class SchemaBuilder<T extends z.ZodRawShape> {
-	private baseSchema: z.ZodObject<T>;
+  private baseSchema: z.ZodObject<T>;
 
-	/**
-	 * Create a new schema builder
-	 *
-	 * @param baseFields - The base fields for the schema
-	 * @param includeTimestamps - Whether to include timestamp fields (default: true)
-	 * @param includeTracking - Whether to include tracking fields (createdBy, etc.) (default: false)
-	 *
-	 * @example
-	 * ```typescript
-	 * const userFields = {
-	 *   name: ZodValidation.requiredString(),
-	 *   email: ZodValidation.email()
-	 * };
-	 *
-	 * // With timestamps
-	 * const builder1 = new SchemaBuilder(userFields);
-	 *
-	 * // Without timestamps
-	 * const builder2 = new SchemaBuilder(userFields, false);
-	 *
-	 * // With tracking fields
-	 * const builder3 = new SchemaBuilder(userFields, true, true);
-	 * ```
-	 */
-	constructor(
-		baseFields: T,
-		private includeTimestamps: boolean = true,
-		private includeTracking: boolean = false
-	) {
-		if (includeTracking) {
-			this.baseSchema = z.object({
-				...baseFields,
-				...ZodValidation.trackingFields(),
-			});
-		} else if (includeTimestamps) {
-			this.baseSchema = z.object({
-				...baseFields,
-				...ZodValidation.timestamps(),
-			});
-		} else {
-			this.baseSchema = z.object(baseFields);
-		}
-	}
+  /**
+   * Create a new schema builder
+   *
+   * @param baseFields - The base fields for the schema
+   * @param includeTimestamps - Whether to include timestamp fields (default: true)
+   * @param includeTracking - Whether to include tracking fields (createdBy, etc.) (default: false)
+   *
+   * @example
+   * ```typescript
+   * const userFields = {
+   *   name: ZodValidation.requiredString(),
+   *   email: ZodValidation.email()
+   * };
+   *
+   * // With timestamps
+   * const builder1 = new SchemaBuilder(userFields);
+   *
+   * // Without timestamps
+   * const builder2 = new SchemaBuilder(userFields, false);
+   *
+   * // With tracking fields
+   * const builder3 = new SchemaBuilder(userFields, true, true);
+   * ```
+   */
+  constructor(
+    baseFields: T,
+    private includeTimestamps: boolean = true,
+    private includeTracking: boolean = false
+  ) {
+    if (includeTracking) {
+      this.baseSchema = z.object({
+        ...baseFields,
+        ...ZodValidation.trackingFields()
+      });
+    } else if (includeTimestamps) {
+      this.baseSchema = z.object({
+        ...baseFields,
+        ...ZodValidation.timestamps()
+      });
+    } else {
+      this.baseSchema = z.object(baseFields);
+    }
+  }
 
-	/**
-	 * Gets the base validation schema without ID.
-	 * Used for creating new entities.
-	 *
-	 * @returns The base schema for creating new entities
-	 *
-	 * @example
-	 * ```typescript
-	 * const createUserSchema = userBuilder.getBaseSchema();
-	 * ```
-	 */
-	getBaseSchema() {
-		return this.baseSchema;
-	}
+  /**
+   * Gets the base validation schema without ID.
+   * Used for creating new entities.
+   *
+   * @returns The base schema for creating new entities
+   *
+   * @example
+   * ```typescript
+   * const createUserSchema = userBuilder.getBaseSchema();
+   * ```
+   */
+  getBaseSchema() {
+    return this.baseSchema;
+  }
 
-	/**
-	 * Gets the schema for entities with ID.
-	 * Used for representing complete entities with their ID.
-	 *
-	 * @returns The entity schema including ID
-	 *
-	 * @example
-	 * ```typescript
-	 * const userSchema = userBuilder.getEntitySchema();
-	 * ```
-	 */
-	getEntitySchema() {
-		return this.baseSchema.extend({
-			_id: ZodValidation.objectId(),
-		});
-	}
+  /**
+   * Gets the schema for entities with ID.
+   * Used for representing complete entities with their ID.
+   *
+   * @returns The entity schema including ID
+   *
+   * @example
+   * ```typescript
+   * const userSchema = userBuilder.getEntitySchema();
+   * ```
+   */
+  getEntitySchema() {
+    return this.baseSchema.extend({
+      _id: ZodValidation.objectId()
+    });
+  }
 
-	/**
-	 * Gets the schema for validating an entity ID.
-	 * Used for validating ID parameters in requests.
-	 *
-	 * @returns The ID validation schema
-	 *
-	 * @example
-	 * ```typescript
-	 * const userIdSchema = userBuilder.getIdSchema();
-	 * ```
-	 */
-	getIdSchema() {
-		return ZodValidation.objectId();
-	}
+  /**
+   * Gets the schema for validating an entity ID.
+   * Used for validating ID parameters in requests.
+   *
+   * @returns The ID validation schema
+   *
+   * @example
+   * ```typescript
+   * const userIdSchema = userBuilder.getIdSchema();
+   * ```
+   */
+  getIdSchema() {
+    return ZodValidation.objectId();
+  }
 
-	/**
-	 * Gets the schema for updating an entity, excluding specified fields.
-	 * Creates a partial schema where all fields are optional, and removes
-	 * fields that should not be updateable.
-	 *
-	 * @param excludeFields - Fields to exclude from update operations
-	 * @returns The update schema with excluded fields removed
-	 *
-	 * @example
-	 * ```typescript
-	 * // Prevent updating createdAt and status
-	 * const updateUserSchema = userBuilder.getUpdateSchema({
-	 *   createdAt: true,
-	 *   status: true
-	 * });
-	 * ```
-	 */
-	getUpdateSchema(excludeFields: ExcludeFromUpdate = { createdAt: true }) {
-		const entitySchema = this.getEntitySchema();
+  /**
+   * Gets the schema for updating an entity, excluding specified fields.
+   * Creates a partial schema where all fields are optional, and removes
+   * fields that should not be updateable.
+   *
+   * @param excludeFields - Fields to exclude from update operations
+   * @returns The update schema with excluded fields removed
+   *
+   * @example
+   * ```typescript
+   * // Prevent updating createdAt and status
+   * const updateUserSchema = userBuilder.getUpdateSchema({
+   *   createdAt: true,
+   *   status: true
+   * });
+   * ```
+   */
+  getUpdateSchema(excludeFields: ExcludeFromUpdate = { createdAt: true }) {
+    const entitySchema = this.getEntitySchema();
 
-		// Simple approach - just make everything optional
-		if (Object.keys(excludeFields).length === 0) {
-			return entitySchema.partial();
-		}
+    // Simple approach - just make everything optional
+    if (Object.keys(excludeFields).length === 0) {
+      return entitySchema.partial();
+    }
 
-		// For the type-safe approach, we need to create a new schema
-		// without the excluded fields and then make it partial
+    // For the type-safe approach, we need to create a new schema
+    // without the excluded fields and then make it partial
 
-		// Get all fields from the entity schema
-		const shape = entitySchema._def.shape();
+    // Get all fields from the entity schema
+    const shape = entitySchema._def.shape();
 
-		// Filter out the fields we want to exclude
-		const filteredShape: z.ZodRawShape = {};
-		for (const key in shape) {
-			if (!excludeFields[key as keyof typeof excludeFields]) {
-				filteredShape[key] = shape[key];
-			}
-		}
+    // Filter out the fields we want to exclude
+    const filteredShape: z.ZodRawShape = {};
+    for (const key in shape) {
+      if (!excludeFields[key as keyof typeof excludeFields]) {
+        filteredShape[key] = shape[key];
+      }
+    }
 
-		// Create a new schema with the filtered fields
-		return z.object(filteredShape).partial();
-	}
+    // Create a new schema with the filtered fields
+    return z.object(filteredShape).partial();
+  }
 
-	/**
-	 * Gets all common schemas for an entity.
-	 * Returns base, entity, ID, and update schemas in a single object.
-	 *
-	 * @param excludeFromUpdate - Fields to exclude from update operations
-	 * @returns Object containing all schemas
-	 *
-	 * @example
-	 * ```typescript
-	 * const {
-	 *   BaseSchema,   // For creating
-	 *   EntitySchema, // For reading
-	 *   IdSchema,     // For validating IDs
-	 *   UpdateSchema  // For updating
-	 * } = userBuilder.getAllSchemas();
-	 * ```
-	 */
-	getAllSchemas(excludeFromUpdate: ExcludeFromUpdate = { createdAt: true }) {
-		return {
-			BaseSchema: this.getBaseSchema(),
-			EntitySchema: this.getEntitySchema(),
-			IdSchema: this.getIdSchema(),
-			UpdateSchema: this.getUpdateSchema(excludeFromUpdate),
-		};
-	}
+  /**
+   * Gets all common schemas for an entity.
+   * Returns base, entity, ID, and update schemas in a single object.
+   *
+   * @param excludeFromUpdate - Fields to exclude from update operations
+   * @returns Object containing all schemas
+   *
+   * @example
+   * ```typescript
+   * const {
+   *   BaseSchema,   // For creating
+   *   EntitySchema, // For reading
+   *   IdSchema,     // For validating IDs
+   *   UpdateSchema  // For updating
+   * } = userBuilder.getAllSchemas();
+   * ```
+   */
+  getAllSchemas(excludeFromUpdate: ExcludeFromUpdate = { createdAt: true }) {
+    return {
+      BaseSchema: this.getBaseSchema(),
+      EntitySchema: this.getEntitySchema(),
+      IdSchema: this.getIdSchema(),
+      UpdateSchema: this.getUpdateSchema(excludeFromUpdate)
+    };
+  }
 }
 
 /**
@@ -635,9 +650,9 @@ export type IdDTO = string;
  * ```
  */
 export function createSchemaBuilder<T extends z.ZodRawShape>(
-	baseFields: T,
-	includeTimestamps: boolean = true,
-	includeTracking: boolean = false
+  baseFields: T,
+  includeTimestamps: boolean = true,
+  includeTracking: boolean = false
 ) {
-	return new SchemaBuilder(baseFields, includeTimestamps, includeTracking);
+  return new SchemaBuilder(baseFields, includeTimestamps, includeTracking);
 }

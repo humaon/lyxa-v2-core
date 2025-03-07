@@ -1,5 +1,11 @@
 import { z } from "zod";
 import { ZodValidation } from "./global-validation";
+import {
+  GeoLocationType,
+  HolidayWorkStatus,
+  WeekDay,
+  WorkStatus
+} from "../enum";
 
 /**
  * Define allowed MongoDB sort orders
@@ -8,7 +14,7 @@ const SortOrderSchema = z.union([
   z.literal(1),
   z.literal(-1),
   z.literal("asc"),
-  z.literal("desc"),
+  z.literal("desc")
 ]);
 
 /**
@@ -35,7 +41,7 @@ const MongoOperatorsSchema = z.object({
   $and: z.array(MongoQuerySchema).optional(),
   $or: z.array(MongoQuerySchema).optional(),
   $not: MongoQuerySchema.optional(),
-  $nor: z.array(MongoQuerySchema).optional(),
+  $nor: z.array(MongoQuerySchema).optional()
 });
 
 /**
@@ -52,7 +58,7 @@ export const FilterSchema = z
     sort: z.record(z.string(), SortOrderSchema).optional(),
     query: MongoQuerySchema.optional(),
     select: z.array(z.string()).optional(),
-    populate: z.array(z.string()).optional(),
+    populate: z.array(z.string()).optional()
   })
   .optional();
 
@@ -82,20 +88,44 @@ export const StringSchema = z
  * ```
  */
 export const AddressSchema = z.object({
-  address: z.string().optional(),
-  addressDescription: z.string().optional(),
-  locationType: z.enum(["Point", "Polygon"]).default("Point"),
-  coordinates: z.tuple([z.number(), z.number()]),
-  latitude: z.number().optional(),
-  longitude: z.number().optional(),
-  country: z.string().optional(),
-  state: z.string().optional(),
-  city: z.string().optional(),
-  postCode: z.string().optional(),
-  note: z.string().optional(),
-  placeId: z.string().optional(),
+  address: ZodValidation.string("Address"),
+  description: ZodValidation.string("Description").optional(),
+  city: ZodValidation.string("City"),
+  state: ZodValidation.string("State"),
+  country: ZodValidation.string("Country"),
+  geoLocationType: ZodValidation.enumType(
+    GeoLocationType,
+    "GeoLocationType"
+  ).default(GeoLocationType.POINT),
+  coordinates: ZodValidation.array(
+    ZodValidation.number("Coordinate"),
+    "Coordinates",
+    2,
+    2
+  ),
+  latitude: ZodValidation.number("Latitude"),
+  longitude: ZodValidation.number("Longitude")
 });
 
+/**
+ * Common user address validation schema that can be reused across models.
+ * Provides validation for address-related fields.
+ *
+ * @example
+ * ```typescript
+ * const userSchema = z.object({
+ *   name: z.string(),
+ *   address: UserAddressSchema
+ * });
+ * ```
+ */
+export const UserAddressSchema = AddressSchema.extend({
+  addressLabel: ZodValidation.string("Address Label"),
+  apartment: ZodValidation.string("Apartment"),
+  buildingName: ZodValidation.string("Building Name"),
+  deliveryOption: ZodValidation.string("Delivery Option").optional(),
+  instructions: ZodValidation.string("Instructions").optional()
+});
 
 /**
  * Common duration validation schema that can be reused across models.
@@ -109,8 +139,41 @@ export const AddressSchema = z.object({
  * });
  * ```
  */
-
 export const DurationSchema = z.object({
-  start: z.union([ZodValidation.dateString('Start'), ZodValidation.date('Start')]),
-  end: z.union([ZodValidation.dateString('End'), ZodValidation.date('End')]).optional()
-})
+  start: ZodValidation.date("Start"),
+  end: ZodValidation.date("End").optional()
+});
+
+/**
+ * Common Work Hour validation schema that can be reused across models.
+ * Provides validation for wrokHourSetting fields.
+ *
+ * @example
+ * ```typescript
+ * const settingSchema = z.object({
+ *   vat: z.number(),
+ *   wrokHourSetting: WrokHourSettingSchema
+ * });
+ * ```
+ */
+const StartEndTimeSchema = z.object({
+  start: ZodValidation.string("Start"),
+  end: ZodValidation.string("End")
+});
+
+export const NormalHourSchema = z.object({
+  day: ZodValidation.enumType(WeekDay, "Day"),
+  status: ZodValidation.enumType(WorkStatus, "Status"),
+  openingHours: ZodValidation.array(StartEndTimeSchema).default([])
+});
+
+export const HolidayHourSchema = z.object({
+  date: ZodValidation.date("Date"),
+  status: ZodValidation.enumType(HolidayWorkStatus, "Status"),
+  closingHour: StartEndTimeSchema
+});
+
+export const WrokHourSettingSchema = z.object({
+  normalHours: ZodValidation.array(NormalHourSchema).default([]),
+  holidayHours: ZodValidation.array(HolidayHourSchema).default([])
+});
