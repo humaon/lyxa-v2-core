@@ -7,6 +7,7 @@ import {RedisService} from "./redis";
 import {ConfigurationService} from "./configuration";
 import {UploadService} from "./upload";
 import {FirebaseService} from "./firebase";
+import {TokenRepository} from "./auth/repository";
 
 @Service()
 export class LibraryManager {
@@ -30,6 +31,9 @@ export class LibraryManager {
     }
     public getFirebaseService(): FirebaseService {
         return Container.get(FirebaseService);
+    }
+    public getAuthTokenRepository(): TokenRepository {
+        return Container.get(TokenRepository);
     }
     public getGlobalUploadService(): UploadService {
         return new UploadService();

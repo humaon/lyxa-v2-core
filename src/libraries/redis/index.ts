@@ -7,7 +7,9 @@ export class RedisService {
 
     constructor(redisURL: string) {
         this._redisClient = new Redis(redisURL);
-        this._redisClient.connect(() => console.error(""))
+        this._redisClient.connect().then(r => console.log("Connected to Redis")).catch(e => console.log(
+            "Error whilst connecting to redis: " + e
+        ))
     }
 
     get redisClient(): Redis {

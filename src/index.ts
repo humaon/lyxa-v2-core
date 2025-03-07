@@ -10,6 +10,8 @@ import {SecretManagerService} from "./libraries/secrets";
 import {MicroServiceDispatcher} from "./libraries/dispatcher";
 import {TwilioService} from "./libraries/twilio";
 import {FirebaseService} from "./libraries/firebase";
+import {initEventBus, subscribeToEvent} from "./libraries/event";
+import {SubscriptionRegistry} from "./libraries/event/registry/SubscriptionRegistry";
 
 export { ConfigurationOptions } from "./libraries/configuration";
 export { EnvironmentConfigurationType } from "./libraries/configuration/types/EnvironmentConfigurationType";
@@ -75,14 +77,14 @@ export async function registerLibraries(options?: ConfigurationOptions) {
     const microserviceDispatcherInstance = new MicroServiceDispatcher(secretInstance);
     Container.set(MicroServiceDispatcher, microserviceDispatcherInstance);
 
+
     // Setup twilio
     const twilioServiceInstance = new TwilioService();
     Container.set(TwilioService, twilioServiceInstance);
 
     console.log("Initialized everything");
 
-    /*
-    await initEventBus("amqp://localhost");
+    await initEventBus("amqps://vgyuplrd:wto6vUYnb4zeBI5lntKT4gj7rT8n1vwg@dog.lmq.cloudamqp.com/vgyuplrd");
     const allSubscriptions = SubscriptionRegistry.getAllSubscriptions();
 
     const instantiatedServices = new Map<Function, any>();
@@ -98,7 +100,6 @@ export async function registerLibraries(options?: ConfigurationOptions) {
             return instance[methodName](payload);
         });
     }
-     */
 }
 
 export function getLibraries(): LibraryManager {
