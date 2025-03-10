@@ -218,3 +218,21 @@ export enum BannerUserType {
 	PLUS = 'plus',
 	NORMAL = 'normal',
 }
+
+export enum CounterType {
+	ORDER = 'order',
+	CRM_NUMBER = 'crm_number',
+	shop = 'shop',
+}
+
+export enum FaqAccountType {
+	USER = 'user',
+	SHOP = 'shop',
+	RIDER = 'rider',
+}
+
+export enum ZoneStatus {
+	ACTIVE = 'active',
+	INACTIVE = 'inactive',
+	BUSY = 'busy',
+}
