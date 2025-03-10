@@ -146,13 +146,13 @@ export const DurationSchema = z.object({
 
 /**
  * Common Work Hour validation schema that can be reused across models.
- * Provides validation for wrokHourSetting fields.
+ * Provides validation for workHourSetting fields.
  *
  * @example
  * ```typescript
  * const settingSchema = z.object({
  *   vat: z.number(),
- *   wrokHourSetting: WrokHourSettingSchema
+ *   workHourSetting: WorkHourSettingSchema
  * });
  * ```
  */
@@ -173,7 +173,7 @@ export const HolidayHourSchema = z.object({
   closingHour: StartEndTimeSchema
 });
 
-export const WrokHourSettingSchema = z.object({
+export const WorkHourSettingSchema = z.object({
   normalHours: ZodValidation.array(NormalHourSchema).default([]),
   holidayHours: ZodValidation.array(HolidayHourSchema).default([])
 });

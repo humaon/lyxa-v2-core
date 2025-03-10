@@ -83,9 +83,9 @@ export class ZodValidation {
    */
   static number(
     field: string = "Field",
-    min?: number,
-    max?: number,
     options?: {
+      min?: number;
+      max?: number;
       isInt?: boolean;
       isPositive?: boolean;
       isNonpositive?: boolean;
@@ -99,11 +99,15 @@ export class ZodValidation {
     });
 
     // Range validation
-    if (min !== undefined) {
-      schema = schema.gte(min, { message: `${field} must be at least ${min}` });
+    if (options?.min !== undefined) {
+      schema = schema.gte(options?.min, {
+        message: `${field} must be at least ${options?.min}`
+      });
     }
-    if (max !== undefined) {
-      schema = schema.lte(max, { message: `${field} must be at most ${max}` });
+    if (options?.max !== undefined) {
+      schema = schema.lte(options?.max, {
+        message: `${field} must be at most ${options?.max}`
+      });
     }
 
     // Option validation
@@ -133,7 +137,7 @@ export class ZodValidation {
    * @param field - The name of the field to be included in the error message
    * @param minLength - Minimum required length (optional)
    * @param maxLength - Maximum required length (optional)
-   * @param regex - Regular erpression (optional)
+   * @param regex - Regular expression (optional)
    * @returns A Zod schema that validates strings with minimum length
    *
    * @example
@@ -511,7 +515,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
   /**
    * Gets the schema for updating an entity, excluding specified fields.
    * Creates a partial schema where all fields are optional, and removes
-   * fields that should not be updateable.
+   * fields that should not be updatable.
    *
    * @param excludeFields - Fields to exclude from update operations
    * @returns The update schema with excluded fields removed
