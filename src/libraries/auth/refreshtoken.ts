@@ -14,7 +14,6 @@ import {AuthEntityType, RefreshTokenModel} from "./index";
         allowMixed: Severity.ALLOW // Allow mixed types for metadata
     }
 })
-@index({ token: 1 }, { unique: true })
 @index({ entityId: 1, entityType: 1 })
 @index({ isRevoked: 1 })
 export class RefreshToken extends TimeStamps {

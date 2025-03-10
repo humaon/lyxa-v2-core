@@ -105,3 +105,7 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 export function getLibraries(): LibraryManager {
     return Container.get(LibraryManager)
 }
+
+bootstrapCore({environment: EnvironmentConfigurationType.DEV, instanceType: "attemptedStartup"}).then(async f => {
+    console.log("Started up.")
+})
