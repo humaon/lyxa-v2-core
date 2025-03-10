@@ -1,5 +1,5 @@
 import { prop } from "@typegoose/typegoose";
-import { GeoLocationType } from "../../../utilities/enum";
+import { GeoLocationType } from "../../../../utilities/enum";
 
 export class Address {
   @prop({ required: true, type: String })

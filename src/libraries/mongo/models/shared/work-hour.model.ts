@@ -3,7 +3,7 @@ import {
   HolidayWorkStatus,
   WeekDay,
   WorkStatus
-} from "../../../utilities/enum";
+} from "../../../../utilities/enum";
 
 class StartEndTime {
   @prop({ required: true, type: String })
