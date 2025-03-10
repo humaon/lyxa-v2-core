@@ -236,3 +236,29 @@ export enum ZoneStatus {
 	INACTIVE = 'inactive',
 	BUSY = 'busy',
 }
+
+export enum BobAccountType {
+	RIDER = 'rider',
+	SHOP = 'shop',
+}
+
+export enum BobSettlementType {
+	SETTLE_CASH = 'settle_cash',
+	SETTLE_PAYOUT = 'settle_Payout',
+}
+
+export enum BobSettlementStatus {
+	NOT_PAID = 'not_paid',
+	PAID = 'paid',
+	REVOKED = 'revoked',
+}
+
+export enum BobModel {
+	C2B = 'C2B',
+	B2C = 'B2C',
+}
+
+export enum BobType {
+	INWARD = 'inward',
+	OUTWARD = 'outward',
+}
