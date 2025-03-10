@@ -1,9 +1,9 @@
 import jwt, { SignOptions, JwtPayload } from "jsonwebtoken";
-import {createGlobalModel, getLibraries} from "../../index";
 import { EntityContext } from "../trpc/context";
 import { randomBytes } from "crypto";
-import {getModelForClass} from "@typegoose/typegoose";
 import {RefreshToken} from "./refreshtoken";
+import {getLibraries} from "../../index";
+import { createGlobalModel } from "../mongo";
 
 export enum AuthEntityType {
     USER = "USER",
