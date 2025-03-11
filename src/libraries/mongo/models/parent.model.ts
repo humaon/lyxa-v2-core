@@ -22,7 +22,7 @@ export class Parent extends TimeStamps {
 	public address!: Address;
 
 	@prop({ required: true, type: String, enum: ChargeType })
-	public chargeType!: string;
+	public chargeType!: ChargeType;
 
 	@prop({ type: Charge })
 	public charge?: Charge;
@@ -37,7 +37,7 @@ export class Parent extends TimeStamps {
 	public businessDevExecutive?: Ref<Admin>;
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
-	public status?: string;
+	public status?: Status;
 
 	@prop({ required: true, type: String })
 	public profilePhoto!: string;

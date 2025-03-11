@@ -43,8 +43,8 @@ export class Shop extends TimeStamps {
 	@prop({ required: true, type: String })
 	public phoneNumber!: string;
 
-	@prop({ required: false, type: String })
-	public userPhoneNumber?: string;
+	@prop({ required: true, type: String })
+	public userPhoneNumber!: string;
 
 	@prop({ type: () => [String], default: [] })
 	public additionalPhoneNumbers?: string[];
@@ -71,10 +71,10 @@ export class Shop extends TimeStamps {
 	public isVisibleToUser!: boolean;
 
 	@prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
-	public status!: string;
+	public status!: Status;
 
 	@prop({ type: String, enum: ShopOnlineStatus, default: ShopOnlineStatus.OFFLINE })
-	public onlineStatus?: string;
+	public onlineStatus?: ShopOnlineStatus;
 
 	// Setting
 	@prop({ type: Boolean, default: false })
@@ -101,10 +101,10 @@ export class Shop extends TimeStamps {
 	@prop({ type: Number })
 	public deliveryFee?: number;
 
-	@prop({ type: Number, default: Infinity })
+	@prop({ type: Number, default: 0 })
 	public minimumOrderAmount?: number;
 
-	@prop({ type: Number, default: null })
+	@prop({ type: Number, default: Infinity })
 	public orderCapacity?: number;
 
 	@prop({ type: Number, default: 10 })
@@ -117,13 +117,13 @@ export class Shop extends TimeStamps {
 	public workHourSetting?: WorkHourSetting;
 
 	@prop({ required: false, type: () => Boolean })
-	public showFavourites?: boolean;
+	public isFavouriteCategoryVisible?: boolean;
 
 	@prop({ required: false, type: () => String })
-	public favouritesCategoryTitle?: string;
+	public favouriteCategoryTitle?: string;
 
 	@prop({ required: false, type: () => Boolean })
-	public showBestSellers?: boolean;
+	public isBestSellerCategoryVisible?: boolean;
 
 	@prop({ required: false, type: () => String })
 	public bestSellerCategoryTitle?: string;
