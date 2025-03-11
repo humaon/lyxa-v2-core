@@ -262,3 +262,39 @@ export enum BobType {
 	INWARD = 'inward',
 	OUTWARD = 'outward',
 }
+
+export enum CouponType {
+	GLOBAL = 'global',
+	INDIVIDUAL_STORE = 'individual_store',
+	INDIVIDUAL_USER = 'individual_user',
+	CUSTOM_COUPON = 'custom_coupon',
+	REFERRAL_CODE = 'referral_code',
+	REFERRAL_REWARD = 'referral_reward',
+}
+
+export enum CouponExpirationReason {
+	DURATION = 'duration',
+	SPEND_LIMIT = 'spendLimit',
+	TOTAL_ORDER_LIMIT = 'totalOrderLimit',
+}
+
+export enum FavouriteType {
+	PRODUCT = 'product',
+	SHOP = 'shop',
+}
+
+export enum MarketingType {
+	DISCOUNT = 'discount',
+	BUY1GET1 = 'buy1get1',
+	FREE_DELIVERY = 'free_delivery',
+	FEATURED = 'featured',
+	LOYALTY_POINT = 'loyalty_point',
+	PUNCH_MARKETING = 'punch_marketing',
+}
+
+export enum MarketingStatus {
+	ACTIVE = 'active',
+	PAUSED = 'paused',
+	EXPIRED = 'expired',
+	DELETED = 'deleted',
+}
