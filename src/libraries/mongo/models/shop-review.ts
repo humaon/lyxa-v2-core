@@ -1,5 +1,5 @@
 import { prop, getModelForClass, modelOptions, Ref, ReturnModelType } from '@typegoose/typegoose';
-import { BaseReview } from './base/base-review';
+import { BaseReview } from './base/base-review.model';
 import { Shop } from './shop.model';
 
 @modelOptions({ schemaOptions: { collection: 'shopReviews' } })

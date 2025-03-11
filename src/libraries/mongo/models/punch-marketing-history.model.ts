@@ -1,7 +1,7 @@
-import { getModelForClass, modelOptions, mongoose, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { User } from './user.model';
-import { PunchMarketing } from './marketing.model';
+import { PunchMarketing } from './providers/punch-marketing.model';
 
 @modelOptions({ schemaOptions: { collection: 'punchMarketingHistories' } })
 export class PunchMarketingHistory extends TimeStamps {
