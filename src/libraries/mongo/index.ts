@@ -1,89 +1,123 @@
-import { Connection, createConnection } from 'mongoose';
-import {getDiscriminatorModelForClass, getModelForClass, ReturnModelType} from '@typegoose/typegoose';
-import {AnyParamConstructor, IModelOptions} from "@typegoose/typegoose/lib/types";
-
+import mongoose, { Connection, createConnection } from 'mongoose';
+import { getDiscriminatorModelForClass, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
+import { AnyParamConstructor, IModelOptions } from "@typegoose/typegoose/lib/types";
 import { applySoftDeletePlugin } from './plugins/soft-delete-plugin';
 
 // Apply the soft delete plugin globally before any connections or models
 applySoftDeletePlugin();
+
+// Track connection status
 let globalConnection: Connection | undefined;
-
-// Track pending models that were requested before connection initialization
-let pendingModels: Array<{
-    Class: any,
+let connectionPromise: Promise<Connection> | null = null;
+let pendingModels = new Map<string, {
+    Class: AnyParamConstructor<any>,
     options?: IModelOptions,
-    callback: (model: any) => void
-}> = [];
-let isConnectionInitialized = false;
+    resolve: (model: any) => void
+}>();
 
-export async function initGlobalConnection(uri: string, environment: string) {
-    if (!globalConnection) {
-        globalConnection = createConnection(uri, {
-            dbName: `lyxa-${environment}-global`,
-        });
+let pendingDiscriminatorModels = new Map<string, {
+    baseModel: any,
+    subClass: AnyParamConstructor<any>,
+    discriminatorName?: string,
+    options?: IModelOptions,
+    resolve: (model: any) => void
+}>();
 
-        // Connection is now initialized
-        isConnectionInitialized = true;
-
-        // Process any pending models
-        for (const { Class, options, callback } of pendingModels) {
-            const model = getModelForClass(Class, {
-                existingConnection: globalConnection,
-                ...options
+/**
+ * Initialize the global database connection
+ */
+export async function initGlobalConnection(uri: string, environment: string): Promise<Connection> {
+    if (!connectionPromise) {
+        connectionPromise = new Promise<Connection>((resolve) => {
+            console.log(`Initializing global connection for environment: ${environment}`);
+            const connection = createConnection(uri, {
+                dbName: `lyxa-${environment}-global`,
             });
-            callback(model);
-        }
-        pendingModels = [];
+
+            connection.once('connected', () => {
+                console.log('Global connection successfully established');
+                globalConnection = connection;
+
+                // Initialize any pending models with the real connection
+                for (const [modelName, { Class, options, resolve }] of pendingModels.entries()) {
+                    const model = getModelForClass(Class, {
+                        existingConnection: globalConnection,
+                        ...options
+                    });
+                    resolve(model);
+                }
+                pendingModels.clear();
+
+                // Initialize any pending discriminator models
+                for (const [modelName, { baseModel, subClass, discriminatorName, options, resolve }] of pendingDiscriminatorModels.entries()) {
+                    const model = getDiscriminatorModelForClass(baseModel, subClass, discriminatorName, {
+                        existingConnection: globalConnection,
+                        ...options
+                    });
+                    resolve(model);
+                }
+                pendingDiscriminatorModels.clear();
+
+                resolve(connection);
+            });
+        });
     }
-    return globalConnection;
+    return connectionPromise;
 }
 
 /**
- * Creates a Typegoose model from a class (with a single, global connection).
- * If connection is not yet initialized, returns a proxy that will resolve to the model
- * once the connection is established.
+ * Creates a Typegoose model that will use the global connection when it's ready.
+ * Safe to call during module initialization before initGlobalConnection.
  */
 export function createGlobalModel<T extends AnyParamConstructor<any>>(
     Class: T,
     options?: IModelOptions
 ): ReturnModelType<T> {
-    if (globalConnection && isConnectionInitialized) {
-        // Normal behavior - create and return the model
-        return getModelForClass(Class, { existingConnection: globalConnection, ...options });
-    } else {
-        // Connection not initialized yet - create a proxy object
-        let modelInstance: any = null;
+    const modelName = options?.schemaOptions?.collection || Class.name;
 
-        const modelProxy = new Proxy({}, {
-            get: function(target, prop) {
-                if (!modelInstance) {
-                    throw new Error('Model not initialized yet. Database connection pending.');
-                }
-                return modelInstance[prop];
-            }
-        }) as ReturnModelType<T>;
-
-        // Store this request to be processed when connection is initialized
-        pendingModels.push({
-            Class,
-            options,
-            callback: (model) => {
-                modelInstance = model;
-            }
+    // If the connection is already initialized, create the model directly
+    if (globalConnection) {
+        return getModelForClass(Class, {
+            existingConnection: globalConnection,
+            ...options
         });
-
-        return modelProxy;
     }
+
+    console.log(`Registering model ${modelName} to be initialized when global connection is ready`);
+
+    // Create a lazy-loaded model instance that will initialize once the connection is ready
+    let actualModel: ReturnModelType<T> | null = null;
+    let modelReadyPromise: Promise<ReturnModelType<T>> | null = null;
+
+    // Setup the promise that will resolve once the model is ready
+    modelReadyPromise = new Promise<ReturnModelType<T>>((resolve) => {
+        // Register this model to be initialized when connection is ready
+        pendingModels.set(modelName, { Class, options, resolve });
+    });
+
+    // Create a proxy that forwards operations to the real model once it's available
+    const modelProxy = new Proxy({} as ReturnModelType<T>, {
+        get(target, prop, receiver) {
+            return async function(...args: any[]) {
+                if (!actualModel) {
+                    actualModel = await modelReadyPromise!;
+                }
+
+                const propValue = (actualModel as any)[prop];
+                if (typeof propValue === 'function') {
+                    return propValue.apply(actualModel, args);
+                }
+                return propValue;
+            };
+        }
+    });
+
+    return modelProxy;
 }
 
 /**
- * Creates a Typegoose *discriminator* model from a base model,
- * using a derived sub-class & optional discriminator value.
- *
- * @param baseModel         The ReturnModelType (model) for the base class
- * @param subClass          The derived class constructor
- * @param discriminatorName A string to label this sub-class (e.g. "DOG")
- * @param options           Additional model options
+ * Creates a Typegoose discriminator model that will use the global connection when it's ready.
+ * Safe to call during module initialization before initGlobalConnection.
  */
 export function createGlobalDiscriminatorModel<
     Base extends AnyParamConstructor<any>,
@@ -94,14 +128,50 @@ export function createGlobalDiscriminatorModel<
     discriminatorName?: string,
     options?: IModelOptions,
 ): ReturnModelType<Sub> {
-    if (!globalConnection) {
-        throw new Error(
-            'Global connection not initialized. Call initGlobalConnection(...) first.',
-        );
+    const modelName = discriminatorName || subClass.name;
+
+    // If the connection is already initialized, create the model directly
+    if (globalConnection) {
+        return getDiscriminatorModelForClass(baseModel, subClass, discriminatorName, {
+            existingConnection: globalConnection,
+            ...options
+        });
     }
 
-    return getDiscriminatorModelForClass(baseModel, subClass, discriminatorName, {
-        existingConnection: globalConnection,
-        ...options,
+    console.log(`Registering discriminator model ${modelName} to be initialized when global connection is ready`);
+
+    // Create a lazy-loaded model instance that will initialize once the connection is ready
+    let actualModel: ReturnModelType<Sub> | null = null;
+    let modelReadyPromise: Promise<ReturnModelType<Sub>> | null = null;
+
+    // Setup the promise that will resolve once the model is ready
+    modelReadyPromise = new Promise<ReturnModelType<Sub>>((resolve) => {
+        // Register this discriminator model to be initialized when connection is ready
+        pendingDiscriminatorModels.set(modelName, {
+            baseModel,
+            subClass,
+            discriminatorName,
+            options,
+            resolve
+        });
     });
+
+    // Create a proxy that forwards operations to the real model once it's available
+    const modelProxy = new Proxy({} as ReturnModelType<Sub>, {
+        get(target, prop, receiver) {
+            return async function(...args: any[]) {
+                if (!actualModel) {
+                    actualModel = await modelReadyPromise!;
+                }
+
+                const propValue = (actualModel as any)[prop];
+                if (typeof propValue === 'function') {
+                    return propValue.apply(actualModel, args);
+                }
+                return propValue;
+            };
+        }
+    });
+
+    return modelProxy;
 }

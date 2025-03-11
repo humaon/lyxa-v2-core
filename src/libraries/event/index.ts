@@ -1,7 +1,7 @@
 import amqp from "amqplib";
 import { BaseEvent } from "./BaseEvent";
 
-let connection: amqp.ChannelModel;
+let connection: amqp.Connection;
 let channel: amqp.Channel;
 
 const EXCHANGE_NAME = "lyxa.events";
