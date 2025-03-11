@@ -2,7 +2,7 @@ import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typ
 import { AuthIdentityType } from '../../../utilities/enum';
 import { User } from './user.model';
 
-@modelOptions({ schemaOptions: { collection: 'auth_identities', discriminatorKey: 'type' } })
+@modelOptions({ schemaOptions: { collection: 'authIdentities', discriminatorKey: 'type' } })
 export class AuthIdentity {
 	@prop({ required: true, ref: () => User })
 	public user!: Ref<User>;

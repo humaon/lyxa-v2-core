@@ -298,3 +298,14 @@ export enum MarketingStatus {
 	EXPIRED = 'expired',
 	DELETED = 'deleted',
 }
+
+export enum AdminRole {
+	SUPER_ADMIN = 'super_admin',
+	GENERAL_MANAGER = 'general_manager',
+	ORDER_MANAGEMENT_MANAGER = 'order_management_lead',
+	ORDER_MANAGEMENT_AGENT = 'order_management_agent',
+	ACCOUNT_MANAGER = 'account_manager',
+	BUSINESS_DEVELOPMENT_EXECUTIVE = 'business_development_executive',
+	ACCOUNTING = 'accounting',
+	MARKETING_MANAGER = 'marketing_manager',
+}
