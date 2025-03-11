@@ -9,13 +9,13 @@ import {
 } from '../../../utilities/enum';
 import { Duration } from './shared/duration.model';
 import { SubscriptionSummary } from './embedded/subscription-summary.model';
-import { User } from './user.model';
+import { CoreUser } from './core-user.model';
 import { Transaction } from './transaction.model';
 
 @modelOptions({ schemaOptions: { collection: 'subscriptions' } })
 export class Subscription extends TimeStamps {
-	@prop({ required: true, ref: () => User })
-	public user!: Ref<User>;
+	@prop({ required: true, ref: () => CoreUser })
+	public user!: Ref<CoreUser>;
 
 	@prop({ type: String, enum: SubscriptionPackage, default: SubscriptionPackage.MONTHLY })
 	public package?: SubscriptionPackage;

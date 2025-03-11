@@ -9,7 +9,7 @@ import {
 } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ClickType, NotificationAccountType } from '../../../utilities/enum';
-import { User } from './user.model';
+import { CoreUser } from './core-user.model';
 import { Parent } from './parent.model';
 import { Shop } from './shop.model';
 import { Admin } from './admin.model';
@@ -47,8 +47,8 @@ export class Notification extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isGlobal?: boolean;
 
-	@prop({ ref: () => User, default: [] })
-	public users?: Ref<User>[];
+	@prop({ ref: () => CoreUser, default: [] })
+	public users?: Ref<CoreUser>[];
 
 	@prop({ ref: () => Parent, default: [] })
 	public parents?: Ref<Parent>[];
