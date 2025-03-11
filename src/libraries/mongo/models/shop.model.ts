@@ -15,6 +15,7 @@ import { Address } from './shared/address.model';
 import { ShopDocument } from './embedded/shop-document.model';
 import { WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
+import { Zone } from './zone.model.';
 
 @modelOptions({ schemaOptions: { collection: 'shops' }, options: { allowMixed: Severity.ALLOW } })
 export class Shop extends TimeStamps {
@@ -51,8 +52,8 @@ export class Shop extends TimeStamps {
 	@prop({ required: true, type: Address })
 	public address!: Address;
 
-	@prop({ required: true, type: mongoose.Types.ObjectId })
-	public zone!: mongoose.Types.ObjectId;
+	@prop({ required: true, ref: () => Zone })
+	public zone!: Ref<Zone>;
 
 	@prop({ required: true, type: String })
 	public logo!: string;
