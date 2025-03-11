@@ -1,7 +1,8 @@
-import { getDiscriminatorModelForClass, prop, ReturnModelType } from '@typegoose/typegoose';
+import { prop, ReturnModelType } from '@typegoose/typegoose';
 import { CoreAuthIdentity, CoreAuthIdentityModel } from '../core-auth-identity.model';
 import { OTPFields } from '../embedded/otp-fields.model';
 import { CoreAuthIdentityType } from '../../../../utilities/enum';
+import { createGlobalDiscriminatorModel } from '../..';
 
 export class CorePhoneAuthIdentity extends CoreAuthIdentity {
 	@prop({ required: true, type: String })
@@ -12,4 +13,4 @@ export class CorePhoneAuthIdentity extends CoreAuthIdentity {
 }
 
 export const CorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> =
-	getDiscriminatorModelForClass(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);

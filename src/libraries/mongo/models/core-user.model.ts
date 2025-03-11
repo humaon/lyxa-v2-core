@@ -1,6 +1,7 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Status } from '../../../utilities/enum';
+import { createGlobalModel } from '..';
 
 @modelOptions({ schemaOptions: { collection: 'users' } })
 export class CoreUser extends TimeStamps {
@@ -35,4 +36,4 @@ export class CoreUser extends TimeStamps {
 	public referral!: string;
 }
 
-export const CoreUserModel: ReturnModelType<typeof CoreUser> = getModelForClass(CoreUser);
+export const CoreUserModel: ReturnModelType<typeof CoreUser> = createGlobalModel(CoreUser);

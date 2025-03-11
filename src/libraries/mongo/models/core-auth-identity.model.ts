@@ -1,6 +1,7 @@
-import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
 import { CoreAuthIdentityType } from '../../../utilities/enum';
 import { CoreUser } from './core-user.model';
+import { createGlobalModel } from '..';
 
 @modelOptions({ schemaOptions: { collection: 'authIdentities', discriminatorKey: 'type' } })
 export class CoreAuthIdentity {
@@ -12,4 +13,4 @@ export class CoreAuthIdentity {
 }
 
 export const CoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> =
-	getModelForClass(CoreAuthIdentity);
+	createGlobalModel(CoreAuthIdentity);

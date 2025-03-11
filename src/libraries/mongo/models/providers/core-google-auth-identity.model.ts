@@ -1,6 +1,7 @@
-import { getDiscriminatorModelForClass, prop, ReturnModelType } from '@typegoose/typegoose';
+import { prop, ReturnModelType } from '@typegoose/typegoose';
 import { CoreAuthIdentity, CoreAuthIdentityModel } from '../core-auth-identity.model';
 import { CoreAuthIdentityType } from '../../../../utilities/enum';
+import { createGlobalDiscriminatorModel } from '../..';
 
 export class CoreGoogleAuthIdentity extends CoreAuthIdentity {
 	@prop({ required: true, type: String })
@@ -8,4 +9,4 @@ export class CoreGoogleAuthIdentity extends CoreAuthIdentity {
 }
 
 export const CoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> =
-	getDiscriminatorModelForClass(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
