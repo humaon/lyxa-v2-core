@@ -1,72 +1,300 @@
 export enum Status {
-  ACTIVE = "active",
-  INACTIVE = "inactive"
+	ACTIVE = 'active',
+	INACTIVE = 'inactive',
 }
 
 export enum ItemType {
-  FOOD = "food",
-  GROCERY = "grocery",
-  PHARMACY = "pharmacy",
-  COFFEE = "coffee",
-  FLOWER = "flower",
-  PET = "pet",
-  HEALTHY_CORNER = "healthy_corner"
+	FOOD = 'food',
+	GROCERY = 'grocery',
+	PHARMACY = 'pharmacy',
+	COFFEE = 'coffee',
+	FLOWER = 'flower',
+	PET = 'pet',
+	HEALTHY_CORNER = 'healthy_corner',
 }
 
 export enum WeekDay {
-  Sunday = 0,
-  Monday = 1,
-  Tuesday = 2,
-  Wednesday = 3,
-  Thursday = 4,
-  Friday = 5,
-  Saturday = 6
+	Sunday = 0,
+	Monday = 1,
+	Tuesday = 2,
+	Wednesday = 3,
+	Thursday = 4,
+	Friday = 5,
+	Saturday = 6,
 }
 
 export enum WorkStatus {
-  OPEN = "open",
-  CLOSED = "closed",
-  FULL_DAY = "full_day"
+	OPEN = 'open',
+	CLOSED = 'closed',
+	FULL_DAY = 'full_day',
 }
 
 export enum HolidayWorkStatus {
-  CLOSED = WorkStatus.CLOSED,
-  FULL_DAY = WorkStatus.FULL_DAY
+	CLOSED = WorkStatus.CLOSED,
+	FULL_DAY = WorkStatus.FULL_DAY,
 }
 
 export enum ValueType {
-  PERCENTAGE = "percentage",
-  FIXED = "fixed"
+	PERCENTAGE = 'percentage',
+	FIXED = 'fixed',
 }
 
 export enum PaymentMethod {
-  CASH = "cash",
-  CARD = "card"
+	CASH = 'cash',
+	CARD = 'card',
 }
 
 export enum PaymentStatus {
-  PAID = "paid",
-  PENDING = "pending",
-  FAILED = "failed"
+	PAID = 'paid',
+	PENDING = 'pending',
+	FAILED = 'failed',
 }
 
 export enum PaidCurrency {
-  BASE = "base",
-  SECONDARY = "secondary",
-  MIXED = "mixed"
+	BASE = 'base',
+	SECONDARY = 'secondary',
+	MIXED = 'mixed',
 }
 
 export enum SubscriptionPackage {
-  MONTHLY = "monthly",
-  YEARLY = "yearly"
+	MONTHLY = 'monthly',
+	YEARLY = 'yearly',
+}
+
+export enum SubscriptionStatus {
+	ONGOING = 'ongoing',
+	EXPIRED = 'expired',
 }
 
 export enum RatingAccountType {
-  SHOP = "shop",
-  RIDER = "rider"
+	SHOP = 'shop',
+	RIDER = 'rider',
 }
 
 export enum GeoLocationType {
-  POINT = "point",
-  POLYGON = "polygon"
+	POINT = 'point',
+	POLYGON = 'polygon',
+}
+
+export enum UpdatedField {
+	MAX_TOTAL_EST_ITEMS_PRICE = 'max_total_est_items_price',
+	MAX_DISTANCE = 'max_distance',
+	DAILY_WORKING_HOURS = 'daily_working_hours',
+	BOB_CASH_SETTLEMENT_LIMIT = 'bob_cash_settlement_limit',
+	TIPS = 'tips',
+	EQUIPMENTS = 'equipments',
+	MONTHLY_SHOP_TARGET = 'monthly_shop_target',
+	MONTHLY_REWARD_PRIZE = 'monthly_reward_prize',
+	BASE_CURRENCY = 'base_currency',
+	SECONDARY_CURRENCY = 'secondary_currency',
+	IS_DUAL_CURRENCY_ENABLED = 'is_dual_currency_enabled',
+	EXCHANGE_RATE = 'exchange_rate',
+	ISSUANCE_DAY = 'issuance_day',
+	OVER_DUE_PERIODS = 'over_due_periods',
+	PAY_LIMIT_FOR_USER = 'pay_limit_for_user',
+	VAT_PERCENTAGE = 'vat_percentage',
+	RIDER_SEARCH_RANGES = 'rider_search_ranges',
+	NEAR_BY_SHOP_DISTANCE = 'near_by_shop_distance',
+	NEAR_BY_SHOP_DISTANCE_IN_HOME_SCREEN = 'near_by_shop_distance_in_home_screen',
+	UNITS = 'units',
+	CURRENCY_SETTING = 'currency_setting',
+	PAYMENT_METHODS = 'payment_methods',
+	IS_GROUND_ORDER_ENABLED = 'is_ground_order_enabled',
+	CUSTOMER_SUPPORT_PHONE_NUMBER = 'customer_support_phone_number',
+}
+
+export enum SectionType {
+	STORE_PUNCHES = 'store_punches',
+	NEARBY_RESTAURANT = 'nearby_restaurant',
+	NEARBY_GROCERY = 'nearby_grocery',
+	NEARBY_PHARMACY = 'nearby_pharmacy',
+	DISCOUNT = 'discount',
+	FREE_DELIVERY = 'free_delivery',
+	CRAZY_OFFER_SHOPS = 'crazy_offer_shops',
+	ORDER_AGAIN = 'order_again',
+	FEATURED = 'featured',
+	LOVE = 'love',
+	AUTHENTIC_BEIRUT = 'authentic_beirut',
+	NEAR_ME = 'near_me',
+}
+
+export enum AuthIdentityType {
+	EMAIL = 'email',
+	PHONE = 'phone',
+	GOOGLE = 'google',
+	APPLE = 'apple',
+}
+
+export enum FoodGroup {
+	MEAT = 'meat',
+	CHICKEN = 'chicken',
+	FISH = 'fish',
+	VEGETARIAN = 'vegetarian',
+	OTHER = 'other',
+}
+
+export enum PriceType {
+	PRICE = 'price',
+	UNIT = 'unit',
+	PORTION = 'portion',
+}
+
+export enum AttributeItemSelectionType {
+	SINGLE = 'single',
+	MULTIPLE = 'multiple',
+}
+
+export enum ProductDietaryType {
+	GLUTEN_FREE = 'gluten_free',
+	LOW_CAL = 'low_cal',
+	VEGETARIAN = 'vegetarian',
+	VEGAN = 'vegan',
+	GLUE_FREE = 'glue_free',
+	KETO = 'keto',
+	LACTOSE_FREE = 'lactose_free',
+	HIGH_PROTEIN = 'high_protein',
+}
+
+export enum DishCategory {
+	BREAKFAST = 'breakfast',
+	LUNCH = 'lunch',
+	DINNER = 'dinner',
+	SNACKS = 'snacks',
+}
+
+export enum NotificationAccountType {
+	USER = 'user',
+	PARENT = 'parent',
+	SHOP = 'shop',
+	RIDER = 'rider',
+	ADMIN = 'admin',
+	CUSTOMER_SERVICE = 'customer_service',
+}
+
+export enum ClickType {
+	CLICKABLE_URL = 'clickable_url',
+	CLICKABLE_ORDER = 'clickable_order',
+	CLICKABLE_SHOP = 'clickable_shop',
+	CLICKABLE_PRODUCT = 'clickable_product',
+	CLICKABLE_LIST_CONTAINER = 'clickable_list_container',
+	CLICKABLE_PAYOUT = 'clickable_payout',
+	CLICKABLE_BOB_FINANCE = 'clickable_bob_finance',
+	CLICKABLE_REQUEST_AREA = 'clickable_request_area',
+}
+
+export enum ChargeType {
+	GLOBAL = 'global',
+	CUSTOM = 'custom',
+}
+
+export enum ShopOnlineStatus {
+	ONLINE = 'online',
+	OFFLINE = 'offline',
+	BUSY = 'busy',
+}
+
+export enum ShopRole {
+	PARENT = 'parent',
+	PARENT_ORDER_MANAGER = 'parent_order_manager',
+	SHOP = 'shop',
+	SHOP_ORDER_MANAGER = 'shop_order_manager',
+}
+
+export enum BannerClickType {
+	LINK = 'link',
+	SHOP = 'shop',
+	PRODUCT = 'product',
+	LIST_CONTAINER = 'list_container',
+	PLUS = 'plus',
+}
+
+export enum BannerLinkType {
+	URL = 'url',
+	APP_ROUTE = 'app-route',
+}
+
+export enum BannerUserType {
+	ALL = 'all',
+	PLUS = 'plus',
+	NORMAL = 'normal',
+}
+
+export enum CounterType {
+	ORDER = 'order',
+	CRM_NUMBER = 'crm_number',
+	shop = 'shop',
+}
+
+export enum FaqAccountType {
+	USER = 'user',
+	SHOP = 'shop',
+	RIDER = 'rider',
+}
+
+export enum ZoneStatus {
+	ACTIVE = 'active',
+	INACTIVE = 'inactive',
+	BUSY = 'busy',
+}
+
+export enum BobAccountType {
+	RIDER = 'rider',
+	SHOP = 'shop',
+}
+
+export enum BobSettlementType {
+	SETTLE_CASH = 'settle_cash',
+	SETTLE_PAYOUT = 'settle_Payout',
+}
+
+export enum BobSettlementStatus {
+	NOT_PAID = 'not_paid',
+	PAID = 'paid',
+	REVOKED = 'revoked',
+}
+
+export enum BobModel {
+	C2B = 'C2B',
+	B2C = 'B2C',
+}
+
+export enum BobType {
+	INWARD = 'inward',
+	OUTWARD = 'outward',
+}
+
+export enum CouponType {
+	GLOBAL = 'global',
+	INDIVIDUAL_STORE = 'individual_store',
+	INDIVIDUAL_USER = 'individual_user',
+	CUSTOM_COUPON = 'custom_coupon',
+	REFERRAL_CODE = 'referral_code',
+	REFERRAL_REWARD = 'referral_reward',
+}
+
+export enum CouponExpirationReason {
+	DURATION = 'duration',
+	SPEND_LIMIT = 'spendLimit',
+	TOTAL_ORDER_LIMIT = 'totalOrderLimit',
+}
+
+export enum FavouriteType {
+	PRODUCT = 'product',
+	SHOP = 'shop',
+}
+
+export enum MarketingType {
+	DISCOUNT = 'discount',
+	BUY1GET1 = 'buy1get1',
+	FREE_DELIVERY = 'free_delivery',
+	FEATURED = 'featured',
+	LOYALTY_POINT = 'loyalty_point',
+	PUNCH_MARKETING = 'punch_marketing',
+}
+
+export enum MarketingStatus {
+	ACTIVE = 'active',
+	PAUSED = 'paused',
+	EXPIRED = 'expired',
+	DELETED = 'deleted',
 }

@@ -1,0 +1,16 @@
+import { getDiscriminatorModelForClass, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { CouponType } from '../../../../utilities/enum';
+import { User } from '../user.model';
+import { Coupon, CouponModel } from '../coupon.model';
+
+export class ReferralCodeCoupon extends Coupon {
+	public couponType = CouponType.REFERRAL_CODE as const;
+
+	public orderLimitPerUser = 1 as const;
+
+	@prop({ required: true, ref: () => User })
+	public referralUser!: Ref<User>;
+}
+
+export const ReferralCodeCouponModel: ReturnModelType<typeof ReferralCodeCoupon> =
+	getDiscriminatorModelForClass(CouponModel, ReferralCodeCoupon, CouponType.REFERRAL_CODE);
