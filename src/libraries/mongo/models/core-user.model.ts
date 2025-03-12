@@ -1,7 +1,7 @@
 import { modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Status } from '../../../utilities/enum';
-import { createGlobalModel } from '..';
+import { createGlobalModel } from '../../mongo';
 
 @modelOptions({ schemaOptions: { collection: 'users' } })
 export class CoreUser extends TimeStamps {

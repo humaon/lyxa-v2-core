@@ -2,7 +2,7 @@ import { prop, ReturnModelType } from '@typegoose/typegoose';
 import { CoreAuthIdentity, CoreAuthIdentityModel } from '../core-auth-identity.model';
 import { OTPFields } from '../embedded/otp-fields.model';
 import { CoreAuthIdentityType } from '../../../../utilities/enum';
-import { createGlobalDiscriminatorModel } from '../..';
+import { createGlobalDiscriminatorModel } from '../../../mongo';
 
 export class CorePhoneAuthIdentity extends CoreAuthIdentity {
 	@prop({ required: true, type: String })
