@@ -1,66 +1,56 @@
-import { z } from "zod";
-import { ZodValidation } from "./global-validation";
-import {
-  GeoLocationType,
-  HolidayWorkStatus,
-  WeekDay,
-  WorkStatus
-} from "../enum";
+import { z } from 'zod';
+import { ZodValidation } from './global-validation';
+import { GeoLocationType, HolidayWorkStatus, WeekDay, WorkStatus } from '../enum';
 
 /**
  * Define allowed MongoDB sort orders
  */
-const SortOrderSchema = z.union([
-  z.literal(1),
-  z.literal(-1),
-  z.literal("asc"),
-  z.literal("desc")
-]);
+const SortOrderSchema = z.union([z.literal(1), z.literal(-1), z.literal('asc'), z.literal('desc')]);
 
 /**
  * Define MongoDB query schema (fields + operators) using lazy evaluation to avoid circular dependency
  */
 const MongoQuerySchema: z.ZodType<Record<string, any>> = z.lazy(() =>
-  z.record(z.union([z.any(), MongoOperatorsSchema]))
+	z.record(z.union([z.any(), MongoOperatorsSchema]))
 );
 
 /**
  * Define allowed MongoDB query operators
  */
 const MongoOperatorsSchema = z.object({
-  $eq: z.any().optional(),
-  $ne: z.any().optional(),
-  $gt: z.any().optional(),
-  $gte: z.any().optional(),
-  $lt: z.any().optional(),
-  $lte: z.any().optional(),
-  $in: z.array(z.any()).optional(),
-  $nin: z.array(z.any()).optional(),
-  $exists: z.boolean().optional(),
-  $regex: z.string().optional(),
-  $and: z.array(MongoQuerySchema).optional(),
-  $or: z.array(MongoQuerySchema).optional(),
-  $not: MongoQuerySchema.optional(),
-  $nor: z.array(MongoQuerySchema).optional()
+	$eq: z.any().optional(),
+	$ne: z.any().optional(),
+	$gt: z.any().optional(),
+	$gte: z.any().optional(),
+	$lt: z.any().optional(),
+	$lte: z.any().optional(),
+	$in: z.array(z.any()).optional(),
+	$nin: z.array(z.any()).optional(),
+	$exists: z.boolean().optional(),
+	$regex: z.string().optional(),
+	$and: z.array(MongoQuerySchema).optional(),
+	$or: z.array(MongoQuerySchema).optional(),
+	$not: MongoQuerySchema.optional(),
+	$nor: z.array(MongoQuerySchema).optional(),
 });
 
 /**
  * Define the filter schema using MongoQuerySchema
  */
 export const FilterSchema = z
-  .object({
-    limit: z
-      .number()
-      .min(1, { message: "Limit must be greater than 0." })
-      .max(100, { message: "Limit cannot exceed 100." })
-      .default(10),
-    skip: z.number().min(0, { message: "Skip cannot be negative." }).default(0),
-    sort: z.record(z.string(), SortOrderSchema).optional(),
-    query: MongoQuerySchema.optional(),
-    select: z.array(z.string()).optional(),
-    populate: z.array(z.string()).optional()
-  })
-  .optional();
+	.object({
+		limit: z
+			.number()
+			.min(1, { message: 'Limit must be greater than 0.' })
+			.max(100, { message: 'Limit cannot exceed 100.' })
+			.default(10),
+		skip: z.number().min(0, { message: 'Skip cannot be negative.' }).default(0),
+		sort: z.record(z.string(), SortOrderSchema).optional(),
+		query: MongoQuerySchema.optional(),
+		select: z.array(z.string()).optional(),
+		populate: z.array(z.string()).optional(),
+	})
+	.optional();
 
 /**
  * Infer TypeScript type from Zod schema
@@ -70,10 +60,7 @@ export type FilterDTO = z.infer<typeof FilterSchema>;
 /**
  * Define String schema
  */
-export const StringSchema = z
-  .string()
-  .min(1, "String cannot be empty")
-  .max(255, "String is too long");
+export const StringSchema = z.string().min(1, 'String cannot be empty').max(255, 'String is too long');
 
 /**
  * Common address validation schema that can be reused across models.
@@ -88,23 +75,15 @@ export const StringSchema = z
  * ```
  */
 export const AddressSchema = z.object({
-  address: ZodValidation.string("Address"),
-  description: ZodValidation.string("Description").optional(),
-  city: ZodValidation.string("City"),
-  state: ZodValidation.string("State"),
-  country: ZodValidation.string("Country"),
-  geoLocationType: ZodValidation.enumType(
-    GeoLocationType,
-    "GeoLocationType"
-  ).default(GeoLocationType.POINT),
-  coordinates: ZodValidation.array(
-    ZodValidation.number("Coordinate"),
-    "Coordinates",
-    2,
-    2
-  ),
-  latitude: ZodValidation.number("Latitude"),
-  longitude: ZodValidation.number("Longitude")
+	address: ZodValidation.string('Address'),
+	description: ZodValidation.string('Description').optional(),
+	city: ZodValidation.string('City'),
+	state: ZodValidation.string('State'),
+	country: ZodValidation.string('Country'),
+	geoLocationType: ZodValidation.enumType(GeoLocationType, 'GeoLocationType').default(GeoLocationType.POINT),
+	coordinates: ZodValidation.array(ZodValidation.number('Coordinate'), 'Coordinates', 2, 2),
+	latitude: ZodValidation.number('Latitude'),
+	longitude: ZodValidation.number('Longitude'),
 });
 
 /**
@@ -120,11 +99,11 @@ export const AddressSchema = z.object({
  * ```
  */
 export const UserAddressSchema = AddressSchema.extend({
-  addressLabel: ZodValidation.string("Address Label"),
-  apartment: ZodValidation.string("Apartment"),
-  buildingName: ZodValidation.string("Building Name"),
-  deliveryOption: ZodValidation.string("Delivery Option").optional(),
-  instructions: ZodValidation.string("Instructions").optional()
+	addressLabel: ZodValidation.string('Address Label'),
+	apartment: ZodValidation.string('Apartment'),
+	buildingName: ZodValidation.string('Building Name'),
+	deliveryOption: ZodValidation.string('Delivery Option').optional(),
+	instructions: ZodValidation.string('Instructions').optional(),
 });
 
 /**
@@ -140,8 +119,8 @@ export const UserAddressSchema = AddressSchema.extend({
  * ```
  */
 export const DurationSchema = z.object({
-  start: ZodValidation.date("Start"),
-  end: ZodValidation.date("End").optional()
+	start: ZodValidation.date('Start'),
+	end: ZodValidation.date('End').optional(),
 });
 
 /**
@@ -157,23 +136,57 @@ export const DurationSchema = z.object({
  * ```
  */
 const StartEndTimeSchema = z.object({
-  start: ZodValidation.string("Start"),
-  end: ZodValidation.string("End")
+	start: ZodValidation.string('Start'),
+	end: ZodValidation.string('End'),
 });
 
 export const NormalHourSchema = z.object({
-  day: ZodValidation.enumType(WeekDay, "Day"),
-  status: ZodValidation.enumType(WorkStatus, "Status"),
-  openingHours: ZodValidation.array(StartEndTimeSchema).default([])
+	day: ZodValidation.enumType(WeekDay, 'Day'),
+	status: ZodValidation.enumType(WorkStatus, 'Status'),
+	openingHours: ZodValidation.array(StartEndTimeSchema).default([]),
 });
 
 export const HolidayHourSchema = z.object({
-  date: ZodValidation.date("Date"),
-  status: ZodValidation.enumType(HolidayWorkStatus, "Status"),
-  closingHour: StartEndTimeSchema
+	date: ZodValidation.date('Date'),
+	status: ZodValidation.enumType(HolidayWorkStatus, 'Status'),
+	closingHour: StartEndTimeSchema,
 });
 
 export const WorkHourSettingSchema = z.object({
-  normalHours: ZodValidation.array(NormalHourSchema).default([]),
-  holidayHours: ZodValidation.array(HolidayHourSchema).default([])
+	normalHours: ZodValidation.array(NormalHourSchema).default([]),
+	holidayHours: ZodValidation.array(HolidayHourSchema).default([]),
+});
+
+/**
+ * Schema for validating user login credentials.
+ * This schema ensures that the provided email and password meet the required validation rules.
+ *
+ * @example
+ * ```typescript
+ * const credentials = {
+ *   email: 'user@example.com',
+ *   password: 'securePassword123',
+ * };
+ * ```
+ */
+export const LoginSchema = z.object({
+	email: ZodValidation.email('Email'),
+	password: ZodValidation.string('Password'),
+});
+
+/**
+ * Schema for validating token data, typically used for authentication.
+ * This schema ensures that the provided access token and refresh token are valid strings.
+ *
+ * @example
+ * ```typescript
+ * const tokens = {
+ *   accessToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+ *   refreshToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+ * };
+ * ```
+ */
+export const TokenSchema = z.object({
+	accessToken: ZodValidation.string('AccessToken'),
+	refreshToken: ZodValidation.string('RefreshToken'),
 });
