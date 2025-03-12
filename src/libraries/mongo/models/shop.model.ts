@@ -15,7 +15,7 @@ import { Address } from './shared/address.model';
 import { ShopDocument } from './embedded/shop-document.model';
 import { WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
-import { Zone } from './zone.model.';
+import { Zone } from './zone.model';
 
 @modelOptions({ schemaOptions: { collection: 'shops' }, options: { allowMixed: Severity.ALLOW } })
 export class Shop extends TimeStamps {

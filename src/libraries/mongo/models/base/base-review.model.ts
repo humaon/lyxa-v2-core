@@ -1,11 +1,11 @@
 import { mongoose, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { User } from '../user.model';
+import { CoreUser } from '../core-user.model';
 import { Order } from '../order.model';
 
 export class BaseReview extends TimeStamps {
-	@prop({ required: true, ref: () => User })
-	public user!: Ref<User>;
+	@prop({ required: true, ref: () => CoreUser })
+	public user!: Ref<CoreUser>;
 
 	@prop({ required: true, type: String })
 	public description!: string;

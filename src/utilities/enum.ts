@@ -118,7 +118,7 @@ export enum SectionType {
 	NEAR_ME = 'near_me',
 }
 
-export enum AuthIdentityType {
+export enum CoreAuthIdentityType {
 	EMAIL = 'email',
 	PHONE = 'phone',
 	GOOGLE = 'google',

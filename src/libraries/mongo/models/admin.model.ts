@@ -13,9 +13,6 @@ export class Admin extends TimeStamps {
 	@prop({ required: true, type: String })
 	public phoneNumber!: string;
 
-	@prop({ type: Boolean, default: false })
-	public isPhoneVerified?: boolean;
-
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: string;
 }

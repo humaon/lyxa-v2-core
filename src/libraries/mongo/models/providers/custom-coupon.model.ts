@@ -1,15 +1,15 @@
 import { getDiscriminatorModelForClass, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
 import { CouponType, ItemType } from '../../../../utilities/enum';
 import { BaseCoupon } from '../base/base-coupon.model';
-import { User } from '../user.model';
+import { CoreUser } from '../core-user.model';
 import { Shop } from '../shop.model';
 import { CouponModel } from '../coupon.model';
 
 export class CustomCoupon extends BaseCoupon {
 	public couponType = CouponType.CUSTOM_COUPON as const;
 
-	@prop({ required: true, ref: () => User })
-	public influencer!: Ref<User>;
+	@prop({ required: true, ref: () => CoreUser })
+	public influencer!: Ref<CoreUser>;
 
 	@prop({ type: [String], enum: ItemType, default: [] })
 	public itemTypes?: ItemType[];
