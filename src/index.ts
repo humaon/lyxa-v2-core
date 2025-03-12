@@ -12,6 +12,7 @@ import {TwilioService} from "./libraries/twilio";
 import {FirebaseService} from "./libraries/firebase";
 import {initEventBus, subscribeToEvent} from "./libraries/event";
 import {SubscriptionRegistry} from "./libraries/event/registry/SubscriptionRegistry";
+import {AuthEntityType, signTokenPair} from "./libraries/auth";
 
 export { ConfigurationOptions } from "./libraries/configuration";
 export { EnvironmentConfigurationType } from "./libraries/configuration/types/EnvironmentConfigurationType";
@@ -105,7 +106,3 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 export function getLibraries(): LibraryManager {
     return Container.get(LibraryManager)
 }
-
-bootstrapCore({environment: EnvironmentConfigurationType.DEV, instanceType: "attemptedStartup"}).then(async f => {
-    console.log("Started up.")
-})
