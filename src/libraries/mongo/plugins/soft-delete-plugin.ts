@@ -1,17 +1,22 @@
-import { Schema, Query, Model } from 'mongoose';
-import { getModelForClass, ReturnModelType } from '@typegoose/typegoose';
-import { AnyParamConstructor } from '@typegoose/typegoose/lib/types';
+import { Schema, Query, Model } from "mongoose";
+import {
+  getModelForClass,
+  ReturnModelType,
+  mongoose,
+} from "@typegoose/typegoose";
+import { AnyParamConstructor } from "@typegoose/typegoose/lib/types";
+import { FilterDTO } from "../../../utilities/validation";
 
 /**
  * Interface for models with soft delete capabilities
  */
 export interface SoftDeleteModel<T> extends Model<T> {
-  softDelete(id: string): Promise<any>;
-  softDeleteMany(filter?: any): Promise<any>;
-  restore(id: string): Promise<any>;
-  restoreMany(filter?: any): Promise<any>;
-  findWithDeleted(filter?: any): any;
-  findDeleted(filter?: any): any;
+  softDelete(_id: mongoose.Types.ObjectId): Promise<any>;
+  softDeleteMany(filter?: FilterDTO): Promise<any>;
+  restore(_id: mongoose.Types.ObjectId): Promise<any>;
+  restoreMany(filter?: FilterDTO): Promise<any>;
+  findWithDeleted(filter?: FilterDTO): any;
+  findDeleted(filter?: FilterDTO): any;
 }
 
 /**
@@ -31,7 +36,7 @@ export class SoftDelete {
    */
   public static applyToSchema(schema: Schema): void {
     // Add deletedAt field if it doesn't exist
-    if (!schema.path('deletedAt')) {
+    if (!schema.path("deletedAt")) {
       schema.add({
         deletedAt: {
           type: Date,
@@ -43,10 +48,10 @@ export class SoftDelete {
 
     // Add schema middleware
     this.addQueryMiddleware(schema);
-    
+
     // Add instance methods
     this.addInstanceMethods(schema);
-    
+
     // Add static methods
     this.addStaticMethods(schema);
   }
@@ -55,7 +60,7 @@ export class SoftDelete {
    * Apply soft delete plugin globally to all mongoose schemas
    */
   public static applyGlobally(): void {
-    const mongoose = require('mongoose');
+    const mongoose = require("mongoose");
     mongoose.plugin((schema: Schema) => this.applyToSchema(schema));
   }
 
@@ -76,27 +81,31 @@ export class SoftDelete {
    * @param schema Schema to add middleware to
    */
   private static addQueryMiddleware(schema: Schema): void {
-    const queryMiddleware = function(this: Query<any, any>) {
+    const queryMiddleware = function (this: Query<any, any>) {
       if (!this.getQuery().deletedAt) {
         this.where({ deletedAt: null });
       }
     };
 
     // Apply middleware to relevant query methods
-    schema.pre('find', queryMiddleware);
-    schema.pre('findOne', queryMiddleware);
-    schema.pre('findOneAndUpdate', queryMiddleware);
-    schema.pre('findOneAndDelete', queryMiddleware);
-    schema.pre('findOneAndReplace', queryMiddleware);
-    schema.pre('updateOne', queryMiddleware);
-    schema.pre('updateMany', queryMiddleware);
+    schema.pre("find", queryMiddleware);
+    schema.pre("findOne", queryMiddleware);
+    schema.pre("findOneAndUpdate", queryMiddleware);
+    schema.pre("findOneAndDelete", queryMiddleware);
+    schema.pre("findOneAndReplace", queryMiddleware);
+    schema.pre("updateOne", queryMiddleware);
+    schema.pre("updateMany", queryMiddleware);
     // TypeScript workaround for count hook
-    (schema as any).pre('count', queryMiddleware);
-    schema.pre('countDocuments', queryMiddleware);
+    (schema as any).pre("count", queryMiddleware);
+    schema.pre("countDocuments", queryMiddleware);
 
     // Override findById to respect soft delete
-    schema.statics.findById = function(id: any, projection?: any, options?: any) {
-      return this.findOne({ _id: id, deletedAt: null }, projection, options);
+    schema.statics.findById = function (
+      _id: mongoose.Types.ObjectId,
+      projection?: any,
+      options?: any
+    ) {
+      return this.findOne({ _id, deletedAt: null }, projection, options);
     };
   }
 
@@ -105,12 +114,12 @@ export class SoftDelete {
    * @param schema Schema to add methods to
    */
   private static addInstanceMethods(schema: Schema): void {
-    schema.methods.softDelete = function() {
+    schema.methods.softDelete = function () {
       this.deletedAt = new Date();
       return this.save();
     };
 
-    schema.methods.restore = function() {
+    schema.methods.restore = function () {
       this.deletedAt = null;
       return this.save();
     };
@@ -121,37 +130,41 @@ export class SoftDelete {
    * @param schema Schema to add methods to
    */
   private static addStaticMethods(schema: Schema): void {
-    schema.statics.softDelete = async function(id: string) {
-     
-      const result = await this.updateOne({ _id: id }, { deletedAt: new Date() });
+    schema.statics.softDelete = async function (_id: mongoose.Types.ObjectId) {
+      const result = await this.updateOne(
+        { _id },
+        { deletedAt: new Date() }
+      );
       return result.modifiedCount > 0;
     };
 
-    schema.statics.softDeleteMany = function(filter = {}) {
+    schema.statics.softDeleteMany = function (filter = {}) {
       return this.updateMany(filter, { deletedAt: new Date() });
     };
 
-    schema.statics.restore = function(id: string) {
-      return this.updateOne({ _id: id }, { deletedAt: null });
+    schema.statics.restore = function (_id: mongoose.Types.ObjectId) {
+      return this.updateOne({ _id }, { deletedAt: null });
     };
 
-    schema.statics.restoreMany = function(filter = {}) {
+    schema.statics.restoreMany = function (filter = {}) {
       return this.updateMany(filter, { deletedAt: null });
     };
 
-    schema.statics.findWithDeleted = function(filter = {}) {
+    schema.statics.findWithDeleted = function (filter = {}) {
       return this.find(filter);
     };
 
-    schema.statics.findDeleted = function(filter = {}) {
+    schema.statics.findDeleted = function (filter = {}) {
       return this.find({ ...filter, deletedAt: { $ne: null } });
     };
   }
 }
 
 // Export convenience functions with the same names as before for backward compatibility
-export const softDeletePlugin = (schema: Schema): void => SoftDelete.applyToSchema(schema);
+export const softDeletePlugin = (schema: Schema): void =>
+  SoftDelete.applyToSchema(schema);
 export const applySoftDeletePlugin = (): void => SoftDelete.applyGlobally();
 export const createSoftDeleteModel = <T extends SoftDeleteBase>(
   modelClass: AnyParamConstructor<T>
-): SoftDeleteModel<T> & ReturnModelType<AnyParamConstructor<T>> => SoftDelete.createModel(modelClass);
+): SoftDeleteModel<T> & ReturnModelType<AnyParamConstructor<T>> =>
+  SoftDelete.createModel(modelClass);
