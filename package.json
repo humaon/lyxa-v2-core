@@ -1,6 +1,6 @@
 {
   "name": "@lyxa.ai/core",
-  "version": "1.0.13",
+  "version": "1.0.15",
   "description": "The Core system of the Lyxa services.",
   "author": "elie <42282499+Internalizable@users.noreply.github.com>",
   "license": "MIT",
@@ -20,7 +20,7 @@
     "@trpc/client": "^10.45.2",
     "@trpc/server": "^10.45.2",
     "@typegoose/typegoose": "^12.10.1",
-    "@types/amqplib": "^0.10.6",
+    "@types/amqplib": "^0.10.7",
     "@types/node": "^22.10.2",
     "@types/twilio": "^3.19.3",
     "amqplib": "^0.10.5",
