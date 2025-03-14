@@ -190,3 +190,12 @@ export const TokenSchema = z.object({
 	accessToken: ZodValidation.string('AccessToken'),
 	refreshToken: ZodValidation.string('RefreshToken'),
 });
+
+
+/**
+ * Schema validation for sorting order
+ */
+export const UpdateSortingOrderSchema = z.object({
+	startIndex: ZodValidation.number('StartIndex').default(1),
+	list: ZodValidation.array(ZodValidation.objectId('_id'), 'List', 1),
+});
