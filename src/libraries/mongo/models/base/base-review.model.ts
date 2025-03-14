@@ -20,7 +20,7 @@ export class BaseReview extends TimeStamps {
 	public tags?: string[];
 
 	@prop({ type: Boolean, default: true })
-	public visible?: boolean;
+	public isVisible?: boolean;
 
 	@prop({ type: mongoose.Types.ObjectId })
 	public deletedBy?: mongoose.Types.ObjectId;
