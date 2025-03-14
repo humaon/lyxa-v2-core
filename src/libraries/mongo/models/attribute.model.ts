@@ -32,4 +32,3 @@ export class Attribute extends TimeStamps {
 	@prop({ type: [AttributeItem], default: [] })
 	public items?: AttributeItem[];
 }
-

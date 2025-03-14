@@ -1,350 +1,273 @@
-import {
-  getDiscriminatorModelForClass,
-  getModelForClass,
-  ReturnModelType,
-} from "@typegoose/typegoose";
-import { Admin } from "./admin.model";
-import { AdminAccessControl } from "./admin-access-control.model";
-import { ActivityLog } from "./activity-log.model";
-import { AppScreenSetting } from "./app-screen-setting.model";
-import { Attribute } from "./attribute.model";
-import { Banner } from "./banner.model";
-import { BOBFinance } from "./bob-finance.model";
-import { Brand } from "./brand.model";
-import { Category } from "./category.model";
-import { Counter } from "./counter.model";
-import { Coupon } from "./coupon.model";
-import { DealSetting } from "./deal-setting.model";
-import { Dish } from "./dish.model";
-import { Faq } from "./faq.model";
-import { Favourite } from "./favourite.model";
-import { FeaturedSetting } from "./featured-setting.model";
-import { FilterContainer } from "./filter-container.model";
-import { ListContainer } from "./list-container.model";
-import { LoyaltyPointCategory } from "./loyalty-point-category.model";
-import { LoyaltyPointSetting } from "./loyalty-point-setting.model";
-import { Marketing } from "./marketing.model";
-import { MealPlan } from "./meal-plan.model";
-import { Nutrition } from "./nutrition.model";
-import { Parent } from "./parent.model";
-import { ProductMarketing } from "./product-marketing.model";
-import { Product } from "./product.model";
-import { PunchMarketingHistory } from "./punch-marketing-history.model";
-import { RatingSetting } from "./rating-setting.model";
-import { ReferralSetting } from "./referral-setting.model";
-import { RequestArea } from "./request-area.model";
-import { RiderReview } from "./rider-review.model";
-import { Role } from "./role.model";
-import { createGlobalModel } from "../../mongo";
-import { Setting } from "./setting.model";
-import { ShopAccessControl } from "./shop-access-control.model";
-import { ShopCategory } from "./shop-category.model";
-import { ShopMealPlan } from "./shop-meal-plan.model";
-import { ShopProduct } from "./shop-product.model";
-import { ShopReview } from "./shop-review.model";
-import { Shop } from "./shop.model";
-import { SubscriptionSetting } from "./subscription-setting.model";
-import { Subscription } from "./subscription.model";
-import { Tag } from "./tag.model";
-import { Zone } from "./zone.model";
-import { Buy1Get1Marketing } from "./providers/buy1-get1-marketing.model";
-import { CouponType, MarketingType } from "../../../utilities/enum";
-import { CustomCoupon } from "./providers/custom-coupon.model";
-import { DiscountMarketing } from "./providers/discount-marketing.model";
-import { FeaturedMarketing } from "./providers/featured-marketing.model";
-import { FreeDeliveryMarketing } from "./providers/free-delivery-marketing.model";
-import { GlobalCoupon } from "./providers/global-coupon.model";
-import { IndividualStoreCoupon } from "./providers/individual-store-coupon.model";
-import { IndividualUserCoupon } from "./providers/individual-user-coupon.model";
-import { LoyaltyPointMarketing } from "./providers/loyalty-point-marketing.model";
-import { PunchMarketing } from "./providers/punch-marketing.model";
-import { ReferralCodeCoupon } from "./providers/referral-code-coupon.model";
-import { ReferralRewardCoupon } from "./providers/referral-reward-coupon.model";
+import { getDiscriminatorModelForClass, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
+import { Admin } from './admin.model';
+import { AdminAccessControl } from './admin-access-control.model';
+import { ActivityLog } from './activity-log.model';
+import { AppScreenSetting } from './app-screen-setting.model';
+import { Attribute } from './attribute.model';
+import { Banner } from './banner.model';
+import { BOBFinance } from './bob-finance.model';
+import { Brand } from './brand.model';
+import { Category } from './category.model';
+import { Counter } from './counter.model';
+import { Coupon } from './coupon.model';
+import { DealSetting } from './deal-setting.model';
+import { Dish } from './dish.model';
+import { Faq } from './faq.model';
+import { Favourite } from './favourite.model';
+import { FeaturedSetting } from './featured-setting.model';
+import { FilterContainer } from './filter-container.model';
+import { ListContainer } from './list-container.model';
+import { LoyaltyPointCategory } from './loyalty-point-category.model';
+import { LoyaltyPointSetting } from './loyalty-point-setting.model';
+import { Marketing } from './marketing.model';
+import { MealPlan } from './meal-plan.model';
+import { Nutrition } from './nutrition.model';
+import { Parent } from './parent.model';
+import { ProductMarketing } from './product-marketing.model';
+import { Product } from './product.model';
+import { PunchMarketingHistory } from './punch-marketing-history.model';
+import { RatingSetting } from './rating-setting.model';
+import { ReferralSetting } from './referral-setting.model';
+import { RequestArea } from './request-area.model';
+import { RiderReview } from './rider-review.model';
+import { Role } from './role.model';
+import { createGlobalModel } from '../../mongo';
+import { Setting } from './setting.model';
+import { ShopAccessControl } from './shop-access-control.model';
+import { ShopCategory } from './shop-category.model';
+import { ShopMealPlan } from './shop-meal-plan.model';
+import { ShopProduct } from './shop-product.model';
+import { ShopReview } from './shop-review.model';
+import { Shop } from './shop.model';
+import { SubscriptionSetting } from './subscription-setting.model';
+import { Subscription } from './subscription.model';
+import { Tag } from './tag.model';
+import { Zone } from './zone.model';
+import { Buy1Get1Marketing } from './providers/buy1-get1-marketing.model';
+import { CouponType, MarketingType } from '../../../utilities/enum';
+import { CustomCoupon } from './providers/custom-coupon.model';
+import { DiscountMarketing } from './providers/discount-marketing.model';
+import { FeaturedMarketing } from './providers/featured-marketing.model';
+import { FreeDeliveryMarketing } from './providers/free-delivery-marketing.model';
+import { GlobalCoupon } from './providers/global-coupon.model';
+import { IndividualStoreCoupon } from './providers/individual-store-coupon.model';
+import { IndividualUserCoupon } from './providers/individual-user-coupon.model';
+import { LoyaltyPointMarketing } from './providers/loyalty-point-marketing.model';
+import { PunchMarketing } from './providers/punch-marketing.model';
+import { ReferralCodeCoupon } from './providers/referral-code-coupon.model';
+import { ReferralRewardCoupon } from './providers/referral-reward-coupon.model';
 
-export const ActivityLogModel: ReturnModelType<typeof ActivityLog> =
-  getModelForClass(ActivityLog);
-export * from "./activity-log.model";
+export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
+export * from './activity-log.model';
 
-export const AdminModel: ReturnModelType<typeof Admin> =
-  getModelForClass(Admin);
-export * from "./admin.model";
+export const AdminModel: ReturnModelType<typeof Admin> = getModelForClass(Admin);
+export * from './admin.model';
 
-export const AdminAccessControlModel: ReturnModelType<
-  typeof AdminAccessControl
-> = getModelForClass(AdminAccessControl);
-export * from "./admin-access-control.model";
+export const AdminAccessControlModel: ReturnModelType<typeof AdminAccessControl> =
+	getModelForClass(AdminAccessControl);
+export * from './admin-access-control.model';
 
 export const AppScreenSettingModel: ReturnModelType<typeof AppScreenSetting> =
-  getModelForClass(AppScreenSetting);
-export * from "./app-screen-setting.model";
+	getModelForClass(AppScreenSetting);
+export * from './app-screen-setting.model';
 
-export const AttributeModel: ReturnModelType<typeof Attribute> =
-  getModelForClass(Attribute);
-export * from "./attribute.model";
+export const AttributeModel: ReturnModelType<typeof Attribute> = getModelForClass(Attribute);
+export * from './attribute.model';
 
-export const BannerModel: ReturnModelType<typeof Banner> =
-  getModelForClass(Banner);
-export * from "./banner.model";
+export const BannerModel: ReturnModelType<typeof Banner> = getModelForClass(Banner);
+export * from './banner.model';
 
-export const BOBFinanceModel: ReturnModelType<typeof BOBFinance> =
-  getModelForClass(BOBFinance);
-export * from "./bob-finance.model";
+export const BOBFinanceModel: ReturnModelType<typeof BOBFinance> = getModelForClass(BOBFinance);
+export * from './bob-finance.model';
 
-export const BrandModel: ReturnModelType<typeof Brand> =
-  getModelForClass(Brand);
-export * from "./brand.model";
+export const BrandModel: ReturnModelType<typeof Brand> = getModelForClass(Brand);
+export * from './brand.model';
 
-export const CategoryModel: ReturnModelType<typeof Category> =
-  getModelForClass(Category);
-export * from "./category.model";
+export const CategoryModel: ReturnModelType<typeof Category> = getModelForClass(Category);
+export * from './category.model';
 
 // export * from './core-auth-identity.model';
 // export * from './core-user.model';
 
-export const CounterModel: ReturnModelType<typeof Counter> =
-  getModelForClass(Counter);
-export * from "./counter.model";
+export const CounterModel: ReturnModelType<typeof Counter> = getModelForClass(Counter);
+export * from './counter.model';
 
-export const CouponModel: ReturnModelType<typeof Coupon> =
-  getModelForClass(Coupon);
-export * from "./coupon.model";
+export const CouponModel: ReturnModelType<typeof Coupon> = getModelForClass(Coupon);
+export * from './coupon.model';
 
-export const DealSettingModel: ReturnModelType<typeof DealSetting> =
-  getModelForClass(DealSetting);
-export * from "./deal-setting.model";
+export const DealSettingModel: ReturnModelType<typeof DealSetting> = getModelForClass(DealSetting);
+export * from './deal-setting.model';
 
 export const DishModel: ReturnModelType<typeof Dish> = getModelForClass(Dish);
-export * from "./dish.model";
+export * from './dish.model';
 
 export const FaqModel: ReturnModelType<typeof Faq> = getModelForClass(Faq);
-export * from "./faq.model";
+export * from './faq.model';
 
-export const FavouriteModel: ReturnModelType<typeof Favourite> =
-  getModelForClass(Favourite);
-export * from "./favourite.model";
+export const FavouriteModel: ReturnModelType<typeof Favourite> = getModelForClass(Favourite);
+export * from './favourite.model';
 
 export const FeaturedSettingModel: ReturnModelType<typeof FeaturedSetting> =
-  getModelForClass(FeaturedSetting);
-export * from "./featured-setting.model";
+	getModelForClass(FeaturedSetting);
+export * from './featured-setting.model';
 
 export const FilterContainerModel: ReturnModelType<typeof FilterContainer> =
-  getModelForClass(FilterContainer);
-export * from "./filter-container.model";
+	getModelForClass(FilterContainer);
+export * from './filter-container.model';
 
-export const ListContainerModel: ReturnModelType<typeof ListContainer> =
-  getModelForClass(ListContainer);
-export * from "./list-container.model";
+export const ListContainerModel: ReturnModelType<typeof ListContainer> = getModelForClass(ListContainer);
+export * from './list-container.model';
 
-export const LoyaltyPointCategoryModel: ReturnModelType<
-  typeof LoyaltyPointCategory
-> = getModelForClass(LoyaltyPointCategory);
-export * from "./loyalty-point-category.model";
+export const LoyaltyPointCategoryModel: ReturnModelType<typeof LoyaltyPointCategory> =
+	getModelForClass(LoyaltyPointCategory);
+export * from './loyalty-point-category.model';
 
-export const LoyaltyPointSettingModel: ReturnModelType<
-  typeof LoyaltyPointSetting
-> = getModelForClass(LoyaltyPointSetting);
-export * from "./loyalty-point-setting.model";
+export const LoyaltyPointSettingModel: ReturnModelType<typeof LoyaltyPointSetting> =
+	getModelForClass(LoyaltyPointSetting);
+export * from './loyalty-point-setting.model';
 
-export const MarketingModel: ReturnModelType<typeof Marketing> =
-  getModelForClass(Marketing);
-export * from "./marketing.model";
+export const MarketingModel: ReturnModelType<typeof Marketing> = getModelForClass(Marketing);
+export * from './marketing.model';
 
-export const MealPlanModel: ReturnModelType<typeof MealPlan> =
-  getModelForClass(MealPlan);
-export * from "./meal-plan.model";
+export const MealPlanModel: ReturnModelType<typeof MealPlan> = getModelForClass(MealPlan);
+export * from './meal-plan.model';
 
-export const NotificationModel: ReturnModelType<typeof Notification> =
-  getModelForClass(Notification);
-export * from "./notification.model";
+export const NotificationModel: ReturnModelType<typeof Notification> = getModelForClass(Notification);
+export * from './notification.model';
 
-export const NutritionModel: ReturnModelType<typeof Nutrition> =
-  getModelForClass(Nutrition);
-export * from "./nutrition.model";
+export const NutritionModel: ReturnModelType<typeof Nutrition> = getModelForClass(Nutrition);
+export * from './nutrition.model';
 
-export * from "./order.model";
+export * from './order.model';
 
-export const ParentModel: ReturnModelType<typeof Parent> =
-  getModelForClass(Parent);
-export * from "./parent.model";
+export const ParentModel: ReturnModelType<typeof Parent> = getModelForClass(Parent);
+export * from './parent.model';
 
-export * from "./payout.model";
+export * from './payout.model';
 
 export const ProductMarketingModel: ReturnModelType<typeof ProductMarketing> =
-  getModelForClass(ProductMarketing);
-export * from "./product-marketing.model";
+	getModelForClass(ProductMarketing);
+export * from './product-marketing.model';
 
-export const ProductModel: ReturnModelType<typeof Product> =
-  getModelForClass(Product);
-export * from "./product.model";
+export const ProductModel: ReturnModelType<typeof Product> = getModelForClass(Product);
+export * from './product.model';
 
-export const PunchMarketingHistoryModel: ReturnModelType<
-  typeof PunchMarketingHistory
-> = getModelForClass(PunchMarketingHistory);
-export * from "./punch-marketing-history.model";
+export const PunchMarketingHistoryModel: ReturnModelType<typeof PunchMarketingHistory> =
+	getModelForClass(PunchMarketingHistory);
+export * from './punch-marketing-history.model';
 
-export const RatingSettingModel: ReturnModelType<typeof RatingSetting> =
-  getModelForClass(RatingSetting);
-export * from "./rating-setting.model";
+export const RatingSettingModel: ReturnModelType<typeof RatingSetting> = getModelForClass(RatingSetting);
+export * from './rating-setting.model';
 
 export const ReferralSettingModel: ReturnModelType<typeof ReferralSetting> =
-  getModelForClass(ReferralSetting);
-export * from "./referral-setting.model";
+	getModelForClass(ReferralSetting);
+export * from './referral-setting.model';
 
-export const RequestAreaModel: ReturnModelType<typeof RequestArea> =
-  getModelForClass(RequestArea);
-export * from "./request-area.model";
+export const RequestAreaModel: ReturnModelType<typeof RequestArea> = getModelForClass(RequestArea);
+export * from './request-area.model';
 
-export const RiderReviewModel: ReturnModelType<typeof RiderReview> =
-  getModelForClass(RiderReview);
-export * from "./rider-review.model";
+export const RiderReviewModel: ReturnModelType<typeof RiderReview> = getModelForClass(RiderReview);
+export * from './rider-review.model';
 
-export * from "./rider.model";
+export * from './rider.model';
 
 export const RoleModel: ReturnModelType<typeof Role> = createGlobalModel(Role);
-export * from "./role.model";
+export * from './role.model';
 
-export const SettingModel: ReturnModelType<typeof Setting> =
-  getModelForClass(Setting);
-export * from "./setting.model";
+export const SettingModel: ReturnModelType<typeof Setting> = getModelForClass(Setting);
+export * from './setting.model';
 
 export const ShopAccessControlModel: ReturnModelType<typeof ShopAccessControl> =
-  getModelForClass(ShopAccessControl);
-export * from "./shop-access-control.model";
+	getModelForClass(ShopAccessControl);
+export * from './shop-access-control.model';
 
-export const ShopCategoryModel: ReturnModelType<typeof ShopCategory> =
-  getModelForClass(ShopCategory);
-export * from "./shop-category.model";
+export const ShopCategoryModel: ReturnModelType<typeof ShopCategory> = getModelForClass(ShopCategory);
+export * from './shop-category.model';
 
-export const ShopMealPlanModel: ReturnModelType<typeof ShopMealPlan> =
-  getModelForClass(ShopMealPlan);
-export * from "./shop-meal-plan.model";
+export const ShopMealPlanModel: ReturnModelType<typeof ShopMealPlan> = getModelForClass(ShopMealPlan);
+export * from './shop-meal-plan.model';
 
-export const ShopProductModel: ReturnModelType<typeof ShopProduct> =
-  getModelForClass(ShopProduct);
-export * from "./shop-product.model";
+export const ShopProductModel: ReturnModelType<typeof ShopProduct> = getModelForClass(ShopProduct);
+export * from './shop-product.model';
 
-export const ShopReviewModel: ReturnModelType<typeof ShopReview> =
-  getModelForClass(ShopReview);
-export * from "./shop-review.model";
+export const ShopReviewModel: ReturnModelType<typeof ShopReview> = getModelForClass(ShopReview);
+export * from './shop-review.model';
 
 export const ShopModel: ReturnModelType<typeof Shop> = getModelForClass(Shop);
-export * from "./shop.model";
+export * from './shop.model';
 
-export const SubscriptionSettingModel: ReturnModelType<
-  typeof SubscriptionSetting
-> = getModelForClass(SubscriptionSetting);
-export * from "./subscription-setting.model";
+export const SubscriptionSettingModel: ReturnModelType<typeof SubscriptionSetting> =
+	getModelForClass(SubscriptionSetting);
+export * from './subscription-setting.model';
 
-export const SubscriptionModel: ReturnModelType<typeof Subscription> =
-  getModelForClass(Subscription);
-export * from "./subscription.model";
+export const SubscriptionModel: ReturnModelType<typeof Subscription> = getModelForClass(Subscription);
+export * from './subscription.model';
 
 export const TagModel: ReturnModelType<typeof Tag> = getModelForClass(Tag);
-export * from "./tag.model";
+export * from './tag.model';
 
-export * from "./transaction.model";
+export * from './transaction.model';
 
 export const ZoneModel: ReturnModelType<typeof Zone> = getModelForClass(Zone);
-export * from "./zone.model";
+export * from './zone.model';
 
 export const Buy1Get1MarketingModel: ReturnModelType<typeof Buy1Get1Marketing> =
-  getDiscriminatorModelForClass(
-    MarketingModel,
-    Buy1Get1Marketing,
-    MarketingType.BUY1GET1
-  );
-export * from "./providers/buy1-get1-marketing.model";
+	getDiscriminatorModelForClass(MarketingModel, Buy1Get1Marketing, MarketingType.BUY1GET1);
+export * from './providers/buy1-get1-marketing.model';
 // export * from './providers/core-apple-auth-identity.model';
 // export * from './providers/core-email-auth-identity.model';
 // export * from './providers/core-google-auth-identity.model';
 // export * from './providers/core-phone-auth-identity.model';
 
-export const CustomCouponModel: ReturnModelType<typeof CustomCoupon> =
-  getDiscriminatorModelForClass(
-    CouponModel,
-    CustomCoupon,
-    CouponType.CUSTOM_COUPON
-  );
-export * from "./providers/custom-coupon.model";
+export const CustomCouponModel: ReturnModelType<typeof CustomCoupon> = getDiscriminatorModelForClass(
+	CouponModel,
+	CustomCoupon,
+	CouponType.CUSTOM_COUPON
+);
+export * from './providers/custom-coupon.model';
 
 export const DiscountMarketingModel: ReturnModelType<typeof DiscountMarketing> =
-  getDiscriminatorModelForClass(
-    MarketingModel,
-    DiscountMarketing,
-    MarketingType.DISCOUNT
-  );
-export * from "./providers/discount-marketing.model";
+	getDiscriminatorModelForClass(MarketingModel, DiscountMarketing, MarketingType.DISCOUNT);
+export * from './providers/discount-marketing.model';
 
 export const FeaturedMarketingModel: ReturnModelType<typeof FeaturedMarketing> =
-  getDiscriminatorModelForClass(
-    MarketingModel,
-    FeaturedMarketing,
-    MarketingType.FEATURED
-  );
-export * from "./providers/featured-marketing.model";
+	getDiscriminatorModelForClass(MarketingModel, FeaturedMarketing, MarketingType.FEATURED);
+export * from './providers/featured-marketing.model';
 
-export const FreeDeliveryMarketingModel: ReturnModelType<
-  typeof FreeDeliveryMarketing
-> = getDiscriminatorModelForClass(
-  MarketingModel,
-  FreeDeliveryMarketing,
-  MarketingType.FREE_DELIVERY
+export const FreeDeliveryMarketingModel: ReturnModelType<typeof FreeDeliveryMarketing> =
+	getDiscriminatorModelForClass(MarketingModel, FreeDeliveryMarketing, MarketingType.FREE_DELIVERY);
+export * from './providers/free-delivery-marketing.model';
+
+export const GlobalCouponModel: ReturnModelType<typeof GlobalCoupon> = getDiscriminatorModelForClass(
+	CouponModel,
+	GlobalCoupon,
+	CouponType.GLOBAL
 );
-export * from "./providers/free-delivery-marketing.model";
+export * from './providers/global-coupon.model';
 
-export const GlobalCouponModel: ReturnModelType<typeof GlobalCoupon> =
-  getDiscriminatorModelForClass(CouponModel, GlobalCoupon, CouponType.GLOBAL);
-export * from "./providers/global-coupon.model";
+export const IndividualStoreCouponModel: ReturnModelType<typeof IndividualStoreCoupon> =
+	getDiscriminatorModelForClass(CouponModel, IndividualStoreCoupon, CouponType.INDIVIDUAL_STORE);
+export * from './providers/individual-store-coupon.model';
 
-export const IndividualStoreCouponModel: ReturnModelType<
-  typeof IndividualStoreCoupon
-> = getDiscriminatorModelForClass(
-  CouponModel,
-  IndividualStoreCoupon,
-  CouponType.INDIVIDUAL_STORE
+export const IndividualUserCouponModel: ReturnModelType<typeof IndividualUserCoupon> =
+	getDiscriminatorModelForClass(CouponModel, IndividualUserCoupon, CouponType.INDIVIDUAL_USER);
+export * from './providers/individual-user-coupon.model';
+
+export const LoyaltyPointMarketingModel: ReturnModelType<typeof LoyaltyPointMarketing> =
+	getDiscriminatorModelForClass(MarketingModel, LoyaltyPointMarketing, MarketingType.LOYALTY_POINT);
+export * from './providers/loyalty-point-marketing.model';
+
+export const PunchMarketingModel: ReturnModelType<typeof PunchMarketing> = getDiscriminatorModelForClass(
+	MarketingModel,
+	PunchMarketing,
+	MarketingType.PUNCH_MARKETING
 );
-export * from "./providers/individual-store-coupon.model";
+export * from './providers/punch-marketing.model';
 
-export const IndividualUserCouponModel: ReturnModelType<
-  typeof IndividualUserCoupon
-> = getDiscriminatorModelForClass(
-  CouponModel,
-  IndividualUserCoupon,
-  CouponType.INDIVIDUAL_USER
-);
-export * from "./providers/individual-user-coupon.model";
+export const ReferralCodeCouponModel: ReturnModelType<typeof ReferralCodeCoupon> =
+	getDiscriminatorModelForClass(CouponModel, ReferralCodeCoupon, CouponType.REFERRAL_CODE);
+export * from './providers/referral-code-coupon.model';
 
-export const LoyaltyPointMarketingModel: ReturnModelType<
-  typeof LoyaltyPointMarketing
-> = getDiscriminatorModelForClass(
-  MarketingModel,
-  LoyaltyPointMarketing,
-  MarketingType.LOYALTY_POINT
-);
-export * from "./providers/loyalty-point-marketing.model";
-
-export const PunchMarketingModel: ReturnModelType<typeof PunchMarketing> =
-  getDiscriminatorModelForClass(
-    MarketingModel,
-    PunchMarketing,
-    MarketingType.PUNCH_MARKETING
-  );
-export * from "./providers/punch-marketing.model";
-
-export const ReferralCodeCouponModel: ReturnModelType<
-  typeof ReferralCodeCoupon
-> = getDiscriminatorModelForClass(
-  CouponModel,
-  ReferralCodeCoupon,
-  CouponType.REFERRAL_CODE
-);
-export * from "./providers/referral-code-coupon.model";
-
-export const ReferralRewardCouponModel: ReturnModelType<
-  typeof ReferralRewardCoupon
-> = getDiscriminatorModelForClass(
-  CouponModel,
-  ReferralRewardCoupon,
-  CouponType.REFERRAL_REWARD
-);
-export * from "./providers/referral-reward-coupon.model";
+export const ReferralRewardCouponModel: ReturnModelType<typeof ReferralRewardCoupon> =
+	getDiscriminatorModelForClass(CouponModel, ReferralRewardCoupon, CouponType.REFERRAL_REWARD);
+export * from './providers/referral-reward-coupon.model';

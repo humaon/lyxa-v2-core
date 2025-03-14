@@ -72,4 +72,3 @@ export class BOBFinance extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isRiderSeen?: boolean;
 }
-

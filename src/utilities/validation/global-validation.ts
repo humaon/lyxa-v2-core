@@ -443,8 +443,8 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 		const additionalFields = this.includeTracking
 			? ZodValidation.trackingFields()
 			: this.includeTimestamps
-			? ZodValidation.timestamps()
-			: {};
+				? ZodValidation.timestamps()
+				: {};
 
 		return z.object({
 			...baseFields,
