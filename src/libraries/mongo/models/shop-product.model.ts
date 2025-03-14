@@ -1,11 +1,11 @@
-import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { Product } from './product.model';
+import { PriceType, Status } from '../../../utilities/enum';
 import { AttributeMap } from './embedded/attribute-map.model';
 import { Price } from './embedded/price.model';
-import { PriceType, Status } from '../../../utilities/enum';
-import { Shop } from './shop.model';
+import { Product } from './product.model';
 import { ShopCategory } from './shop-category.model';
+import { Shop } from './shop.model';
 
 @modelOptions({ schemaOptions: { collection: 'shopProducts' } })
 export class ShopProduct extends TimeStamps {
@@ -54,5 +54,3 @@ export class ShopProduct extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public orderQuantityLimit?: number;
 }
-
-export const ShopProductModel: ReturnModelType<typeof ShopProduct> = getModelForClass(ShopProduct);

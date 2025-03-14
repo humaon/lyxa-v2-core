@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, Status } from '../../../utilities/enum';
 
@@ -22,5 +22,3 @@ export class FilterContainer extends TimeStamps {
 	@prop({ type: Date })
 	public deletedAt?: Date | null;
 }
-
-export const FilterContainerModel = getModelForClass(FilterContainer);

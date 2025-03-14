@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CounterType } from '../../../utilities/enum';
 
@@ -10,5 +10,3 @@ export class Counter extends TimeStamps {
 	@prop({ required: true, default: 0 })
 	public value!: number;
 }
-
-export const CounterModel: ReturnModelType<typeof Counter> = getModelForClass(Counter);

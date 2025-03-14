@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CoreUser } from './core-user.model';
 import { PunchMarketing } from './providers/punch-marketing.model';
@@ -17,6 +17,3 @@ export class PunchMarketingHistory extends TimeStamps {
 	@prop({ type: Date })
 	public expiredAt?: Date;
 }
-
-export const PunchMarketingHistoryModel: ReturnModelType<typeof PunchMarketingHistory> =
-	getModelForClass(PunchMarketingHistory);

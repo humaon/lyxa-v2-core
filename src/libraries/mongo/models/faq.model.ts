@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { FaqAccountType, Status } from '../../../utilities/enum';
 
@@ -22,5 +22,3 @@ export class Faq extends TimeStamps {
 	@prop({ type: Date })
 	public deletedAt?: Date | null;
 }
-
-export const FaqModel: ReturnModelType<typeof Faq> = getModelForClass(Faq);

@@ -1,10 +1,15 @@
-import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { Shop } from './shop.model';
 import { MarketingStatus, MarketingType } from '../../../utilities/enum';
 import { Duration } from './shared/duration.model';
+import { Shop } from './shop.model';
 
-@modelOptions({ schemaOptions: { collection: 'marketings', discriminatorKey: 'marketingType' } })
+@modelOptions({
+	schemaOptions: {
+		collection: 'marketings',
+		discriminatorKey: 'marketingType',
+	},
+})
 export class Marketing extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
@@ -18,11 +23,13 @@ export class Marketing extends TimeStamps {
 	@prop({ required: true, type: Duration })
 	public duration!: Duration;
 
-	@prop({ type: String, enum: MarketingStatus, default: MarketingStatus.ACTIVE })
+	@prop({
+		type: String,
+		enum: MarketingStatus,
+		default: MarketingStatus.ACTIVE,
+	})
 	public status?: MarketingStatus;
 
 	@prop({ type: Date, default: null })
 	public pausedAt?: Date | null;
 }
-
-export const MarketingModel: ReturnModelType<typeof Marketing> = getModelForClass(Marketing);

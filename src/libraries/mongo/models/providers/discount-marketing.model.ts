@@ -1,6 +1,6 @@
-import { getDiscriminatorModelForClass, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { prop, Ref } from '@typegoose/typegoose';
 import { MarketingType, ValueType } from '../../../../utilities/enum';
-import { Marketing, MarketingModel } from '../marketing.model';
+import { Marketing } from '../marketing.model';
 import { ProductMarketing } from '../product-marketing.model';
 
 export class DiscountMarketing extends Marketing {
@@ -27,6 +27,3 @@ export class DiscountMarketing extends Marketing {
 	@prop({ type: Boolean, default: false })
 	public isOnlyForSubscriber?: boolean;
 }
-
-export const DiscountMarketingModel: ReturnModelType<typeof DiscountMarketing> =
-	getDiscriminatorModelForClass(MarketingModel, DiscountMarketing, MarketingType.DISCOUNT);

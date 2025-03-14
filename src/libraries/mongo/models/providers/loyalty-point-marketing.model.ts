@@ -1,6 +1,6 @@
-import { getDiscriminatorModelForClass, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { prop, Ref } from '@typegoose/typegoose';
 import { MarketingType, ValueType } from '../../../../utilities/enum';
-import { Marketing, MarketingModel } from '../marketing.model';
+import { Marketing } from '../marketing.model';
 import { LoyaltyPointCategory } from '../loyalty-point-category.model';
 import { ProductMarketing } from '../product-marketing.model';
 
@@ -25,6 +25,3 @@ export class LoyaltyPointMarketing extends Marketing {
 	@prop({ type: Number, default: 0 })
 	public spendLimit?: number;
 }
-
-export const LoyaltyPointMarketingModel: ReturnModelType<typeof LoyaltyPointMarketing> =
-	getDiscriminatorModelForClass(MarketingModel, LoyaltyPointMarketing, MarketingType.LOYALTY_POINT);

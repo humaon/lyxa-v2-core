@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { RatingAccountType } from '../../../utilities/enum';
 
@@ -13,5 +13,3 @@ export class RatingSetting extends TimeStamps {
 	@prop({ required: true, type: String, enum: RatingAccountType })
 	public accountType!: RatingAccountType;
 }
-
-export const RatingSettingModel: ReturnModelType<typeof RatingSetting> = getModelForClass(RatingSetting);

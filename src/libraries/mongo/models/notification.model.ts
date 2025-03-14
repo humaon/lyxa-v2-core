@@ -1,25 +1,17 @@
-import {
-	getModelForClass,
-	index,
-	modelOptions,
-	mongoose,
-	prop,
-	Ref,
-	ReturnModelType,
-} from '@typegoose/typegoose';
+import { index, modelOptions, mongoose, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ClickType, NotificationAccountType } from '../../../utilities/enum';
-import { CoreUser } from './core-user.model';
-import { Parent } from './parent.model';
-import { Shop } from './shop.model';
 import { Admin } from './admin.model';
-import { Product } from './product.model';
-import { Rider } from './rider.model';
-import { Order } from './order.model';
-import { ListContainer } from './list-container.model';
-import { Payout } from './payout.model';
 import { BOBFinance } from './bob-finance.model';
+import { CoreUser } from './core-user.model';
+import { ListContainer } from './list-container.model';
+import { Order } from './order.model';
+import { Parent } from './parent.model';
+import { Payout } from './payout.model';
+import { Product } from './product.model';
 import { RequestArea } from './request-area.model';
+import { Rider } from './rider.model';
+import { Shop } from './shop.model';
 
 @modelOptions({ schemaOptions: { collection: 'notifications' } })
 @index({ users: 1, accountType: 1, createdAt: 1 })
@@ -98,5 +90,3 @@ export class Notification extends TimeStamps {
 	@prop({ type: () => [mongoose.Types.ObjectId], default: [] })
 	public seenBy?: mongoose.Types.ObjectId[];
 }
-
-export const NotificationModel: ReturnModelType<typeof Notification> = getModelForClass(Notification);

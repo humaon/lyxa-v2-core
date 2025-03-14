@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { DishCategory } from '../../../utilities/enum';
 import { Shop } from './shop.model';
@@ -41,5 +41,3 @@ export class Dish extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
 }
-
-export const DishModel: ReturnModelType<typeof Dish> = getModelForClass(Dish);

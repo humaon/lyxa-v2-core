@@ -1,14 +1,14 @@
-import { modelOptions, prop, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { ChargeSetting } from './embedded/charge-setting.model';
-import { ServiceFeeSetting } from './embedded/service-fee-setting.model';
-import { PayoutSetting } from './embedded/payout-setting.model';
-import { WorkHourSetting } from './shared/work-hour.model';
-import { CourierSetting } from './embedded/courier-setting.model';
-import { RiderSetting } from './embedded/rider-setting.model';
-import { BusinessDevelopmentSetting } from './embedded/business-development-setting.model';
-import { CurrencySetting } from './embedded/currency-setting.model';
 import { PaymentMethod } from '../../../utilities/enum';
+import { BusinessDevelopmentSetting } from './embedded/business-development-setting.model';
+import { ChargeSetting } from './embedded/charge-setting.model';
+import { CourierSetting } from './embedded/courier-setting.model';
+import { CurrencySetting } from './embedded/currency-setting.model';
+import { PayoutSetting } from './embedded/payout-setting.model';
+import { RiderSetting } from './embedded/rider-setting.model';
+import { ServiceFeeSetting } from './embedded/service-fee-setting.model';
+import { WorkHourSetting } from './shared/work-hour.model';
 
 @modelOptions({ schemaOptions: { collection: 'settings' } })
 export class Setting extends TimeStamps {
@@ -63,5 +63,3 @@ export class Setting extends TimeStamps {
 	@prop({ type: String })
 	public customerSupportPhoneNumber?: string;
 }
-
-export const SettingModel: ReturnModelType<typeof Setting> = getModelForClass(Setting);

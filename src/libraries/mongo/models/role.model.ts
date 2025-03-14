@@ -1,6 +1,5 @@
-import { modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { createGlobalModel } from '..';
 
 @modelOptions({ schemaOptions: { collection: 'roles' } })
 export class Role extends TimeStamps {
@@ -13,5 +12,3 @@ export class Role extends TimeStamps {
 	@prop({ type: String })
 	public description?: string;
 }
-
-export const RoleModel: ReturnModelType<typeof Role> = createGlobalModel(Role);

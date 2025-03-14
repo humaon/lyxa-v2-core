@@ -1,44 +1,44 @@
-import {Container, Service} from "typedi";
-import {TwilioService} from "./twilio";
-import {LyxaLogger} from "./logger";
-import {MicroServiceDispatcher} from "./dispatcher";
-import {SecretManagerService} from "./secrets";
-import {RedisService} from "./redis";
-import {ConfigurationService} from "./configuration";
-import {UploadService} from "./upload";
-import {FirebaseService} from "./firebase";
-import {TokenRepository} from "./auth/repository";
+import { Container, Service } from 'typedi';
+import { TwilioService } from './twilio';
+import { LyxaLogger } from './logger';
+import { MicroServiceDispatcher } from './dispatcher';
+import { SecretManagerService } from './secrets';
+import { RedisService } from './redis';
+import { ConfigurationService } from './configuration';
+import { UploadService } from './upload';
+import { FirebaseService } from './firebase';
+import { TokenRepository } from './auth/repository';
 
 @Service()
 export class LibraryManager {
-    public getLogger(): LyxaLogger {
-        return Container.get(LyxaLogger);
-    }
-    public getMicroServiceDispatcher(): MicroServiceDispatcher {
-        return Container.get(MicroServiceDispatcher);
-    }
-    public getTwilioService(): TwilioService {
-        return Container.get(TwilioService);
-    }
-    public getSecretsService(): SecretManagerService {
-        return Container.get(SecretManagerService);
-    }
-    public getRedisService(): RedisService {
-        return Container.get(RedisService);
-    }
-    public getConfigurationService(): ConfigurationService {
-        return Container.get(ConfigurationService);
-    }
-    public getFirebaseService(): FirebaseService {
-        return Container.get(FirebaseService);
-    }
-    public getAuthTokenRepository(): TokenRepository {
-        return Container.get(TokenRepository);
-    }
-    public getGlobalUploadService(): UploadService {
-        return new UploadService();
-    }
-    public getTenetUploadService(): UploadService {
-        return new UploadService("lyxa-" + this.getConfigurationService().options.tenet);
-    }
+	public getLogger(): LyxaLogger {
+		return Container.get(LyxaLogger);
+	}
+	public getMicroServiceDispatcher(): MicroServiceDispatcher {
+		return Container.get(MicroServiceDispatcher);
+	}
+	public getTwilioService(): TwilioService {
+		return Container.get(TwilioService);
+	}
+	public getSecretsService(): SecretManagerService {
+		return Container.get(SecretManagerService);
+	}
+	public getRedisService(): RedisService {
+		return Container.get(RedisService);
+	}
+	public getConfigurationService(): ConfigurationService {
+		return Container.get(ConfigurationService);
+	}
+	public getFirebaseService(): FirebaseService {
+		return Container.get(FirebaseService);
+	}
+	public getAuthTokenRepository(): TokenRepository {
+		return Container.get(TokenRepository);
+	}
+	public getGlobalUploadService(): UploadService {
+		return new UploadService();
+	}
+	public getTenetUploadService(): UploadService {
+		return new UploadService('lyxa-' + this.getConfigurationService().options.tenet);
+	}
 }

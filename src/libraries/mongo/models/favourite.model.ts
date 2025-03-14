@@ -1,9 +1,9 @@
-import { getModelForClass, modelOptions, mongoose, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { CoreUser } from './core-user.model';
 import { FavouriteType } from '../../../utilities/enum';
-import { Shop } from './shop.model';
+import { CoreUser } from './core-user.model';
 import { Product } from './product.model';
+import { Shop } from './shop.model';
 
 @modelOptions({ schemaOptions: { collection: 'favourites' } })
 export class Favourite extends TimeStamps {
@@ -19,5 +19,3 @@ export class Favourite extends TimeStamps {
 	@prop({ ref: () => Product })
 	public product?: Ref<Product>;
 }
-
-export const FavouriteModel: ReturnModelType<typeof Favourite> = getModelForClass(Favourite);

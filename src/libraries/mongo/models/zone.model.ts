@@ -1,4 +1,4 @@
-import { modelOptions, prop, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ZoneStatus } from '../../../utilities/enum';
 import { ZoneGeometry } from './embedded/zone-geometry.mode';
@@ -30,5 +30,3 @@ export class Zone extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public riderWeeklyReward?: number;
 }
-
-export const ZoneModel: ReturnModelType<typeof Zone> = getModelForClass(Zone);

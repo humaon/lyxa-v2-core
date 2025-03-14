@@ -1,8 +1,16 @@
-import { modelOptions, prop, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Status } from '../../../utilities/enum';
+import { AdminAccessControl } from './admin-access-control.model';
 
-@modelOptions({ schemaOptions: { collection: 'admins' } })
+@modelOptions({
+	schemaOptions: {
+		collection: 'admins',
+		toJSON: { virtuals: true },
+		toObject: { virtuals: true },
+		id: false,
+	},
+})
 export class Admin extends TimeStamps {
 	@prop({ required: true, type: String })
 	public name!: string;
@@ -15,6 +23,12 @@ export class Admin extends TimeStamps {
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: string;
-}
 
-export const AdminModel: ReturnModelType<typeof Admin> = getModelForClass(Admin);
+	@prop({
+		ref: () => AdminAccessControl,
+		foreignField: 'admin',
+		localField: '_id',
+		justOne: true,
+	})
+	public accessControl: Ref<AdminAccessControl>;
+}

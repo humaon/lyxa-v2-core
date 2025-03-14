@@ -1,7 +1,7 @@
-import { getModelForClass, modelOptions, mongoose, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { Category } from './category.model';
 import { Status } from '../../../utilities/enum';
+import { Category } from './category.model';
 import { Shop } from './shop.model';
 
 @modelOptions({ schemaOptions: { collection: 'shopCategories' } })
@@ -18,5 +18,3 @@ export class ShopCategory extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
 }
-
-export const ShopCategoryModel: ReturnModelType<typeof ShopCategory> = getModelForClass(ShopCategory);

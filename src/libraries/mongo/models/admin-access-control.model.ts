@@ -1,4 +1,4 @@
-import { modelOptions, prop, getModelForClass, pre, ReturnModelType, Ref } from '@typegoose/typegoose';
+import { modelOptions, prop, pre, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import bcrypt from 'bcryptjs';
 import { AdminRole } from '../../../utilities/enum';
@@ -25,6 +25,3 @@ export class AdminAccessControl extends TimeStamps {
 	@prop({ required: true, type: String, enum: AdminRole })
 	public role!: AdminRole;
 }
-
-export const AdminAccessControlModel: ReturnModelType<typeof AdminAccessControl> =
-	getModelForClass(AdminAccessControl);

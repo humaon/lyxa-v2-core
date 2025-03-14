@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, mongoose, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import {
 	BobAccountType,
@@ -9,8 +9,8 @@ import {
 	PaidCurrency,
 } from '../../../utilities/enum';
 import { Admin } from './admin.model';
-import { Rider } from './rider.model';
 import { Payout } from './payout.model';
+import { Rider } from './rider.model';
 import { Shop } from './shop.model';
 
 @modelOptions({ schemaOptions: { collection: 'bobFinances' } })
@@ -72,5 +72,3 @@ export class BOBFinance extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isRiderSeen?: boolean;
 }
-
-export const BOBFinanceModel: ReturnModelType<typeof BOBFinance> = getModelForClass(BOBFinance);

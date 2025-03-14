@@ -1,4 +1,4 @@
-import { prop, getModelForClass, modelOptions, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { ItemType, Status } from '../../../utilities/enum';
 
 @modelOptions({ schemaOptions: { collection: 'tags' } })
@@ -21,5 +21,3 @@ export class Tag {
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
 }
-
-export const TagModel: ReturnModelType<typeof Tag> = getModelForClass(Tag);

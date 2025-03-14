@@ -1,8 +1,8 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType, mongoose, Ref } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, Status } from '../../../utilities/enum';
-import { Tag } from './tag.model';
 import { Shop } from './shop.model';
+import { Tag } from './tag.model';
 
 @modelOptions({ schemaOptions: { collection: 'listContainers' } })
 export class ListContainer extends TimeStamps {
@@ -33,5 +33,3 @@ export class ListContainer extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
 }
-
-export const ListContainerModel: ReturnModelType<typeof ListContainer> = getModelForClass(ListContainer);

@@ -1,4 +1,4 @@
-import { modelOptions, prop, Ref, getModelForClass, pre, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import bcrypt from 'bcryptjs';
 import { ShopRole } from '../../../utilities/enum';
@@ -29,6 +29,3 @@ export class ShopAccessControl extends TimeStamps {
 	@prop({ required: true, type: String, enum: ShopRole })
 	public role!: ShopRole;
 }
-
-export const ShopAccessControlModel: ReturnModelType<typeof ShopAccessControl> =
-	getModelForClass(ShopAccessControl);

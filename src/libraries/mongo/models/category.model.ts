@@ -1,4 +1,4 @@
-import { modelOptions, prop, Ref, getModelForClass, ReturnModelType, Index } from '@typegoose/typegoose';
+import { Index, modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, Status } from '../../../utilities/enum';
 
@@ -26,5 +26,3 @@ export class Category extends TimeStamps {
 	@prop({ type: String })
 	public note?: string;
 }
-
-export const CategoryModel: ReturnModelType<typeof Category> = getModelForClass(Category);

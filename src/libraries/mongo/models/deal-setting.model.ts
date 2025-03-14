@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType } from '../../../utilities/enum';
 
@@ -22,5 +22,3 @@ export class DealSetting extends TimeStamps {
 	@prop({ type: Boolean, default: true })
 	public isPunchMarketing?: boolean;
 }
-
-export const DealSettingModel: ReturnModelType<typeof DealSetting> = getModelForClass(DealSetting);

@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Status } from '../../../utilities/enum';
 
@@ -13,6 +13,3 @@ export class LoyaltyPointCategory extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
 }
-
-export const LoyaltyPointCategoryModel: ReturnModelType<typeof LoyaltyPointCategory> =
-	getModelForClass(LoyaltyPointCategory);

@@ -1,4 +1,4 @@
-import { modelOptions, prop, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 
 @modelOptions({ schemaOptions: { collection: 'brands' } })
@@ -9,5 +9,3 @@ export class Brand extends TimeStamps {
 	@prop({ type: String })
 	public description?: string;
 }
-
-export const BrandModel: ReturnModelType<typeof Brand> = getModelForClass(Brand);

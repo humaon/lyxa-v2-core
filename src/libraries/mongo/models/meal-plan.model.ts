@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 
 @modelOptions({ schemaOptions: { collection: 'mealPlans' } })
@@ -21,5 +21,3 @@ export class MealPlan extends TimeStamps {
 	@prop({ type: () => [String], default: [] })
 	public dietContains?: string[];
 }
-
-export const MealPlanModel: ReturnModelType<typeof MealPlan> = getModelForClass(MealPlan);

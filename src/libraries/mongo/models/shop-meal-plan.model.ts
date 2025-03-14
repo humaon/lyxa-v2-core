@@ -1,9 +1,9 @@
-import { getModelForClass, modelOptions, mongoose, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
+import { Dish } from './dish.model';
 import { Package } from './embedded/package.model';
 import { MealPlan } from './meal-plan.model';
 import { Shop } from './shop.model';
-import { Dish } from './dish.model';
 
 @modelOptions({ schemaOptions: { collection: 'shopMealPlans' } })
 export class ShopMealPlan extends TimeStamps {
@@ -19,5 +19,3 @@ export class ShopMealPlan extends TimeStamps {
 	@prop({ type: () => [Package], default: [] })
 	public packages?: Package[];
 }
-
-export const ShopMealPlanModel: ReturnModelType<typeof ShopMealPlan> = getModelForClass(ShopMealPlan);

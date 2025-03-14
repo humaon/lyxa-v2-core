@@ -1,12 +1,17 @@
-import { getModelForClass, Index, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { Index, modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { ProductNutrition } from './embedded/product-nutrition.model';
 import { FoodGroup, ItemType, ProductDietaryType, Status } from '../../../utilities/enum';
+import { ProductNutrition } from './embedded/product-nutrition.model';
 
 @modelOptions({ schemaOptions: { collection: 'products' } })
 @Index(
 	{ name: 1, itemType: 1 },
-	{ unique: true, partialFilterExpression: { itemType: { $in: [ItemType.GROCERY, ItemType.PHARMACY] } } }
+	{
+		unique: true,
+		partialFilterExpression: {
+			itemType: { $in: [ItemType.GROCERY, ItemType.PHARMACY] },
+		},
+	}
 )
 export class Product extends TimeStamps {
 	@prop({ required: true, type: String })
@@ -51,5 +56,3 @@ export class Product extends TimeStamps {
 	@prop({ type: String })
 	public storingTemperatureUnit?: string;
 }
-
-export const ProductModel: ReturnModelType<typeof Product> = getModelForClass(Product);

@@ -17,5 +17,3 @@ export class ActivityLog extends TimeStamps {
 	@prop({ required: true, type: mongoose.Schema.Types.Mixed })
 	public newDocument!: any;
 }
-
-export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);

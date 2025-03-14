@@ -1,6 +1,6 @@
-import { getDiscriminatorModelForClass, prop, ReturnModelType } from '@typegoose/typegoose';
+import { prop } from '@typegoose/typegoose';
 import { MarketingType, ValueType } from '../../../../utilities/enum';
-import { Marketing, MarketingModel } from '../marketing.model';
+import { Marketing } from '../marketing.model';
 
 export class PunchMarketing extends Marketing {
 	public marketingType = MarketingType.PUNCH_MARKETING as const;
@@ -23,9 +23,3 @@ export class PunchMarketing extends Marketing {
 	@prop({ required: true, type: Number, min: 1 })
 	public couponDurationInDays?: number;
 }
-
-export const PunchMarketingModel: ReturnModelType<typeof PunchMarketing> = getDiscriminatorModelForClass(
-	MarketingModel,
-	PunchMarketing,
-	MarketingType.PUNCH_MARKETING
-);

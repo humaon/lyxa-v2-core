@@ -1,23 +1,18 @@
-import {
-	prop,
-	modelOptions,
-	Ref,
-	mongoose,
-	Severity,
-	ReturnModelType,
-	getModelForClass,
-} from '@typegoose/typegoose';
+import { modelOptions, prop, Ref, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { Parent } from './parent.model';
 import { ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
 import { Brand } from './brand.model';
-import { Address } from './shared/address.model';
 import { ShopDocument } from './embedded/shop-document.model';
+import { Parent } from './parent.model';
+import { Address } from './shared/address.model';
 import { WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 
-@modelOptions({ schemaOptions: { collection: 'shops' }, options: { allowMixed: Severity.ALLOW } })
+@modelOptions({
+	schemaOptions: { collection: 'shops' },
+	options: { allowMixed: Severity.ALLOW },
+})
 export class Shop extends TimeStamps {
 	@prop({ required: true, unique: true, type: String })
 	public slug!: string;
@@ -73,7 +68,11 @@ export class Shop extends TimeStamps {
 	@prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
 	public status!: Status;
 
-	@prop({ type: String, enum: ShopOnlineStatus, default: ShopOnlineStatus.OFFLINE })
+	@prop({
+		type: String,
+		enum: ShopOnlineStatus,
+		default: ShopOnlineStatus.OFFLINE,
+	})
 	public onlineStatus?: ShopOnlineStatus;
 
 	// Setting
@@ -131,5 +130,3 @@ export class Shop extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
 }
-
-export const ShopModel: ReturnModelType<typeof Shop> = getModelForClass(Shop);

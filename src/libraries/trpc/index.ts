@@ -1,5 +1,5 @@
 import { initTRPC } from '@trpc/server';
-import {LyxaContext} from "./context";
+import { LyxaContext } from './context';
 
 export const t = initTRPC.context<LyxaContext>().create();
 

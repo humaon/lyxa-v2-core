@@ -40,18 +40,18 @@ interface ValidationError {
 
 /**
  * Central error handler for tRPC HTTP server.
- * 
+ *
  * This handler provides comprehensive error logging with structured, formatted output in the console.
  * It specializes in handling validation errors from zod schemas, presenting them in a readable format
  * both for console debugging and client response.
- * 
+ *
  * Key features:
  * - Beautiful console formatting with box-styled outputs
  * - Special handling for validation errors with field-by-field breakdown
  * - Proper handling of nested error objects and stack traces
  * - Integration with ErrorHandler utility for extracting additional metadata
  * - Client-friendly error message formatting for validation errors
- * 
+ *
  * @param {ErrorHandlerParams} params - The error handler parameters
  * @param {TRPCError|Error|unknown} params.error - The error that occurred
  * @param {'query'|'mutation'|'subscription'|'unknown'} params.type - Type of tRPC procedure
@@ -59,7 +59,7 @@ interface ValidationError {
  * @param {Record<string,any>|undefined} params.ctx - Request context
  * @param {any} params.req - The request object
  * @param {unknown} params.input - The input parameters
- * 
+ *
  * @returns {void}
  */
 export function handleTRPCError({ error, type, path, ctx }: ErrorHandlerParams): void {

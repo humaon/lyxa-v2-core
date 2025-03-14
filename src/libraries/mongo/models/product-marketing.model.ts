@@ -1,8 +1,8 @@
-import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
-import { Product } from './product.model';
-import { Marketing } from './marketing.model';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { ValueType } from '../../../utilities/enum';
 import { LoyaltyPointCategory } from './loyalty-point-category.model';
+import { Marketing } from './marketing.model';
+import { Product } from './product.model';
 
 @modelOptions({ schemaOptions: { collection: 'productMarketings' } })
 export class ProductMarketing {
@@ -21,6 +21,3 @@ export class ProductMarketing {
 	@prop({ required: true, type: Number })
 	public value!: number;
 }
-
-export const ProductMarketingModel: ReturnModelType<typeof ProductMarketing> =
-	getModelForClass(ProductMarketing);
