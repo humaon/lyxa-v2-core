@@ -56,6 +56,7 @@ import { LoyaltyPointMarketing } from './providers/loyalty-point-marketing.model
 import { PunchMarketing } from './providers/punch-marketing.model';
 import { ReferralCodeCoupon } from './providers/referral-code-coupon.model';
 import { ReferralRewardCoupon } from './providers/referral-reward-coupon.model';
+import { Notification } from './notification.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
