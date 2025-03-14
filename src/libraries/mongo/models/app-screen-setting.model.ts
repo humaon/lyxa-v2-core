@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, SectionType, Status } from '../../../utilities/enum';
 
@@ -19,6 +19,3 @@ export class AppScreenSetting extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
 }
-
-export const AppScreenSettingModel: ReturnModelType<typeof AppScreenSetting> =
-	getModelForClass(AppScreenSetting);

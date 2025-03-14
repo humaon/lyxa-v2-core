@@ -1,4 +1,4 @@
-import { getModelForClass, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { AttributeItem } from './embedded/attribute-item.model';
 import { AttributeItemSelectionType } from '../../../utilities/enum';
@@ -33,4 +33,3 @@ export class Attribute extends TimeStamps {
 	public items?: AttributeItem[];
 }
 
-export const AttributeModel: ReturnModelType<typeof Attribute> = getModelForClass(Attribute);
