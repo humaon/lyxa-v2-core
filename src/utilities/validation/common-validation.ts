@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z, ZodSchema } from 'zod';
 import { ZodValidation } from './global-validation';
 import { GeoLocationType, HolidayWorkStatus, WeekDay, WorkStatus } from '../enum';
 
@@ -173,6 +173,13 @@ export const LoginSchema = z.object({
 	email: ZodValidation.email('Email'),
 	password: ZodValidation.string('Password'),
 });
+
+export const createResponseSchema = <T>(schema: ZodSchema<T>) =>
+	z.object({
+		success: ZodValidation.boolean(),
+		message: ZodValidation.string(),
+		data: z.union([schema, z.array(schema)]).optional(),
+	});
 
 /**
  * Schema for validating token data, typically used for authentication.
