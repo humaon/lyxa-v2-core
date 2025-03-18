@@ -26,6 +26,7 @@ export async function bootstrapCore(options?: ConfigurationOptions) {
 
 		const gracefulShutdown = async () => {
 			getLibraries().getLogger().logger.info('Received shutdown signal, shutting down gracefully...');
+			process.exit()
 		};
 
 		process.on('SIGTERM', gracefulShutdown);
