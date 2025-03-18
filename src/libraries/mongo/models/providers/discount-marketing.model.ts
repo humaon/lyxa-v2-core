@@ -15,8 +15,12 @@ export class DiscountMarketing extends Marketing {
 	@prop({ type: Number })
 	public value?: number;
 
-	@prop({ ref: () => ProductMarketing, default: [] })
-	public products?: Ref<ProductMarketing>[];
+	@prop({
+		ref: () => ProductMarketing,
+		foreignField: 'marketing',
+		localField: '_id',
+	})
+	public products: Ref<ProductMarketing>;
 
 	@prop({ type: Number, default: 0 })
 	public maxDiscountPerOrder?: number;
