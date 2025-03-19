@@ -3,13 +3,16 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, Status } from '../../../utilities/enum';
 
 @modelOptions({ schemaOptions: { collection: 'categories' } })
-@Index({ name: 1, isGlobal: 1 }, { unique: true, partialFilterExpression: { isGlobal: true } })
+@Index(
+	{ name: 1, itemType: 1 },
+	{ unique: true, partialFilterExpression: { parentCategory: null, deletedAt: null } }
+)
 export class Category extends TimeStamps {
 	@prop({ required: true, type: String })
 	public name!: string;
 
-	@prop({ required: true, type: String })
-	public image!: string;
+	@prop({ type: String })
+	public image?: string;
 
 	@prop({ required: true, type: String, enum: ItemType })
 	public itemType!: ItemType;
