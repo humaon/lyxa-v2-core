@@ -31,7 +31,7 @@ import { ReferralSetting } from './referral-setting.model';
 import { RequestArea } from './request-area.model';
 import { RiderReview } from './rider-review.model';
 import { Role } from './role.model';
-import { createGlobalModel } from '../../mongo';
+import {createGlobalDiscriminatorModel, createGlobalModel} from '../../mongo';
 import { Setting } from './setting.model';
 import { ShopAccessControl } from './shop-access-control.model';
 import { ShopCategory } from './shop-category.model';
@@ -44,7 +44,7 @@ import { Subscription } from './subscription.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 import { Buy1Get1Marketing } from './providers/buy1-get1-marketing.model';
-import { CouponType, MarketingType } from '../../../utilities/enum';
+import {CoreAuthIdentityType, CouponType, MarketingType} from '../../../utilities/enum';
 import { CustomCoupon } from './providers/custom-coupon.model';
 import { DiscountMarketing } from './providers/discount-marketing.model';
 import { FeaturedMarketing } from './providers/featured-marketing.model';
@@ -57,6 +57,17 @@ import { PunchMarketing } from './providers/punch-marketing.model';
 import { ReferralCodeCoupon } from './providers/referral-code-coupon.model';
 import { ReferralRewardCoupon } from './providers/referral-reward-coupon.model';
 import { Notification } from './notification.model';
+import {CoreAuthIdentity} from "./core-auth-identity.model";
+import {CoreEmailAuthIdentity} from "./providers/core-email-auth-identity.model";
+import {CorePhoneAuthIdentity} from "./providers/core-phone-auth-identity.model";
+import {CoreGoogleAuthIdentity} from "./providers/core-google-auth-identity.model";
+import {CoreAppleAuthIdentity} from "./providers/core-apple-auth-identity.model";
+import {CoreUser} from "./core-user.model";
+import {Card, CardType} from "./card.model";
+import {AreebaCard} from "./areeba-card.model";
+import {RiderTracking} from "./rider-tracking.model";
+import {Rider} from "./rider.model";
+import {RiderTimeout} from "./rider-timeout.model";
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -86,9 +97,6 @@ export * from './brand.model';
 
 export const CategoryModel: ReturnModelType<typeof Category> = getModelForClass(Category);
 export * from './category.model';
-
-// export * from './core-auth-identity.model';
-// export * from './core-user.model';
 
 export const CounterModel: ReturnModelType<typeof Counter> = getModelForClass(Counter);
 export * from './counter.model';
@@ -215,10 +223,32 @@ export * from './zone.model';
 export const Buy1Get1MarketingModel: ReturnModelType<typeof Buy1Get1Marketing> =
 	getDiscriminatorModelForClass(MarketingModel, Buy1Get1Marketing, MarketingType.BUY1GET1);
 export * from './providers/buy1-get1-marketing.model';
-// export * from './providers/core-apple-auth-identity.model';
-// export * from './providers/core-email-auth-identity.model';
-// export * from './providers/core-google-auth-identity.model';
-// export * from './providers/core-phone-auth-identity.model';
+
+export const CoreUserModel: ReturnModelType<typeof CoreUser> = createGlobalModel(CoreUser)
+export * from './core-user.model'
+
+export const CardModel: ReturnModelType<typeof Card> = createGlobalModel(Card)
+export const AreebaCardModel: ReturnModelType<typeof AreebaCard> = createGlobalDiscriminatorModel(CardModel, AreebaCard, CardType.AREEBA);
+
+export * from './card.model'
+export * from './areeba-card.model'
+
+export const CoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> = createGlobalModel(CoreAuthIdentity)
+export const CoreEmailAuthIdentityModel: ReturnModelType<typeof CoreEmailAuthIdentity> = createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreEmailAuthIdentity, CoreAuthIdentityType.EMAIL);
+export const CorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> = createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
+export const CoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> = createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
+export const CoreAppleAuthIdentityModel: ReturnModelType<typeof CoreAppleAuthIdentity> = createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreAppleAuthIdentity, CoreAuthIdentityType.APPLE);
+export * from './providers/core-apple-auth-identity.model';
+export * from './providers/core-email-auth-identity.model';
+export * from './providers/core-google-auth-identity.model';
+export * from './providers/core-phone-auth-identity.model';
+
+export const RiderModel: ReturnModelType<typeof Rider> = getModelForClass(Rider);
+export * from './rider.model';
+export const RiderTimeoutModel: ReturnModelType<typeof RiderTimeout> = getModelForClass(RiderTimeout);
+export * from './rider-timeout.model';
+export const RiderTrackingModel: ReturnModelType<typeof RiderTracking> = getModelForClass(RiderTracking);
+export * from './rider-tracking.model';
 
 export const CustomCouponModel: ReturnModelType<typeof CustomCoupon> = getDiscriminatorModelForClass(
 	CouponModel,

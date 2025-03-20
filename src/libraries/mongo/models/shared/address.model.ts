@@ -1,6 +1,8 @@
-import { prop } from '@typegoose/typegoose';
+import {index, prop} from '@typegoose/typegoose';
 import { GeoLocationType } from '../../../../utilities/enum';
+import {GeoLocation} from "./geo-location.model";
 
+@index({ location: '2dsphere' })
 export class Address {
 	@prop({ required: true, type: String })
 	public address!: string;
@@ -17,11 +19,8 @@ export class Address {
 	@prop({ required: true, type: String })
 	public country!: string;
 
-	@prop({ type: String, enum: GeoLocationType, default: GeoLocationType.POINT })
-	public geoLocationType!: GeoLocationType;
-
-	@prop({ required: true, type: () => [Number] })
-	public coordinates!: number[];
+	@prop({ type: GeoLocation })
+	public location!: GeoLocation;
 
 	@prop({ required: true, type: Number })
 	public latitude!: number;
