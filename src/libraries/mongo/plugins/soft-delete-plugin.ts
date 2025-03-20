@@ -143,7 +143,7 @@ export class SoftDelete {
 
 		schema.statics.deleteRecord = async function (filter: object, softDelete: boolean) {
 			if (softDelete) {
-				const result = await this.updateOne(filter, { deletedAt: new Date() }).lean();
+				const result = await this.updateOne({ ...filter, deletedAt: null }, { deletedAt: new Date() }).lean();
 				return Boolean(result.modifiedCount);
 			} else {
 				const result = await this.deleteOne(filter).lean();
@@ -153,7 +153,10 @@ export class SoftDelete {
 
 		schema.statics.deleteRecords = async function (filter: object, softDelete: boolean) {
 			if (softDelete) {
-				const result = await this.updateMany(filter, { deletedAt: new Date() }).lean();
+				const result = await this.updateMany(
+					{ ...filter, deletedAt: null },
+					{ deletedAt: new Date() }
+				).lean();
 				return Boolean(result.modifiedCount);
 			} else {
 				const result = await this.deleteMany(filter).lean();
