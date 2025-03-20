@@ -25,7 +25,7 @@ export class GlobalTransformer<ModelType, DTOType> {
 	 * @returns {DTOType} The transformed DTO
 	 * @throws {Error} When record is not found
 	 */
-	public transformToBasicView(record: DocumentType<ModelType>): DTOType {
+	public transformToBasicView(record: DocumentType<ModelType> | DTOType): DTOType {
 		if (!record) {
 			throw new Error('Record not found');
 		}
@@ -39,7 +39,7 @@ export class GlobalTransformer<ModelType, DTOType> {
 	 * @param {DocumentType<ModelType>[]} records - Array of documents to transform
 	 * @returns {DTOType[]} Array of transformed DTOs
 	 */
-	public transformToBasicViewArray(records: DocumentType<ModelType>[]): DTOType[] {
+	public transformToBasicViewArray(records: DocumentType<ModelType>[] | DTOType[]): DTOType[] {
 		if (records.length === 0) {
 			return [];
 		}
