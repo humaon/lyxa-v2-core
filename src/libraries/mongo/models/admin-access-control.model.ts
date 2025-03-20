@@ -5,9 +5,6 @@ import { AdminRole } from '../../../utilities/enum';
 import { Admin } from './admin.model';
 import { Query } from 'mongoose';
 
-
-
-
 async function hashPassword(password: string): Promise<string> {
 	const salt = await bcrypt.genSalt(10);
 	return bcrypt.hash(password, salt);
@@ -28,13 +25,7 @@ async function hashPassword(password: string): Promise<string> {
 	}
 	next();
   })
-//   pre<AdminAccessControl>('save', async function (next) {
-// 	if (this.isModified('password')) {
-// 		const salt = await bcrypt.genSalt(10);
-// 		this.password = await bcrypt.hash(this.password, salt);
-// 	}
-// 	next();
-// })
+
 @modelOptions({ schemaOptions: { collection: 'adminAccessControls' } })
 export class AdminAccessControl extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
