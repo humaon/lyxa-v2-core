@@ -5,7 +5,7 @@ import { GeoLocationType, HolidayWorkStatus, WeekDay, WorkStatus } from '../enum
 /**
  * Define allowed MongoDB sort orders
  */
-const SortOrderSchema = z.union([z.literal(1), z.literal(-1), z.literal('asc'), z.literal('desc')]);
+const SortOrderSchema = z.union([z.literal(1), z.literal(-1)]);
 
 /**
  * Define MongoDB query schema (fields + operators) using lazy evaluation to avoid circular dependency
