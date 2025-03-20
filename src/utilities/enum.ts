@@ -309,3 +309,44 @@ export enum AdminRole {
 	ACCOUNTING = 'accounting',
 	MARKETING_MANAGER = 'marketing_manager',
 }
+
+export enum CardType {
+	AREEBA = 'areeba',
+}
+
+export enum CardUserType {
+	PARENT = 'parent',
+	ADMIN = 'admin',
+	USER = 'user',
+}
+
+export enum AreebaCardStatus {
+	PENDING = 'pending',
+	ACTIVE = 'active',
+}
+
+export enum LiveStatus {
+	ONLINE = 'online',
+	OFFLINE = 'offline',
+}
+
+export enum CreatedBy {
+	ADMIN = 'admin',
+	RIDER = 'rider',
+	SHOP = 'shop',
+}
+
+export enum ShiftType {
+	DAY = 'day',
+	NIGHT = 'night',
+}
+
+export enum RiderType {
+	SHOP_RIDER = 'shop_rider',
+	LYXA_RIDER = 'lyxa_rider',
+}
+
+export enum Language {
+	EN = 'en',
+	AR = 'ar',
+}
