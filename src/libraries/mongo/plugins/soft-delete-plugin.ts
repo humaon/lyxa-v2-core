@@ -10,6 +10,8 @@ export interface SoftDeleteModel<T> extends Model<T> {
 	softDelete(_id: mongoose.Types.ObjectId): Promise<any>;
 	softDeleteOne(filter: object): Promise<any>;
 	softDeleteMany(filter?: object): Promise<any>;
+	deleteRecord(filter: object, softDelete: boolean): Promise<any>;
+	deleteRecords(filter: object, softDelete: boolean): Promise<any>;
 	restore(_id: mongoose.Types.ObjectId): Promise<any>;
 	restoreOne(filter: object): Promise<any>;
 	restoreMany(filter?: object): Promise<any>;
@@ -137,6 +139,26 @@ export class SoftDelete {
 
 		schema.statics.softDeleteMany = function (filter = {}) {
 			return this.updateMany(filter, { deletedAt: new Date() });
+		};
+
+		schema.statics.deleteRecord = async function (filter: object, softDelete: boolean) {
+			if (softDelete) {
+				const result = await this.updateOne(filter, { deletedAt: new Date() }).lean();
+				return Boolean(result.modifiedCount);
+			} else {
+				const result = await this.deleteOne(filter).lean();
+				return Boolean(result.deletedCount);
+			}
+		};
+
+		schema.statics.deleteRecords = async function (filter: object, softDelete: boolean) {
+			if (softDelete) {
+				const result = await this.updateMany(filter, { deletedAt: new Date() }).lean();
+				return Boolean(result.modifiedCount);
+			} else {
+				const result = await this.deleteMany(filter).lean();
+				return Boolean(result.deletedCount);
+			}
 		};
 
 		schema.statics.restore = function (_id: mongoose.Types.ObjectId) {
