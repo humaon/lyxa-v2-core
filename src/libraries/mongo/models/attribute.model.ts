@@ -1,10 +1,11 @@
-import { modelOptions, prop, Ref } from '@typegoose/typegoose';
+import { Index, modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { AttributeItem } from './embedded/attribute-item.model';
 import { AttributeItemSelectionType } from '../../../utilities/enum';
 import { Shop } from './shop.model';
 
 @modelOptions({ schemaOptions: { collection: 'attributes' } })
+@Index({ shop: 1, name: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 export class Attribute extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
@@ -29,6 +30,6 @@ export class Attribute extends TimeStamps {
 	@prop({ type: Number, min: 0, default: 0 })
 	public maximumRequiredItems?: number;
 
-	@prop({ type: [AttributeItem], default: [] })
-	public items?: AttributeItem[];
+	@prop({ required: true, type: [AttributeItem] })
+	public items!: AttributeItem[];
 }
