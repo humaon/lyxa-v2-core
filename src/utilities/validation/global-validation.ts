@@ -576,7 +576,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 		}
 
 		if (extendFields) {
-			schema = schema.extend(extendFields);
+			schema = schema.extend({ _id: ZodValidation.objectId(), ...extendFields });
 		}
 
 		return schema;
