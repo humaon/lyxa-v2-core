@@ -8,9 +8,7 @@ import { ProductNutrition } from './embedded/product-nutrition.model';
 	{ name: 1, itemType: 1 },
 	{
 		unique: true,
-		partialFilterExpression: {
-			itemType: { $in: [ItemType.GROCERY, ItemType.PHARMACY] },
-		},
+		partialFilterExpression: { itemType: { $in: [ItemType.GROCERY, ItemType.PHARMACY] }, deletedAt: null },
 	}
 )
 export class Product extends TimeStamps {
