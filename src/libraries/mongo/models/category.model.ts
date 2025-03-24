@@ -23,9 +23,6 @@ export class Category extends TimeStamps {
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;
 
-	@prop({ type: Boolean, default: false })
-	public isGlobal?: boolean;
-
 	@prop({ type: String })
 	public note?: string;
 }
