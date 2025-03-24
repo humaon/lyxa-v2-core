@@ -8,11 +8,15 @@ import { FilterDTO } from '../../../utilities/validation';
  */
 export interface SoftDeleteModel<T> extends Model<T> {
 	softDelete(_id: mongoose.Types.ObjectId): Promise<any>;
-	softDeleteMany(filter?: FilterDTO): Promise<any>;
+	softDeleteOne(filter: object): Promise<any>;
+	softDeleteMany(filter?: object): Promise<any>;
+	deleteRecord(filter: object, softDelete: boolean): Promise<any>;
+	deleteRecords(filter: object, softDelete: boolean): Promise<any>;
 	restore(_id: mongoose.Types.ObjectId): Promise<any>;
-	restoreMany(filter?: FilterDTO): Promise<any>;
-	findWithDeleted(filter?: FilterDTO): any;
-	findDeleted(filter?: FilterDTO): any;
+	restoreOne(filter: object): Promise<any>;
+	restoreMany(filter?: object): Promise<any>;
+	findWithDeleted(filter?: object): any;
+	findDeleted(filter?: object): any;
 }
 
 /**
@@ -94,6 +98,7 @@ export class SoftDelete {
 		// TypeScript workaround for count hook
 		(schema as any).pre('count', queryMiddleware);
 		schema.pre('countDocuments', queryMiddleware);
+		(schema as any).pre('exists', queryMiddleware);
 
 		// Override findById to respect soft delete
 		schema.statics.findById = function (_id: mongoose.Types.ObjectId, projection?: any, options?: any) {
@@ -127,12 +132,44 @@ export class SoftDelete {
 			return result.modifiedCount > 0;
 		};
 
+		schema.statics.softDeleteOne = async function (filter: object) {
+			const result = await this.updateOne(filter, { deletedAt: new Date() });
+			return result.modifiedCount > 0;
+		};
+
 		schema.statics.softDeleteMany = function (filter = {}) {
 			return this.updateMany(filter, { deletedAt: new Date() });
 		};
 
+		schema.statics.deleteRecord = async function (filter: object, softDelete: boolean) {
+			if (softDelete) {
+				const result = await this.updateOne({ ...filter, deletedAt: null }, { deletedAt: new Date() }).lean();
+				return Boolean(result.modifiedCount);
+			} else {
+				const result = await this.deleteOne(filter).lean();
+				return Boolean(result.deletedCount);
+			}
+		};
+
+		schema.statics.deleteRecords = async function (filter: object, softDelete: boolean) {
+			if (softDelete) {
+				const result = await this.updateMany(
+					{ ...filter, deletedAt: null },
+					{ deletedAt: new Date() }
+				).lean();
+				return Boolean(result.modifiedCount);
+			} else {
+				const result = await this.deleteMany(filter).lean();
+				return Boolean(result.deletedCount);
+			}
+		};
+
 		schema.statics.restore = function (_id: mongoose.Types.ObjectId) {
 			return this.updateOne({ _id }, { deletedAt: null });
+		};
+
+		schema.statics.restoreOne = function (filter: object) {
+			return this.updateOne(filter, { deletedAt: null });
 		};
 
 		schema.statics.restoreMany = function (filter = {}) {

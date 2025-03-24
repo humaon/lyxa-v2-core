@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import { z, ZodSchema } from 'zod';
 import { ZodValidation } from './global-validation';
 import { GeoLocationType, HolidayWorkStatus, WeekDay, WorkStatus } from '../enum';
 
 /**
  * Define allowed MongoDB sort orders
  */
-const SortOrderSchema = z.union([z.literal(1), z.literal(-1), z.literal('asc'), z.literal('desc')]);
+const SortOrderSchema = z.union([z.literal(1), z.literal(-1)]);
 
 /**
  * Define MongoDB query schema (fields + operators) using lazy evaluation to avoid circular dependency
@@ -173,6 +173,13 @@ export const LoginSchema = z.object({
 	email: ZodValidation.email('Email'),
 	password: ZodValidation.string('Password'),
 });
+
+export const createResponseSchema = <T>(schema: ZodSchema<T>) =>
+	z.object({
+		success: ZodValidation.boolean(),
+		message: ZodValidation.string(),
+		data: z.union([schema, z.array(schema)]).optional(),
+	});
 
 /**
  * Schema for validating token data, typically used for authentication.

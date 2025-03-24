@@ -3,14 +3,29 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import bcrypt from 'bcryptjs';
 import { AdminRole } from '../../../utilities/enum';
 import { Admin } from './admin.model';
+import { Query } from 'mongoose';
+
+async function hashPassword(password: string): Promise<string> {
+	const salt = await bcrypt.genSalt(10);
+	return bcrypt.hash(password, salt);
+}
 
 @pre<AdminAccessControl>('save', async function (next) {
 	if (this.isModified('password')) {
-		const salt = await bcrypt.genSalt(10);
-		this.password = await bcrypt.hash(this.password, salt);
+		this.password = await hashPassword(this.password);
 	}
 	next();
 })
+
+@pre<Query<any, AdminAccessControl>>('findOneAndUpdate', async function(next) {
+	const update = this.getUpdate() as Record<string, any>;
+	if (update?.password) {
+	  update.password = await hashPassword(update.password);
+	  this.setUpdate(update);
+	}
+	next();
+  })
+
 @modelOptions({ schemaOptions: { collection: 'adminAccessControls' } })
 export class AdminAccessControl extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
