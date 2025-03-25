@@ -309,4 +309,4 @@ export * from './line-item.model';
 
 export const CartParticipantModel: ReturnModelType<typeof CartParticipant> =
 	getModelForClass(CartParticipant);
-export * from './cart-perticipant.model';
+export * from './cart-participant.model';
