@@ -362,3 +362,7 @@ export enum Language {
 	EN = 'en',
 	AR = 'ar',
 }
+
+export enum ZoneGeometryType {
+	POLYGON = 'Polygon',
+}
