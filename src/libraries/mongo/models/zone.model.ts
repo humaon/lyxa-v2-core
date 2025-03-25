@@ -6,25 +6,25 @@ import { ZoneGeometry } from './embedded/zone-geometry.mode';
 @modelOptions({ schemaOptions: { collection: 'zones' } })
 export class Zone extends TimeStamps {
 	@prop({ required: true, type: String })
-	public zoneName!: string;
+	public name!: string;
 
 	@prop({ type: String })
-	public zoneArea?: string;
+	public area?: string;
 
 	@prop({ required: true, type: ZoneGeometry })
-	public zoneGeometry!: ZoneGeometry;
+	public geometry!: ZoneGeometry;
 
 	@prop({ type: String, enum: ZoneStatus, default: ZoneStatus.ACTIVE })
 	public status?: ZoneStatus;
 
 	@prop({ type: String })
-	public zoneBusyTitle?: string;
+	public busyTitle?: string;
 
 	@prop({ type: String })
-	public zoneBusyDescription?: string;
+	public busyDescription?: string;
 
 	// Rider reward feature when he reached the target
-	@prop({ type: Number, default: 0 })
+	@prop({ type: Number, default: Infinity })
 	public riderWeeklyTarget?: number;
 
 	@prop({ type: Number, default: 0 })
