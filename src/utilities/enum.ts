@@ -48,6 +48,8 @@ export enum PaymentStatus {
 	PAID = 'paid',
 	PENDING = 'pending',
 	FAILED = 'failed',
+	REFUNDED = 'refunded',
+	PARTIALLY_REFUNDED = 'partially_refunded'
 }
 
 export enum PaidCurrency {
