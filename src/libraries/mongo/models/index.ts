@@ -71,7 +71,7 @@ import { RiderTimeout } from './rider-timeout.model';
 import { User } from './user.model';
 import { Cart } from './cart.model';
 import { LineItem } from './line-item.model';
-import { CartParticipant } from './cart-perticipant.model';
+import { CartParticipant } from './cart-participant.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
