@@ -14,8 +14,8 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CartStatus, PaymentPreference, ValueType } from '../../../utilities/enum';
 import { UserAddress } from './shared/address.model';
 import slugify from 'slugify';
-import { nanoid } from 'nanoid';
 import { Coupon } from './coupon.model';
+import { randomBytes } from 'crypto';
 
 /**
  * Cart configuration model using Typegoose with automatic slug generation
@@ -48,7 +48,7 @@ import { Coupon } from './coupon.model';
 			baseSlug = this.isGroupOrder ? 'group-order' : 'cart';
 		}
 
-		const uniqueId = nanoid(6);
+		const uniqueId = randomBytes(40).toString('hex');
 		this.slug = `${baseSlug}-${uniqueId}`;
 	}
 	next();

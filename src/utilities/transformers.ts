@@ -39,11 +39,24 @@ export class GlobalTransformer<ModelType, DTOType> {
 	 * @param {DocumentType<ModelType>[]} records - Array of documents to transform
 	 * @returns {DTOType[]} Array of transformed DTOs
 	 */
-	public transformToBasicViewArray(records: DocumentType<ModelType>[] | DTOType[]): DTOType[] {
-		if (records.length === 0) {
-			return [];
+	public transformToBasicViewArray<T>(records: DocumentType<ModelType>[] | DTOType[] | any): DTOType[] {
+		console.log(records);
+		if (Array.isArray(records)) {
+			// Case 1: If `records` is an array, process it directly
+			if (records.length === 0) return [];
+			return records?.map(record => this.transformToBasicView(record));
 		}
-		return records.map(record => this.transformToBasicView(record));
+
+		if ('metadata' in records && 'documents' in records) {
+			// Case 2: If `records` is a PaginatedResponse, extract and process `documents`
+			if (records?.documents.length === 0) return [];
+			return records.documents?.map((record: DocumentType<ModelType> | DTOType) =>
+				this.transformToBasicView(record)
+			);
+		}
+
+		// Fallback for unexpected input
+		throw new Error('Invalid input type for transformToBasicViewArray');
 	}
 
 	/**
