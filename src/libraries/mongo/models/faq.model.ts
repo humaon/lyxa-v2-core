@@ -18,7 +18,4 @@ export class Faq extends TimeStamps {
 
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
-
-	@prop({ type: Date })
-	public deletedAt?: Date | null;
 }
