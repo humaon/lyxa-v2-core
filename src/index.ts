@@ -26,6 +26,7 @@ export async function bootstrapCore(options?: ConfigurationOptions) {
 
 		const gracefulShutdown = async () => {
 			getLibraries().getLogger().logger.info('Received shutdown signal, shutting down gracefully...');
+			process.exit()
 		};
 
 		process.on('SIGTERM', gracefulShutdown);
@@ -33,6 +34,9 @@ export async function bootstrapCore(options?: ConfigurationOptions) {
 		process.on('uncaughtException', err => {
 			getLibraries().getLogger().logger.error('Uncaught exception, shutting down...', err);
 			gracefulShutdown();
+		});
+		process.on('exit', (code) => {
+			getLibraries().getLogger().logger.info(`Exiting with code: ${code}`);
 		});
 
 		console.log('Created hooks.');
