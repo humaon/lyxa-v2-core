@@ -407,3 +407,7 @@ export enum RiderAssignmentStatus {
 	REJECTED = 'rejected',
 	CANCELED = 'canceled',
 }
+
+export enum ZoneGeometryType {
+	POLYGON = 'Polygon',
+}
