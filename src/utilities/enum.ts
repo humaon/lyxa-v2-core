@@ -310,6 +310,18 @@ export enum AdminRole {
 	MARKETING_MANAGER = 'marketing_manager',
 }
 
+export enum CartStatus {
+	ACTIVE = 'active',
+	LOCKED = 'locked',
+	SUBMITTED = 'submitted',
+	DELETED = 'deleted',
+}
+
+export enum PaymentPreference {
+	PAY_FOR_EVERYONE = 'Pay for everyone',
+	PAY_FOR_THEMSELVES = 'Pay for themselves',
+}
+
 export enum CardType {
 	AREEBA = 'areeba',
 }
@@ -349,4 +361,8 @@ export enum RiderType {
 export enum Language {
 	EN = 'en',
 	AR = 'ar',
+}
+
+export enum ZoneGeometryType {
+	POLYGON = 'Polygon',
 }

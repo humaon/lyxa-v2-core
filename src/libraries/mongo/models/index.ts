@@ -69,6 +69,9 @@ import { RiderTracking } from './rider-tracking.model';
 import { Rider } from './rider.model';
 import { RiderTimeout } from './rider-timeout.model';
 import { User } from './user.model';
+import { Cart } from './cart.model';
+import { LineItem } from './line-item.model';
+import { CartParticipant } from './cart-participant.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -297,3 +300,13 @@ export * from './user.model';
 
 export const ZoneModel: ReturnModelType<typeof Zone> = getModelForClass(Zone);
 export * from './zone.model';
+
+export const CartModel: ReturnModelType<typeof Cart> = getModelForClass(Cart);
+export * from './card.model';
+
+export const LineItemModel: ReturnModelType<typeof LineItem> = getModelForClass(LineItem);
+export * from './line-item.model';
+
+export const CartParticipantModel: ReturnModelType<typeof CartParticipant> =
+	getModelForClass(CartParticipant);
+export * from './cart-participant.model';

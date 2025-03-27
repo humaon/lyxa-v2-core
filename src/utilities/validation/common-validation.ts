@@ -1,5 +1,5 @@
 import { z, ZodSchema } from 'zod';
-import { ZodValidation } from './global-validation';
+import { DTO, ZodValidation } from './global-validation';
 import { GeoLocationType, HolidayWorkStatus, WeekDay, WorkStatus } from '../enum';
 
 /**
@@ -198,7 +198,6 @@ export const TokenSchema = z.object({
 	refreshToken: ZodValidation.string('RefreshToken'),
 });
 
-
 /**
  * Schema validation for sorting order
  */
@@ -206,3 +205,4 @@ export const UpdateSortingOrderSchema = z.object({
 	startIndex: ZodValidation.number('StartIndex').default(1),
 	list: ZodValidation.array(ZodValidation.objectId('_id'), 'List', 1),
 });
+export type UpdateSortingOrderDTO = DTO<typeof UpdateSortingOrderSchema>;
