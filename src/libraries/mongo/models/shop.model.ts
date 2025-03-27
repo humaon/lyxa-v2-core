@@ -1,6 +1,6 @@
 import { modelOptions, prop, Ref, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
+import { HolidayWorkStatus, ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
 import { Brand } from './brand.model';
 import { ShopDocument } from './embedded/shop-document.model';
 import { Parent } from './parent.model';
@@ -8,9 +8,11 @@ import { Address } from './shared/address.model';
 import { WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
+import { SettingModel } from './setting.model';
+
 
 @modelOptions({
-	schemaOptions: { collection: 'shops' },
+	schemaOptions: { collection: 'shops', toJSON: { virtuals: true }, toObject: { virtuals: true } },
 	options: { allowMixed: Severity.ALLOW },
 })
 export class Shop extends TimeStamps {
@@ -129,4 +131,31 @@ export class Shop extends TimeStamps {
 
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
+
+    public async isShopActive(): Promise<boolean> {
+		const globalAppSetting = await SettingModel.findOne().exec();
+		if(globalAppSetting) {
+			const currentDate = new Date();
+			const holdayTimings = globalAppSetting.workHourSetting?.holidayHours;
+			const normalTimings = globalAppSetting.workHourSetting?.normalHours;
+
+			const isDateExistsInHolday = holdayTimings?.find(timing => {				
+				if(timing.date === currentDate) {
+					if(timing.status === HolidayWorkStatus.CLOSED) {
+						// if closed process:
+							//  check if working hour is in current timing
+								// if found return true
+								// else return false
+							//  if nothing found let it pass
+					} else if(timing.status === HolidayWorkStatus.FULL_DAY) {
+						// if full day shop open
+					}
+				}
+			});
+			if(!isDateExistsInHolday) {
+
+			}
+		}
+        return false;
+    }
 }

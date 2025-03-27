@@ -1,4 +1,4 @@
-import { modelOptions, prop } from '@typegoose/typegoose';
+import { modelOptions, prop, getModelForClass } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { PaymentMethod } from '../../../utilities/enum';
 import { BusinessDevelopmentSetting } from './embedded/business-development-setting.model';
@@ -63,3 +63,5 @@ export class Setting extends TimeStamps {
 	@prop({ type: String })
 	public customerSupportPhoneNumber?: string;
 }
+
+export const SettingModel = getModelForClass(Setting);
