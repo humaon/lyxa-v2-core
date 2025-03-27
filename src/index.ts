@@ -35,6 +35,9 @@ export async function bootstrapCore(options?: ConfigurationOptions) {
 			getLibraries().getLogger().logger.error('Uncaught exception, shutting down...', err);
 			gracefulShutdown();
 		});
+		process.on('exit', (code) => {
+			getLibraries().getLogger().logger.info(`Exiting with code: ${code}`);
+		});
 
 		console.log('Created hooks.');
 	} catch (e) {
