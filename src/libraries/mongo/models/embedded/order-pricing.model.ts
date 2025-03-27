@@ -1,5 +1,4 @@
-import { prop, Ref } from "@typegoose/typegoose";
-import { Coupon } from "./coupon.model";
+import { prop } from "@typegoose/typegoose";
 
 export class OrderPricing {
 	@prop({ required: true, default: 0 })
@@ -19,15 +18,6 @@ export class OrderPricing {
 
 	@prop({ default: 0 })
 	secondaryVat: number;
-
-	@prop({ ref: () => Coupon })
-	appliedCoupon?: Ref<Coupon>;
-
-	// Optional snapshot of the line items at time of order
-	// This is useful if we need to reference order contents directly
-	// without requiring a cart lookup, and protects against cart modifications
-	@prop({ type: () => Object, default: {} })
-	appliedCouponSnapshot?: Record<string, any>;
 
 	@prop({ default: 0 })
 	discountValue: number;

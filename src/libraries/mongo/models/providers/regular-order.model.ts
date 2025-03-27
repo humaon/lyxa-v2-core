@@ -31,12 +31,6 @@ export class RegularOrder extends Order {
 	@prop({ ref: () => Cart })
 	cart?: Ref<Cart>;
 
-	// Optional snapshot of the line items at time of order
-	// This is useful if we need to reference order contents directly
-	// without requiring a cart lookup, and protects against cart modifications
-	@prop({ type: () => Object, default: {} })
-	cartSnapshot?: Record<string, any>;
-
     @prop({ type: Boolean, default: false })
 	public isShopDelivery?: boolean;
 

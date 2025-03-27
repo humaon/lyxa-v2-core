@@ -13,6 +13,7 @@ import { Cart } from './cart.model';
 import { Product } from './product.model';
 import { Portion } from './embedded/portion.model';
 import { AddOn } from './embedded/addon.model';
+import { Order } from './order.model';
 
 /**
  * LineItem model - Represents individual items in a cart
@@ -33,6 +34,9 @@ import { AddOn } from './embedded/addon.model';
 export class LineItem extends TimeStamps {
 	@prop({ required: true, ref: () => Cart })
 	public cart!: Ref<Cart>;
+
+	@prop({ ref: () => Order })
+	public order?: Ref<Order>;
 
 	@prop({ required: false, ref: () => CoreUser })
 	public user?: Ref<CoreUser>;

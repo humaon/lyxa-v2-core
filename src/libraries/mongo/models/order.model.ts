@@ -5,7 +5,7 @@ import { OrderStatus, OrderType } from '../../../utilities/enum';
 import { Address, UserAddress } from './shared/address.model';
 import { OrderCancel } from './embedded/order-cancel.model';
 import { OrderStatusTimeline } from './embedded/status-timeline.model';
-import { OrderPricing } from './order-pricing.model';
+import { OrderPricing } from './embedded/order-pricing.model';
 
 @modelOptions({
 	schemaOptions: {
