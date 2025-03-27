@@ -1,8 +1,19 @@
 import { prop, Ref } from '@typegoose/typegoose';
-import { CoreUser } from '../core-user.model';
-import { OrderStatus } from '../../../../utilities/enum';
+import { DeliveryStatus, OrderStatus } from '../../../../utilities/enum';
+import { Admin } from '../admin.model';
 
-export class StatusTimeline {
+class StatusTimeline {
+	@prop()
+	timestamp: Date; // scope for discussion to change the name to date
+
+	@prop({ ref: () => Admin })
+	updatedBy?: Ref<Admin>;
+
+	@prop()
+	notes?: string;
+}
+
+export class OrderStatusTimeline extends StatusTimeline {
 	@prop({
 		required: true,
 		type: String,
@@ -10,13 +21,14 @@ export class StatusTimeline {
 		default: OrderStatus.PLACED,
 	})
 	status: string;
+}
 
-	@prop()
-	timestamp: Date; // scope for discussion to change the name to date
-
-	@prop({ ref: () => CoreUser })
-	updatedBy?: Ref<CoreUser>;
-
-	@prop()
-	notes?: string;
+export class DeliveryStatusTimeline extends StatusTimeline {
+	@prop({
+		required: true,
+		type: String,
+		enum: DeliveryStatus,
+		default: DeliveryStatus.PENDING,
+	})
+	status: string;
 }

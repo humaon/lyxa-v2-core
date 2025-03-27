@@ -49,7 +49,7 @@ export enum PaymentStatus {
 	PENDING = 'pending',
 	FAILED = 'failed',
 	REFUNDED = 'refunded',
-	PARTIALLY_REFUNDED = 'partially_refunded'
+	PARTIALLY_REFUNDED = 'partially_refunded',
 }
 
 export enum PaidCurrency {
@@ -381,8 +381,29 @@ export enum OrderStatus {
 	CANCELLED = 'cancelled',
 }
 
+export enum DeliveryStatus {
+	PENDING = 'pending',
+	ACCEPTED_BY_RIDER = 'accepted_by_rider',
+	READY_FOR_PICKUP = 'ready_to_pickup',
+	ON_THE_WAY = 'on_the_way',
+	DELIVERED = 'delivered',
+	CANCELLED = 'cancelled',
+}
+
 export enum OrderCancelBy {
 	USER = 'user',
 	ADMIN = 'admin',
 	SHOP = 'shop',
+}
+
+export enum CourierServiceType {
+	DELIVERY_ONLY = 'delivery_only',
+	PURCHASE_AND_DELIVER = 'purchase_and_deliver',
+}
+
+export enum RiderAssignmentStatus {
+	REQUESTED = 'requested',
+	ASSIGNED = 'assigned',
+	REJECTED = 'rejected',
+	CANCELED = 'canceled',
 }

@@ -45,3 +45,11 @@ export class UserAddress extends Address {
 	@prop({ type: String })
 	public instructions?: string;
 }
+
+export class CourierAddress extends UserAddress {
+	@prop({ type: String })
+	public name: string;
+
+	@prop({ required: true, type: String })
+	public phonenumber: string;
+}

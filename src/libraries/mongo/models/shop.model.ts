@@ -95,7 +95,7 @@ export class Shop extends TimeStamps {
 	public tags?: Ref<Tag>[];
 
 	@prop({ type: Boolean, default: false })
-	public isSelfDelivery?: boolean;
+	public isShopDelivery?: boolean;
 
 	@prop({ type: Number })
 	public deliveryFee?: number;

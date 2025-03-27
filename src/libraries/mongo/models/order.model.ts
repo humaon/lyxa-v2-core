@@ -2,12 +2,10 @@ import { prop, Ref, modelOptions, index, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CoreUser } from './core-user.model';
 import { OrderStatus, OrderType } from '../../../utilities/enum';
-import { Rider } from './rider.model';
-import { UserAddress } from './shared/address.model';
+import { Address, UserAddress } from './shared/address.model';
 import { OrderCancel } from './embedded/order-cancel.model';
-import { StatusTimeline } from './embedded/status-timeline.model';
+import { OrderStatusTimeline } from './embedded/status-timeline.model';
 import { OrderPricing } from './order-pricing.model';
-import { PaymentDetails } from './embedded/payment-details.model';
 
 @modelOptions({
 	schemaOptions: {
@@ -31,19 +29,16 @@ export class Order extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	orderId: string;
 
-	@prop({ 
-		required: true, 
-		type: String, 
+	@prop({
+		required: true,
+		type: String,
 		enum: OrderType,
-		default: OrderType.REGULAR, 
+		default: OrderType.REGULAR,
 	})
 	public orderType!: OrderType;
 
 	@prop({ required: true, ref: () => CoreUser })
 	user: Ref<CoreUser>;
-
-	@prop({ required: true, ref: () => CoreUser })
-	rider: Ref<Rider>;
 
 	@prop({
 		required: true,
@@ -53,17 +48,14 @@ export class Order extends TimeStamps {
 	})
 	status: string;
 
-	@prop({ type: () => [StatusTimeline], default: [] })
-	statusTimeline: StatusTimeline[];
-
-	@prop({ required: true, type: UserAddress })
-	deliveryLocation: UserAddress;
+	@prop({ type: () => [OrderStatusTimeline], default: [] })
+	statusTimeline: OrderStatusTimeline[];
 
 	@prop({ type: String })
-	public instruction?: string;
+	instruction?: string;
 
 	@prop({ type: String })
-	public note?: string;
+	note?: string;
 
 	@prop()
 	scheduledFor?: Date;
@@ -71,9 +63,23 @@ export class Order extends TimeStamps {
 	@prop({ type: () => OrderPricing })
 	pricing: OrderPricing;
 
-	@prop({ type: () => PaymentDetails })
-	payment: PaymentDetails;
+	// payment: OrderPayment;  This should be a virtual field to understand if the payment is done or not
 
 	@prop({ type: () => OrderCancel })
 	orderCancel: OrderCancel;
+
+	@prop({ type: Boolean, default: false })
+	isLateOrder?: boolean;
+
+	@prop({ type: Boolean, default: false })
+	isUrgentOrder?: boolean;
+
+	@prop({ type: Boolean, default: false })
+	isReplacementOrder?: boolean;
+
+	@prop({ ref: () => Order })
+	originalOrderForReplacement?: Ref<Order>;
+
+	@prop({ type: Date, default: null })
+	deletedAt?: Date;
 }
