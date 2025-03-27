@@ -302,7 +302,7 @@ export const ZoneModel: ReturnModelType<typeof Zone> = getModelForClass(Zone);
 export * from './zone.model';
 
 export const CartModel: ReturnModelType<typeof Cart> = getModelForClass(Cart);
-export * from './card.model';
+export * from './cart.model';
 
 export const LineItemModel: ReturnModelType<typeof LineItem> = getModelForClass(LineItem);
 export * from './line-item.model';
