@@ -132,13 +132,16 @@ export class Shop extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
 
-    public async isShopActive(): Promise<boolean> {
-		let finalOutput = false;
+	public async isShopActive(): Promise<boolean> {
+		let finalOutput = false;	
 		const globalAppSetting = await SettingModel.findOne().exec();
-		if(globalAppSetting) {
+		if (globalAppSetting) {
 			const currentDate = new Date(); // format: "2025-04-07T09:32:15.123Z"
-			const dayIndex = currentDate.getUTCDay()
-			const currentDay: string = WeekDay[dayIndex];
+			const dayIndex: number = currentDate.getUTCDay();
+			const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+			const currentDay: string = daysOfWeek[dayIndex];
+			// const currentDay =  WeekDay[dayIndex];
+			const currentTimeInHHMM = currentDate.getHours() * 100 + currentDate.getMinutes();
 
 			const globalHolidayTimings = globalAppSetting.workHourSetting?.holidayHours;
 			const globalNormalWorkingTimings = globalAppSetting.workHourSetting?.normalHours;
@@ -151,80 +154,83 @@ export class Shop extends TimeStamps {
 			let proceedToShopHolidayWorkingHours = false;
 			let proceedToShopNormalWorkingHours = false;
 
-			globalHolidayTimings?.find(timing => {						
-				if(timing.date === currentDate) {
-					if(timing.status === HolidayWorkStatus.CLOSED) {
-							if(timing?.closingHour.start != null && timing?.closingHour.end != null) {
-								 if(currentTime >= timing.closingHour.start && currentTime <= timing.closingHour.end) {
-									finalOutput = false;
-								 } else {
-									proceedToGlobalNormalWorkingHours = true;
-								 }
+			globalHolidayTimings?.find(timing => {
+				if (timing.date === currentDate) {
+					if (timing.status === HolidayWorkStatus.CLOSED) {
+						if (timing?.closingHour?.start != null && timing?.closingHour.end != null) {
+							if (currentTimeInHHMM >= Number(timing.closingHour.start) && currentTimeInHHMM <= Number(timing.closingHour.end)) {
+								finalOutput = false;
+							} else {
+								proceedToGlobalNormalWorkingHours = true;
 							}
-					} else if(timing.status === HolidayWorkStatus.FULL_DAY) {
+						}
+					} else if (timing.status === HolidayWorkStatus.FULL_DAY) {
 						finalOutput = false;
 					}
 				}
 			});
-			if(proceedToGlobalNormalWorkingHours) {				
+			if (proceedToGlobalNormalWorkingHours) {
 				globalNormalWorkingTimings?.find(timing => {
-					if(timing.day === WeekDay[currentDay]) {
-						if(timing.status === WorkStatus.CLOSED) {
+					if (timing.day === WeekDay["Monday"]) { // Todo
+						if (timing.status === WorkStatus.CLOSED) {
 							finalOutput = false;
-						} else if(timing.status === WorkStatus.OPEN) {
-							if (timing?.openingHours.start != null && timing?.openingHours.end != null) {
-								if(currentTime >= timing.openingHours.start && currentTime <= timing.openingHours.end) {
-								   proceedToShopHolidayWorkingHours = true;
-								} else {	
-									finalOutput = false;
+						} else if (timing.status === WorkStatus.OPEN) {
+							timing?.openingHours?.find(openingHour => {
+								if (openingHour?.start != null && openingHour.end != null) {
+									if (currentTimeInHHMM >= Number(openingHour?.start) && currentTimeInHHMM <= Number(openingHour?.end)) {
+										proceedToShopHolidayWorkingHours = true;
+									} else {
+										finalOutput = false;
+									}
 								}
-						   }
-						} else if(timing.status === WorkStatus.FULL_DAY) {
+							});
+						} else if (timing.status === WorkStatus.FULL_DAY) {
 							// do nothing
 						}
 					}
 				});
 			}
 
-			if(proceedToShopHolidayWorkingHours) {
+			if (proceedToShopHolidayWorkingHours) {
 				shopHolidayTimings?.find(timing => {
-					if(timing.date === currentDate) {
-						if(timing.status === HolidayWorkStatus.CLOSED) {
-								if (timing?.closingHour.start != null && timing?.closingHour.end != null) {
-									 if(currentTime >= timing.closingHour.start && currentTime <= timing.closingHour.end) {
-										finalOutput = false;
-									 } else {
-										proceedToShopNormalWorkingHours = true;
-									 }
+					if (timing.date === currentDate) {
+						if (timing.status === HolidayWorkStatus.CLOSED) {
+							if (timing?.closingHour?.start != null && timing?.closingHour.end != null) {
+								if (currentTimeInHHMM >= Number(timing.closingHour.start) && currentTimeInHHMM <= Number(timing.closingHour.end)) {
+									finalOutput = false;
+								} else {
+									proceedToShopNormalWorkingHours = true;
 								}
-						} else if(timing.status === HolidayWorkStatus.FULL_DAY) {
+							}
+						} else if (timing.status === HolidayWorkStatus.FULL_DAY) {
 							finalOutput = false;
 						}
 					}
 				})
 			}
 
-			if(proceedToShopNormalWorkingHours) {
+			if (proceedToShopNormalWorkingHours) {
 				shopNormalWorkingTimings?.find(timing => {
-					if(timing.day === WeekDay[currentDay]) {
-						if(timing.status === WorkStatus.CLOSED) {
+					if (timing.day === WeekDay["Monday"]) { // Todo
+						if (timing.status === WorkStatus.CLOSED) {
 							finalOutput = false;
-						} else if(timing.status === WorkStatus.OPEN) {
-							if (timing?.openingHours.start != null && timing?.openingHours.end != null) {
-								if(currentTime >= timing.openingHours.start && currentTime <= timing.openingHours.end) {
-								   // Proceed with Shop Working hours
-								   proceedToShopHolidayWorkingHours = true;
-								} else {	
-									finalOutput = false;
+						} else if (timing.status === WorkStatus.OPEN) {
+							timing?.openingHours?.find(openingHour => {
+								if (openingHour?.start != null && openingHour.end != null) {
+									if (currentTimeInHHMM >= Number(openingHour?.start) && currentTimeInHHMM <= Number(openingHour?.end)) {
+										proceedToShopHolidayWorkingHours = true;
+									} else {
+										finalOutput = false;
+									}
 								}
-						   }
-						} else if(timing.status === WorkStatus.FULL_DAY) {
+							});
+						} else if (timing.status === WorkStatus.FULL_DAY) {
 						}
 					}
 				});
-			}			
+			}
 		}
 
 		return finalOutput;
-    }
+	}
 }
