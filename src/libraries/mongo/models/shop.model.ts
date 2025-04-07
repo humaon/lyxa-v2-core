@@ -1,6 +1,6 @@
 import { modelOptions, prop, Ref, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { HolidayWorkStatus, ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
+import { HolidayWorkStatus, ItemType, ShopOnlineStatus, Status, WeekDay, WorkStatus } from '../../../utilities/enum';
 import { Brand } from './brand.model';
 import { ShopDocument } from './embedded/shop-document.model';
 import { Parent } from './parent.model';
@@ -133,29 +133,98 @@ export class Shop extends TimeStamps {
 	public sortingOrder?: number;
 
     public async isShopActive(): Promise<boolean> {
+		let finalOutput = false;
 		const globalAppSetting = await SettingModel.findOne().exec();
 		if(globalAppSetting) {
-			const currentDate = new Date();
-			const holdayTimings = globalAppSetting.workHourSetting?.holidayHours;
-			const normalTimings = globalAppSetting.workHourSetting?.normalHours;
+			const currentDate = new Date(); // format: "2025-04-07T09:32:15.123Z"
+			const dayIndex = currentDate.getUTCDay()
+			const currentDay: string = WeekDay[dayIndex];
 
-			const isDateExistsInHolday = holdayTimings?.find(timing => {				
+			const globalHolidayTimings = globalAppSetting.workHourSetting?.holidayHours;
+			const globalNormalWorkingTimings = globalAppSetting.workHourSetting?.normalHours;
+
+			const shopHolidayTimings = this.workHourSetting?.holidayHours;
+			const shopNormalWorkingTimings = this.workHourSetting?.normalHours;
+
+			let proceedToGlobalNormalWorkingHours = false;
+
+			let proceedToShopHolidayWorkingHours = false;
+			let proceedToShopNormalWorkingHours = false;
+
+			globalHolidayTimings?.find(timing => {						
 				if(timing.date === currentDate) {
 					if(timing.status === HolidayWorkStatus.CLOSED) {
-						// if closed process:
-							//  check if working hour is in current timing
-								// if found return true
-								// else return false
-							//  if nothing found let it pass
+							if(timing?.closingHour.start != null && timing?.closingHour.end != null) {
+								 if(currentTime >= timing.closingHour.start && currentTime <= timing.closingHour.end) {
+									finalOutput = false;
+								 } else {
+									proceedToGlobalNormalWorkingHours = true;
+								 }
+							}
 					} else if(timing.status === HolidayWorkStatus.FULL_DAY) {
-						// if full day shop open
+						finalOutput = false;
 					}
 				}
 			});
-			if(!isDateExistsInHolday) {
-
+			if(proceedToGlobalNormalWorkingHours) {				
+				globalNormalWorkingTimings?.find(timing => {
+					if(timing.day === WeekDay[currentDay]) {
+						if(timing.status === WorkStatus.CLOSED) {
+							finalOutput = false;
+						} else if(timing.status === WorkStatus.OPEN) {
+							if (timing?.openingHours.start != null && timing?.openingHours.end != null) {
+								if(currentTime >= timing.openingHours.start && currentTime <= timing.openingHours.end) {
+								   proceedToShopHolidayWorkingHours = true;
+								} else {	
+									finalOutput = false;
+								}
+						   }
+						} else if(timing.status === WorkStatus.FULL_DAY) {
+							// do nothing
+						}
+					}
+				});
 			}
+
+			if(proceedToShopHolidayWorkingHours) {
+				shopHolidayTimings?.find(timing => {
+					if(timing.date === currentDate) {
+						if(timing.status === HolidayWorkStatus.CLOSED) {
+								if (timing?.closingHour.start != null && timing?.closingHour.end != null) {
+									 if(currentTime >= timing.closingHour.start && currentTime <= timing.closingHour.end) {
+										finalOutput = false;
+									 } else {
+										proceedToShopNormalWorkingHours = true;
+									 }
+								}
+						} else if(timing.status === HolidayWorkStatus.FULL_DAY) {
+							finalOutput = false;
+						}
+					}
+				})
+			}
+
+			if(proceedToShopNormalWorkingHours) {
+				shopNormalWorkingTimings?.find(timing => {
+					if(timing.day === WeekDay[currentDay]) {
+						if(timing.status === WorkStatus.CLOSED) {
+							finalOutput = false;
+						} else if(timing.status === WorkStatus.OPEN) {
+							if (timing?.openingHours.start != null && timing?.openingHours.end != null) {
+								if(currentTime >= timing.openingHours.start && currentTime <= timing.openingHours.end) {
+								   // Proceed with Shop Working hours
+								   proceedToShopHolidayWorkingHours = true;
+								} else {	
+									finalOutput = false;
+								}
+						   }
+						} else if(timing.status === WorkStatus.FULL_DAY) {
+						}
+					}
+				});
+			}			
 		}
-        return false;
+
+		return finalOutput;
     }
 }
