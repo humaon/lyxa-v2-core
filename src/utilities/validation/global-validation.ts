@@ -644,6 +644,16 @@ export type DTO<T extends z.ZodType> = z.infer<T>;
  * const userSchemaBuilder = createSchemaBuilder(userFields, true, true); // With tracking
  * ```
  */
+export type PaginatedResponse<T> = {
+	metadata: {
+		page: number;
+		size: number;
+		totalElements: number;
+		totalPages: number;
+	};
+	documents: T[];
+};
+
 export function createSchemaBuilder<T extends z.ZodRawShape>(
 	baseFields: T,
 	includeTimestamps: boolean = true,

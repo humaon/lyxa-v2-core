@@ -3,6 +3,24 @@ import Container, { Service } from 'typedi';
 import { z } from 'zod';
 
 /**
+ * Type definition for pagination metadata
+ */
+type Metadata = {
+	page: number;
+	size: number;
+	totalElements: number;
+	totalPages: number;
+};
+
+/**
+ * Type definition for paginated response
+ */
+type PaginatedResponse<T> = {
+	metadata: Metadata;
+	documents: T[];
+};
+
+/**
  * GlobalTransformer provides a reusable way to transform Mongoose documents
  * into DTOs using Zod schemas for validation and type safety.
  *
@@ -34,16 +52,63 @@ export class GlobalTransformer<ModelType, DTOType> {
 	}
 
 	/**
-	 * Transforms an array of documents to DTOs
+	 * Transforms an array of documents or a paginated response to a paginated DTO response
 	 *
-	 * @param {DocumentType<ModelType>[]} records - Array of documents to transform
-	 * @returns {DTOType[]} Array of transformed DTOs
+	 * @param {DocumentType<ModelType>[] | DTOType[] | PaginatedResponse<DocumentType<ModelType>> | PaginatedResponse<DTOType>} records - Records to transform
+	 * @returns {PaginatedResponse<DTOType>} Paginated response with transformed DTOs
+	 * @throws {Error} When input type is invalid
 	 */
-	public transformToBasicViewArray(records: DocumentType<ModelType>[] | DTOType[]): DTOType[] {
-		if (records.length === 0) {
-			return [];
+	public transformToBasicViewArray<T extends DocumentType<ModelType> | DTOType>(
+		records: T[] | PaginatedResponse<T>
+	): PaginatedResponse<DTOType> {
+		// Case 1: If records is already in the paginated format
+		if (records && typeof records === 'object' && 'metadata' in records && 'documents' in records) {
+			const paginatedRecords = records as
+				| PaginatedResponse<DocumentType<ModelType>>
+				| PaginatedResponse<DTOType>;
+
+			// Process the documents array
+			const processedDocuments = Array.isArray(paginatedRecords.documents)
+				? paginatedRecords.documents.map(doc => this.transformToBasicView(doc))
+				: [];
+
+			// Return the entire paginated structure
+			return {
+				metadata: paginatedRecords.metadata,
+				documents: processedDocuments,
+			};
 		}
-		return records.map(record => this.transformToBasicView(record));
+
+		// Case 2: If records is an array
+		if (Array.isArray(records)) {
+			if (records.length === 0) {
+				return {
+					metadata: {
+						page: 1,
+						size: 0,
+						totalElements: 0,
+						totalPages: 0,
+					},
+					documents: [],
+				};
+			}
+
+			const transformedRecords = records.map(record => this.transformToBasicView(record));
+
+			// Return in paginated format with default metadata
+			return {
+				metadata: {
+					page: 1,
+					size: transformedRecords.length,
+					totalElements: transformedRecords.length,
+					totalPages: 1,
+				},
+				documents: transformedRecords,
+			};
+		}
+
+		// Fallback for unexpected input
+		throw new Error('Invalid input type for transformToBasicViewArray');
 	}
 
 	/**
@@ -76,15 +141,36 @@ export class GlobalTransformer<ModelType, DTOType> {
 	 * @returns {Partial<DTOType>[]} Array of partial DTOs
 	 */
 	public transformToPartialViewArray(
-		records: DocumentType<ModelType>[],
+		records: DocumentType<ModelType>[] | PaginatedResponse<DocumentType<ModelType>>,
 		fields: (keyof DTOType)[]
-	): Partial<DTOType>[] {
-		if (records.length === 0) {
-			return [];
-		}
-		return records.map(record => this.transformToPartialView(record, fields));
-	}
+	): Partial<DTOType>[] | PaginatedResponse<Partial<DTOType>> {
+		// Case 1: If records is already in the paginated format
+		if (records && typeof records === 'object' && 'metadata' in records && 'documents' in records) {
+			const paginatedRecords = records as PaginatedResponse<DocumentType<ModelType>>;
 
+			// Process the documents array
+			const processedDocuments = Array.isArray(paginatedRecords.documents)
+				? paginatedRecords.documents.map(doc => this.transformToPartialView(doc, fields))
+				: [];
+
+			// Return the entire paginated structure
+			return {
+				metadata: paginatedRecords.metadata,
+				documents: processedDocuments,
+			};
+		}
+
+		// Case 2: If records is an array
+		if (Array.isArray(records)) {
+			if (records.length === 0) {
+				return [];
+			}
+			return records.map(record => this.transformToPartialView(record, fields));
+		}
+
+		// Fallback for unexpected input
+		throw new Error('Invalid input type for transformToPartialViewArray');
+	}
 	/**
 	 * Transforms a document and adds additional computed fields
 	 *

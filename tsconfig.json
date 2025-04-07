@@ -16,5 +16,7 @@
 		"experimentalDecorators": true,
 		"resolveJsonModule": true,
 		"declaration": true
+		// "module": "ESNext",
+		// "target": "ESNext"
 	}
 }
