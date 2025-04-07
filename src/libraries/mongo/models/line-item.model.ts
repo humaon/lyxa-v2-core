@@ -5,7 +5,6 @@ import { Cart } from './cart.model';
 import { Product } from './product.model';
 import { Price } from './embedded/price.model';
 import { PriceType } from '../../../utilities/enum';
-import mongoose from 'mongoose';
 import { LineItemAttribute } from './embedded/line-item-attribute.model';
 
 /**
