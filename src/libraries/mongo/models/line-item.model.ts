@@ -46,6 +46,9 @@ export class LineItem extends TimeStamps {
 	@prop({ type: () => [LineItemAttribute], default: [] })
 	public attributes?: LineItemAttribute[];
 
+	@prop({ type: () => [String], default: [] })
+	public removedIngredients?: string[];
+
 	@prop()
 	public specialInstructions?: string;
 }
