@@ -36,6 +36,7 @@ export interface PaginatorOptions<TClass extends AnyParamConstructor<any>> {
 	page?: number;
 	size?: number;
 	sort?: Record<string, 1 | -1>;
+	select?: string | string[] | Record<string, 0 | 1>;
 	populate?: PopulateOptions | (PopulateOptions | string)[];
 }
 
@@ -50,12 +51,15 @@ async function _basePaginate<T extends AnyParamConstructor<any>>(
 	model: ReturnModelType<T>,
 	options: PaginatorOptions<T>
 ): Promise<RawPaginatedResult<T>> {
-	const { filter = {}, page = 1, size = 10, sort = {}, populate } = options;
+	const { filter = {}, page = 1, size = 10, sort = {}, select, populate } = options;
 
 	const skip = (page - 1) * size;
 
 	let query = model.find(filter).sort(sort).skip(skip).limit(size);
 
+	if (select) {
+		query = query.select(select) as any;
+	}
 	if (populate) {
 		query = query.populate(populate);
 	}

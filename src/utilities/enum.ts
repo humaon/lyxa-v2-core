@@ -320,8 +320,8 @@ export enum CartStatus {
 }
 
 export enum PaymentPreference {
-	PAY_FOR_EVERYONE = 'Pay for everyone',
-	PAY_FOR_THEMSELVES = 'Pay for themselves',
+	PAY_FOR_EVERYONE = 'pay_for_everyone',
+	PAY_FOR_THEMSELVES = 'pay_for_themselves',
 }
 
 export enum CardType {

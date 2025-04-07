@@ -39,12 +39,13 @@ const MongoOperatorsSchema = z.object({
  */
 export const FilterSchema = z
 	.object({
-		limit: z
+		size: z
 			.number()
-			.min(1, { message: 'Limit must be greater than 0.' })
-			.max(100, { message: 'Limit cannot exceed 100.' })
+			.min(1, { message: 'Size must be greater than 0.' })
+			.max(100, { message: 'Size cannot exceed 100.' })
+			.optional()
 			.default(10),
-		skip: z.number().min(0, { message: 'Skip cannot be negative.' }).default(0),
+		page: z.number().min(1, { message: 'Page number must be at least 1.' }).optional().default(1),
 		sort: z.record(z.string(), SortOrderSchema).optional(),
 		query: MongoQuerySchema.optional(),
 		select: z.array(z.string()).optional(),
@@ -174,11 +175,30 @@ export const LoginSchema = z.object({
 	password: ZodValidation.string('Password'),
 });
 
-export const createResponseSchema = <T>(schema: ZodSchema<T>) =>
+const metadataSchema = z.object({
+	page: ZodValidation.number(),
+	size: ZodValidation.number(),
+	totalElements: ZodValidation.number(),
+	totalPages: ZodValidation.number(),
+});
+
+export const createPaginatedSchema = <T>(documentSchema: z.ZodSchema<T>) =>
+	z.object({
+		metadata: metadataSchema,
+		documents: ZodValidation.array(documentSchema),
+	});
+
+export const createResponseSchema = <T>(schema: z.ZodSchema<T>) =>
 	z.object({
 		success: ZodValidation.boolean(),
 		message: ZodValidation.string(),
-		data: z.union([schema, z.array(schema)]).optional(),
+		data: z
+			.union([
+				schema,
+				ZodValidation.array(schema),
+				createPaginatedSchema(schema), // Add the paginated structure as an option
+			])
+			.optional(),
 	});
 
 /**

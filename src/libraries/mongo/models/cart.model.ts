@@ -1,21 +1,13 @@
-import {
-	prop,
-	getModelForClass,
-	Ref,
-	index,
-	modelOptions,
-	Severity,
-	pre,
-	ReturnModelType,
-} from '@typegoose/typegoose';
-import { CoreUser } from './core-user.model';
+import { prop, Ref, index, modelOptions, Severity, pre } from '@typegoose/typegoose';
 import { Shop } from './shop.model';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CartStatus, PaymentPreference, ValueType } from '../../../utilities/enum';
 import { UserAddress } from './shared/address.model';
 import slugify from 'slugify';
-import { nanoid } from 'nanoid';
+import { randomBytes } from 'crypto';
+
 import { Coupon } from './coupon.model';
+import { User } from './user.model';
 
 /**
  * Cart configuration model using Typegoose with automatic slug generation
@@ -35,33 +27,27 @@ import { Coupon } from './coupon.model';
 @index({ shop: 1 })
 @index({ status: 1 })
 @pre<Cart>('save', async function (next) {
-	if (!this.slug) {
-		let baseSlug;
+	if (this.title && !this.slug) {
+		const baseSlug = slugify(this.title, {
+			lower: true,
+			strict: true,
+			trim: true,
+		});
 
-		if (this.title) {
-			baseSlug = slugify(this.title, {
-				lower: true,
-				strict: true,
-				trim: true,
-			});
-		} else {
-			baseSlug = this.isGroupOrder ? 'group-order' : 'cart';
-		}
-
-		const uniqueId = nanoid(6);
+		const uniqueId = randomBytes(8).toString('hex');
 		this.slug = `${baseSlug}-${uniqueId}`;
 	}
 	next();
 })
 export class Cart extends TimeStamps {
-	@prop({ required: false, trim: true, maxlength: 100 })
+	@prop({ trim: true, maxlength: 100 })
 	public title?: string;
 
 	@prop({ unique: true, sparse: true })
-	public slug!: string;
+	public slug?: string;
 
-	@prop({ required: true, ref: () => CoreUser })
-	public user!: Ref<CoreUser>;
+	@prop({ required: true, ref: () => User })
+	public user!: Ref<User>;
 
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
@@ -69,16 +55,16 @@ export class Cart extends TimeStamps {
 	@prop({ required: false, type: UserAddress })
 	public deliveryAddress?: UserAddress;
 
-	@prop({ default: false })
+	@prop({ type: Boolean, default: false })
 	public isGroupOrder?: boolean;
 
-	@prop()
+	@prop({ type: Date })
 	public deadlineToOrder?: Date;
 
-	@prop({ enum: PaymentPreference, type: String })
-	public paymentPreference?: string;
+	@prop({ type: String, enum: PaymentPreference })
+	public paymentPreference?: PaymentPreference;
 
-	@prop({ default: 1, min: 1 })
+	@prop({ type: Number, default: Infinity })
 	public spendingLimitForGuest?: number;
 
 	@prop({
@@ -91,10 +77,4 @@ export class Cart extends TimeStamps {
 
 	@prop({ ref: () => Coupon })
 	public coupon?: Ref<Coupon>;
-
-	@prop({ type: String, enum: ValueType, default: ValueType.PERCENTAGE })
-	public discountValueType?: ValueType;
-
-	@prop({ required: true, type: Number })
-	public discountValue!: number;
 }

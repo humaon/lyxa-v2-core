@@ -1,7 +1,6 @@
 import { Schema, Query, Model } from 'mongoose';
 import { getModelForClass, ReturnModelType, mongoose } from '@typegoose/typegoose';
 import { AnyParamConstructor } from '@typegoose/typegoose/lib/types';
-import { FilterDTO } from '../../../utilities/validation';
 
 /**
  * Interface for models with soft delete capabilities
