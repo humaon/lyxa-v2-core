@@ -1,17 +1,9 @@
-import {
-	prop,
-	getModelForClass,
-	Ref,
-	index,
-	modelOptions,
-	Severity,
-	ReturnModelType,
-} from '@typegoose/typegoose';
+import { prop, Ref, index, modelOptions, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Cart } from './cart.model';
-import { CoreUser } from './core-user.model';
 import { PaymentMethod } from '../../../utilities/enum';
 import { PaymentInformation } from './embedded/payment-infromation.model';
+import { User } from './user.model';
 
 /**
  * CartParticipant model - Tracks users participating in a group cart
@@ -32,8 +24,8 @@ export class CartParticipant extends TimeStamps {
 	@prop({ required: true, ref: () => Cart })
 	public cart!: Ref<Cart>;
 
-	@prop({ required: true, ref: () => CoreUser })
-	public user!: Ref<CoreUser>;
+	@prop({ required: true, ref: () => User })
+	public user!: Ref<User>;
 
 	@prop({ default: () => new Date() })
 	public joinedAt!: Date;
