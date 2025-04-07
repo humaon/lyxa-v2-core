@@ -8,7 +8,7 @@ export class ReferralRewardCoupon extends BaseCoupon {
 	public couponType = CouponType.REFERRAL_REWARD as const;
 
 	@prop({ required: true, ref: () => CoreUser })
-	public users!: Ref<CoreUser>[];
+	public user!: Ref<CoreUser>;
 
 	@prop({ required: true, ref: () => CoreUser })
 	public referralCodeUsedBy!: Ref<CoreUser>;
