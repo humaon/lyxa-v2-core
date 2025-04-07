@@ -15,4 +15,7 @@ export class PaymentInformation {
 
 	@prop()
 	public transactionId?: string;
+
+	@prop({ type: () => Object })
+	public metadata?: Record<string, any>;
 }

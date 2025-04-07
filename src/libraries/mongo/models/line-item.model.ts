@@ -1,11 +1,11 @@
 import { prop, Ref, index, modelOptions, Severity } from '@typegoose/typegoose';
-import { CoreUser } from './core-user.model';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Cart } from './cart.model';
 import { Product } from './product.model';
 import { Price } from './embedded/price.model';
 import { PriceType } from '../../../utilities/enum';
 import { LineItemAttribute } from './embedded/line-item-attribute.model';
+import { User } from './user.model';
 
 /**
  * LineItem model - Represents individual items in a cart
@@ -27,8 +27,8 @@ export class LineItem extends TimeStamps {
 	@prop({ required: true, ref: () => Cart })
 	public cart!: Ref<Cart>;
 
-	@prop({ required: true, ref: () => CoreUser })
-	public user!: Ref<CoreUser>;
+	@prop({ required: true, ref: () => User })
+	public user!: Ref<User>;
 
 	@prop({ required: true, ref: () => Product })
 	public product!: Ref<Product>;
