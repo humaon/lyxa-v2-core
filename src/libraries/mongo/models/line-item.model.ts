@@ -1,18 +1,12 @@
-import {
-	prop,
-	getModelForClass,
-	Ref,
-	index,
-	modelOptions,
-	Severity,
-	ReturnModelType,
-} from '@typegoose/typegoose';
+import { prop, Ref, index, modelOptions, Severity } from '@typegoose/typegoose';
 import { CoreUser } from './core-user.model';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Cart } from './cart.model';
 import { Product } from './product.model';
-import { Portion } from './embedded/portion.model';
-import { AddOn } from './embedded/addon.model';
+import { Price } from './embedded/price.model';
+import { PriceType } from '../../../utilities/enum';
+import mongoose from 'mongoose';
+import { LineItemAttribute } from './embedded/line-item-attribute.model';
 
 /**
  * LineItem model - Represents individual items in a cart
@@ -34,26 +28,23 @@ export class LineItem extends TimeStamps {
 	@prop({ required: true, ref: () => Cart })
 	public cart!: Ref<Cart>;
 
-	@prop({ required: false, ref: () => CoreUser })
-	public user?: Ref<CoreUser>;
+	@prop({ required: true, ref: () => CoreUser })
+	public user!: Ref<CoreUser>;
 
 	@prop({ required: true, ref: () => Product })
 	public product!: Ref<Product>;
 
-	@prop({ required: true, min: 1, default: 1 })
-	public quantity!: number;
+	@prop({ min: 1, default: 1 })
+	public quantity?: number;
 
-	@prop()
-	public unitPrice!: number;
+	@prop({ type: String, enum: PriceType, default: PriceType.PRICE })
+	public priceType?: PriceType;
 
-	@prop({ type: () => Portion })
-	public portion?: Portion;
+	@prop({ required: true, type: Price })
+	public price: Price;
 
-	@prop({ type: () => [AddOn], default: [] })
-	public addOns?: AddOn[];
-
-	@prop({ type: () => [String], default: [] })
-	public removedIngredients?: string[];
+	@prop({ type: () => [LineItemAttribute], default: [] })
+	public attributes?: LineItemAttribute[];
 
 	@prop()
 	public specialInstructions?: string;
