@@ -2,8 +2,7 @@ import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Order } from './order.model';
 import { Rider } from './rider.model';
-import { DeliveryStatusTimeline } from './embedded/status-timeline.model';
-import { CourierServiceType, DeliveryStatus, RiderAssignmentStatus } from '../../../utilities/enum';
+import { RiderAssignmentStatus } from '../../../utilities/enum';
 
 export class RiderAssignment {
 	@prop({ ref: () => Rider, required: true })
@@ -38,23 +37,6 @@ export class OrderDelivery extends TimeStamps {
 
 	@prop({ ref: () => Rider })
 	rider?: Ref<Rider>;
-
-	@prop({
-		type: String,
-		enum: CourierServiceType,
-	})
-	courierServiceType?: string;
-
-	@prop({
-		required: true,
-		type: String,
-		enum: DeliveryStatus,
-		default: DeliveryStatus.PENDING,
-	})
-	status: string;
-
-	@prop({ type: () => [DeliveryStatusTimeline], default: [] })
-	statusTimeline: DeliveryStatusTimeline[];
 
 	@prop({ type: () => [RiderAssignment], default: [] })
 	riderAssignments: RiderAssignment[];

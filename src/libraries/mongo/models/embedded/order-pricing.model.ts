@@ -1,39 +1,51 @@
-import { prop } from "@typegoose/typegoose";
+import { prop } from '@typegoose/typegoose';
 
 export class OrderPricing {
-	@prop({ required: true, default: 0 })
-	subtotal: number;
+	@prop({ type: Number, default: 0 })
+	subtotal?: number;
 
-	@prop({ default: 0 })
-	secondarySubtotal: number;
+	@prop({ type: Number, default: 0 })
+	secondarySubtotal?: number;
 
-	@prop({ default: 0 })
-	deliveryFee: number;
+	@prop({ type: Number, default: 0 })
+	deliveryFee?: number;
 
-	@prop({ default: 0 })
-	secondaryDeliveryFee: number;
+	@prop({ type: Number, default: 0 })
+	secondaryDeliveryFee?: number;
 
-	@prop({ default: 0 })
-	vat: number;
+	@prop({ type: Number, default: 0 })
+	riderTips?: number;
 
-	@prop({ default: 0 })
-	secondaryVat: number;
+	@prop({ type: Number, default: 0 })
+	secondaryRiderTips?: number;
 
-	@prop({ default: 0 })
-	discountValue: number;
+	@prop({ type: Number, default: 0 })
+	serviceCharge?: number;
 
-	@prop({ default: 0 })
-	secondaryDiscountValue: number;
+	@prop({ type: Number, default: 0 })
+	secondaryServiceCharge?: number;
 
-	@prop({ default: 0 })
-	serviceCharge: number;
+	@prop({ type: Number, default: 0 })
+	total?: number;
 
-	@prop({ default: 0 })
-	secondaryServiceCharge: number;
+	@prop({ type: Number, default: 0 })
+	secondaryTotal?: number;
 
-	@prop({ required: true, default: 0 })
-	total: number;
+	@prop({ type: Number, default: 0 })
+	wallet?: number;
 
-	@prop({ default: 0 })
-	secondaryTotal: number;
+	@prop({ type: Number, default: 0 })
+	secondaryWallet?: number;
+
+	@prop({ type: Number, default: 0 })
+	card?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryCard?: number;
+
+	@prop({ type: Number, default: 0 })
+	cash?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryCash?: number;
 }
