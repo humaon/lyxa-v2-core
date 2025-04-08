@@ -33,7 +33,7 @@ export interface RawPaginatedResult<T extends AnyParamConstructor<any>> {
  * The common pagination options.
  */
 export interface PaginatorOptions<TClass extends AnyParamConstructor<any>> {
-	filter?: FilterQuery<DocumentType<TClass>>;
+	query?: FilterQuery<DocumentType<TClass>>;
 	page?: number;
 	size?: number;
 	sort?: Record<string, 1 | -1>;
@@ -52,20 +52,20 @@ async function _basePaginate<T extends AnyParamConstructor<any>>(
 	model: ReturnModelType<T>,
 	options: PaginatorOptions<T>
 ): Promise<RawPaginatedResult<T>> {
-	const { filter = {}, page = 1, size = 10, sort = {}, select, populate } = options;
+	const { query = {}, page = 1, size = 10, sort = {}, select, populate } = options;
 
 	const skip = (page - 1) * size;
 
-	let query = model.find(filter).sort(sort).skip(skip).limit(size);
+	let result = model.find(query).sort(sort).skip(skip).limit(size);
 
 	if (select) {
-		query = query.select(select) as any;
+		result = result.select(select) as any;
 	}
 	if (populate) {
-		query = query.populate(populate);
+		result = result.populate(populate);
 	}
 
-	const [documents, totalElements] = await Promise.all([query.exec(), model.countDocuments(filter)]);
+	const [documents, totalElements] = await Promise.all([result.exec(), model.countDocuments(query)]);
 
 	const totalPages = Math.ceil(totalElements / size);
 
