@@ -37,7 +37,7 @@ export interface PaginatorOptions<TClass extends AnyParamConstructor<any>> {
 	page?: number;
 	size?: number;
 	sort?: Record<string, 1 | -1>;
-	select?: string | string[] | Record<string, 0 | 1>;
+	select?: string | Record<string, 0 | 1>;
 	populate?: PopulateOptions | (PopulateOptions | string)[];
 }
 
