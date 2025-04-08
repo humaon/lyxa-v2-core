@@ -48,7 +48,7 @@ export const FilterSchema = z
 		page: z.number().min(1, { message: 'Page number must be at least 1.' }).optional().default(1),
 		sort: z.record(z.string(), SortOrderSchema).optional(),
 		query: MongoQuerySchema.optional(),
-		select: z.string().optional(),
+		select: z.record(z.union([z.literal(0), z.literal(1)])).optional(),
 		populate: z.array(z.string()).optional(),
 	})
 	.optional();
