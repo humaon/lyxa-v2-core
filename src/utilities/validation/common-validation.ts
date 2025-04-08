@@ -184,7 +184,7 @@ const metadataSchema = z.object({
 
 export const createPaginatedSchema = <T>(documentSchema: z.ZodSchema<T>) =>
 	z.object({
-		metadata: metadataSchema,
+		metadata: metadataSchema.optional(),
 		documents: ZodValidation.array(documentSchema),
 	});
 
@@ -196,7 +196,10 @@ export const createResponseSchema = <T>(schema: z.ZodSchema<T>) =>
 			.union([
 				schema,
 				ZodValidation.array(schema),
-				createPaginatedSchema(schema), // Add the paginated structure as an option
+				createPaginatedSchema(schema),
+				z.object({
+					documents: ZodValidation.array(schema),
+				}),
 			])
 			.optional(),
 	});
