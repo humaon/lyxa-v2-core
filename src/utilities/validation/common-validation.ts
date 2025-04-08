@@ -229,3 +229,17 @@ export const UpdateSortingOrderSchema = z.object({
 	list: ZodValidation.array(ZodValidation.objectId('_id'), 'List', 1),
 });
 export type UpdateSortingOrderDTO = DTO<typeof UpdateSortingOrderSchema>;
+
+/**
+ * Schema validation for delete
+ */
+export const DeleteSchema = z.object({
+	_id: ZodValidation.objectId('_id'),
+	softDelete: ZodValidation.boolean('Soft Delete').default(true),
+});
+export type DeleteDTO = DTO<typeof DeleteSchema>;
+
+/**
+ * Schema validation for Id
+ */
+export const IdSchema = ZodValidation.objectId();

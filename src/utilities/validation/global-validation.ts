@@ -479,9 +479,11 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 	 * ```
 	 */
 	getEntitySchema() {
-		return this.baseSchema.extend({
-			_id: ZodValidation.objectId(),
-		});
+		return this.baseSchema
+			.extend({
+				_id: ZodValidation.objectId(),
+			})
+			.partial();
 	}
 
 	/**
