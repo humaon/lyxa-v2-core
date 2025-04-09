@@ -32,12 +32,8 @@ export class OrderPayment extends TimeStamps {
 	@prop({ type: () => PaymentInformation })
 	paymentInformation?: PaymentInformation;
 
-	@prop({
-		type: String,
-		enum: Object.values(PaymentStatus),
-		default: PaymentStatus.PENDING,
-	})
-	status: string;
+	@prop({ type: String, enum: PaymentStatus, default: PaymentStatus.PENDING })
+	status?: PaymentStatus;
 
 	@prop({ ref: () => Transaction })
 	transaction?: Ref<Transaction>;
@@ -51,13 +47,11 @@ export class OrderPayment extends TimeStamps {
 	@prop({ type: [{ type: () => PaymentAttempt }], default: [] })
 	attempts?: PaymentAttempt[];
 
-	@prop({ type: Number, required: true })
-	amount: number;
-
-	@prop({
-		type: String,
-	})
+	@prop({ type: String })
 	currency: string;
+
+	@prop({ required: true, type: Number })
+	amount: number;
 
 	@prop({ type: Number })
 	secondaryAmount?: number;

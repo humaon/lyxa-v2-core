@@ -1,7 +1,8 @@
 import { prop } from '@typegoose/typegoose';
 import { Order } from '../order.model';
-import { CourierServiceType, OrderType } from '../../../../utilities/enum';
+import { CourierOrderStatus, CourierServiceType, OrderType } from '../../../../utilities/enum';
 import { CourierAddress } from '../shared/address.model';
+import { CourierOrderStatusTimeline } from '../embedded/status-timeline.model';
 
 class CourierItem {
 	@prop({ required: true })
@@ -29,21 +30,20 @@ class CourierItem {
 export class CourierOrder extends Order {
 	public orderType = OrderType.COURIER as const;
 
-	@prop({
-		required: true,
-		type: String,
-		enum: CourierServiceType,
-	})
-	courierType: CourierServiceType;
+	@prop({ type: String, enum: CourierOrderStatus, default: CourierOrderStatus.PLACED })
+	public status?: CourierOrderStatus;
 
-	@prop({ type: () => CourierAddress, required: true })
-	pickupLocation: CourierAddress;
+	@prop({ type: () => [CourierOrderStatusTimeline], default: [] })
+	public statusTimeline: CourierOrderStatusTimeline[];
+
+	@prop({ required: true, type: String, enum: CourierServiceType })
+	courierType!: CourierServiceType;
+
+	@prop({ required: true, type: () => CourierAddress })
+	pickupLocation!: CourierAddress;
 
 	@prop({ required: true, type: CourierAddress })
-	deliveryLocation: CourierAddress;
-
-	@prop({ type: String })
-	itemDescription?: string;
+	deliveryLocation!: CourierAddress;
 
 	@prop({ type: () => [CourierItem], default: [] })
 	items?: CourierItem[];

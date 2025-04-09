@@ -370,12 +370,21 @@ export enum OrderType {
 	COURIER = 'courier',
 }
 
-export enum OrderStatus {
+export enum RegularOrderStatus {
 	SCHEDULED = 'schedule',
 	PLACED = 'placed',
 	ACCEPTED_BY_RIDER = 'accepted_by_rider',
 	PREPARING = 'preparing',
 	READY_FOR_PICKUP = 'ready_to_pickup',
+	ON_THE_WAY = 'on_the_way',
+	DELIVERED = 'delivered',
+	CANCELLED = 'cancelled',
+}
+
+export enum CourierOrderStatus {
+	SCHEDULED = 'schedule',
+	PLACED = 'placed',
+	ACCEPTED_BY_RIDER = 'accepted_by_rider',
 	ON_THE_WAY = 'on_the_way',
 	DELIVERED = 'delivered',
 	CANCELLED = 'cancelled',

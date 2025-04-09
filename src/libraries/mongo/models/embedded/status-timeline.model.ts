@@ -1,6 +1,6 @@
 import { prop, Ref } from '@typegoose/typegoose';
-import { DeliveryStatus, OrderStatus } from '../../../../utilities/enum';
 import { Admin } from '../admin.model';
+import { CourierOrderStatus, RegularOrderStatus } from '../../../../utilities/enum';
 
 class StatusTimeline {
 	@prop()
@@ -13,22 +13,22 @@ class StatusTimeline {
 	notes?: string;
 }
 
-export class OrderStatusTimeline extends StatusTimeline {
+export class RegularOrderStatusTimeline extends StatusTimeline {
 	@prop({
 		required: true,
 		type: String,
-		enum: OrderStatus,
-		default: OrderStatus.PLACED,
+		enum: RegularOrderStatus,
+		default: RegularOrderStatus.PLACED,
 	})
 	status: string;
 }
 
-export class DeliveryStatusTimeline extends StatusTimeline {
+export class CourierOrderStatusTimeline extends StatusTimeline {
 	@prop({
 		required: true,
 		type: String,
-		enum: DeliveryStatus,
-		default: DeliveryStatus.PENDING,
+		enum: CourierOrderStatus,
+		default: CourierOrderStatus.PLACED,
 	})
 	status: string;
 }
