@@ -3,11 +3,6 @@ import { DTO, ZodValidation } from './global-validation';
 import { GeoLocationType, HolidayWorkStatus, WeekDay, WorkStatus } from '../enum';
 
 /**
- * Define allowed MongoDB sort orders
- */
-const SortOrderSchema = z.union([z.literal(1), z.literal(-1)]);
-
-/**
  * Define MongoDB query schema (fields + operators) using lazy evaluation to avoid circular dependency
  */
 const MongoQuerySchema: z.ZodType<Record<string, any>> = z.lazy(() =>
@@ -34,6 +29,21 @@ const MongoOperatorsSchema = z.object({
 	$nor: z.array(MongoQuerySchema).optional(),
 });
 
+const sortSchema = z.record(z.string(), z.union([z.literal(1), z.literal(-1)]));
+
+const populateSchema = z.object({
+	path: z.string(), // required
+	select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
+	match: z.record(z.string(), z.any()).optional(),
+	options: z
+		.object({
+			sort: sortSchema.optional(),
+			limit: z.number().optional(),
+			skip: z.number().optional(),
+		})
+		.optional(),
+});
+
 /**
  * Define the filter schema using MongoQuerySchema
  */
@@ -46,10 +56,10 @@ export const FilterSchema = z
 			.optional()
 			.default(10),
 		page: z.number().min(1, { message: 'Page number must be at least 1.' }).optional().default(1),
-		sort: z.record(z.string(), SortOrderSchema).optional(),
+		sort: sortSchema.optional(),
 		query: MongoQuerySchema.optional(),
-		select: z.record(z.union([z.literal(0), z.literal(1)])).optional(),
-		populate: z.array(z.string()).optional(),
+		select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
+		populate: z.union([populateSchema, z.array(populateSchema)]).optional(),
 	})
 	.optional();
 
@@ -192,16 +202,7 @@ export const createResponseSchema = <T>(schema: z.ZodSchema<T>) =>
 	z.object({
 		success: ZodValidation.boolean(),
 		message: ZodValidation.string(),
-		data: z
-			.union([
-				schema,
-				ZodValidation.array(schema),
-				createPaginatedSchema(schema),
-				z.object({
-					documents: ZodValidation.array(schema),
-				}),
-			])
-			.optional(),
+		data: z.union([createPaginatedSchema(schema), schema]).optional(),
 	});
 
 /**
@@ -229,3 +230,17 @@ export const UpdateSortingOrderSchema = z.object({
 	list: ZodValidation.array(ZodValidation.objectId('_id'), 'List', 1),
 });
 export type UpdateSortingOrderDTO = DTO<typeof UpdateSortingOrderSchema>;
+
+/**
+ * Schema validation for delete
+ */
+export const DeleteSchema = z.object({
+	_id: ZodValidation.objectId('_id'),
+	softDelete: ZodValidation.boolean('Soft Delete').default(true),
+});
+export type DeleteDTO = DTO<typeof DeleteSchema>;
+
+/**
+ * Schema validation for Id
+ */
+export const IdSchema = ZodValidation.objectId();
