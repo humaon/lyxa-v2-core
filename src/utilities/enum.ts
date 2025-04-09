@@ -316,7 +316,6 @@ export enum CartStatus {
 	ACTIVE = 'active',
 	LOCKED = 'locked',
 	SUBMITTED = 'submitted',
-	DELETED = 'deleted',
 }
 
 export enum PaymentPreference {
