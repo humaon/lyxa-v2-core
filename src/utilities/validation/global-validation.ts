@@ -523,7 +523,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 
 		// Simple approach - just make everything optional
 		if (Object.keys(excludeFields).length === 0) {
-			return entitySchema.partial();
+			return entitySchema;
 		}
 
 		// For the type-safe approach, we need to create a new schema
