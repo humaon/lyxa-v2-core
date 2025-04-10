@@ -366,3 +366,8 @@ export enum Language {
 export enum ZoneGeometryType {
 	POLYGON = 'Polygon',
 }
+
+export enum WorkingHourSettingsType {
+	GLOBAL = "Global",
+	SHOP = "Shop"
+}

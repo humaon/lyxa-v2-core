@@ -1,18 +1,17 @@
 import { modelOptions, prop, Ref, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { HolidayWorkStatus, ItemType, ShopOnlineStatus, Status, WeekDay, WorkStatus } from '../../../utilities/enum';
+import { HolidayWorkStatus, ItemType, ShopOnlineStatus, Status, WeekDay, WorkingHourSettingsType, WorkStatus } from '../../../utilities/enum';
 import { Brand } from './brand.model';
 import { ShopDocument } from './embedded/shop-document.model';
 import { Parent } from './parent.model';
 import { Address } from './shared/address.model';
-import { WorkHourSetting } from './shared/work-hour.model';
+import { HolidayHour, NormalHour, WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
-import { SettingModel } from './setting.model';
 
 
 @modelOptions({
-	schemaOptions: { collection: 'shops', toJSON: { virtuals: true }, toObject: { virtuals: true } },
+	schemaOptions: { collection: 'shops' },
 	options: { allowMixed: Severity.ALLOW },
 })
 export class Shop extends TimeStamps {
@@ -130,107 +129,5 @@ export class Shop extends TimeStamps {
 	public bestSellerCategoryTitle?: string;
 
 	@prop({ type: Number, default: 0 })
-	public sortingOrder?: number;
-
-	public async isShopActive(): Promise<boolean> {
-		let finalOutput = false;	
-		const globalAppSetting = await SettingModel.findOne().exec();
-		if (globalAppSetting) {
-			const currentDate = new Date(); // format: "2025-04-07T09:32:15.123Z"
-			const dayIndex: number = currentDate.getUTCDay();
-			const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-			const currentDay: string = daysOfWeek[dayIndex];
-			// const currentDay =  WeekDay[dayIndex];
-			const currentTimeInHHMM = currentDate.getHours() * 100 + currentDate.getMinutes();
-
-			const globalHolidayTimings = globalAppSetting.workHourSetting?.holidayHours;
-			const globalNormalWorkingTimings = globalAppSetting.workHourSetting?.normalHours;
-
-			const shopHolidayTimings = this.workHourSetting?.holidayHours;
-			const shopNormalWorkingTimings = this.workHourSetting?.normalHours;
-
-			let proceedToGlobalNormalWorkingHours = false;
-
-			let proceedToShopHolidayWorkingHours = false;
-			let proceedToShopNormalWorkingHours = false;
-
-			globalHolidayTimings?.find(timing => {
-				if (timing.date === currentDate) {
-					if (timing.status === HolidayWorkStatus.CLOSED) {
-						if (timing?.closingHour?.start != null && timing?.closingHour.end != null) {
-							if (currentTimeInHHMM >= Number(timing.closingHour.start) && currentTimeInHHMM <= Number(timing.closingHour.end)) {
-								finalOutput = false;
-							} else {
-								proceedToGlobalNormalWorkingHours = true;
-							}
-						}
-					} else if (timing.status === HolidayWorkStatus.FULL_DAY) {
-						finalOutput = false;
-					}
-				}
-			});
-			if (proceedToGlobalNormalWorkingHours) {
-				globalNormalWorkingTimings?.find(timing => {
-					if (timing.day === WeekDay["Monday"]) { // Todo
-						if (timing.status === WorkStatus.CLOSED) {
-							finalOutput = false;
-						} else if (timing.status === WorkStatus.OPEN) {
-							timing?.openingHours?.find(openingHour => {
-								if (openingHour?.start != null && openingHour.end != null) {
-									if (currentTimeInHHMM >= Number(openingHour?.start) && currentTimeInHHMM <= Number(openingHour?.end)) {
-										proceedToShopHolidayWorkingHours = true;
-									} else {
-										finalOutput = false;
-									}
-								}
-							});
-						} else if (timing.status === WorkStatus.FULL_DAY) {
-							// do nothing
-						}
-					}
-				});
-			}
-
-			if (proceedToShopHolidayWorkingHours) {
-				shopHolidayTimings?.find(timing => {
-					if (timing.date === currentDate) {
-						if (timing.status === HolidayWorkStatus.CLOSED) {
-							if (timing?.closingHour?.start != null && timing?.closingHour.end != null) {
-								if (currentTimeInHHMM >= Number(timing.closingHour.start) && currentTimeInHHMM <= Number(timing.closingHour.end)) {
-									finalOutput = false;
-								} else {
-									proceedToShopNormalWorkingHours = true;
-								}
-							}
-						} else if (timing.status === HolidayWorkStatus.FULL_DAY) {
-							finalOutput = false;
-						}
-					}
-				})
-			}
-
-			if (proceedToShopNormalWorkingHours) {
-				shopNormalWorkingTimings?.find(timing => {
-					if (timing.day === WeekDay["Monday"]) { // Todo
-						if (timing.status === WorkStatus.CLOSED) {
-							finalOutput = false;
-						} else if (timing.status === WorkStatus.OPEN) {
-							timing?.openingHours?.find(openingHour => {
-								if (openingHour?.start != null && openingHour.end != null) {
-									if (currentTimeInHHMM >= Number(openingHour?.start) && currentTimeInHHMM <= Number(openingHour?.end)) {
-										proceedToShopHolidayWorkingHours = true;
-									} else {
-										finalOutput = false;
-									}
-								}
-							});
-						} else if (timing.status === WorkStatus.FULL_DAY) {
-						}
-					}
-				});
-			}
-		}
-
-		return finalOutput;
-	}
+	public sortingOrder?: number;		
 }

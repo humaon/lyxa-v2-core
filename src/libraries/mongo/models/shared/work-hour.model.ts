@@ -10,7 +10,7 @@ class StartEndTime {
 }
 
 export class NormalHour {
-	@prop({ required: true, unique: true, type: Number, enum: WeekDay })
+	@prop({ required: true, type: Number, enum: WeekDay })
 	public day!: WeekDay;
 
 	@prop({ required: true, type: String, enum: WorkStatus })
