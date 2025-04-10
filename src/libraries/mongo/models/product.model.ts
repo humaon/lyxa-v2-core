@@ -31,13 +31,13 @@ export class Product extends TimeStamps {
 	public status?: Status;
 
 	@prop({ type: Number, min: 0 })
-	public nutritionServingSize?: number;
-
-	@prop({ type: String })
-	public nutritionServingUnit?: string;
+	public nutritionPackSize?: number;
 
 	@prop({ type: Number, min: 0 })
-	public nutritionPerUnit?: number;
+	public nutritionPackSizeUnit?: number;
+
+	@prop({ type: Number, min: 0 })
+	public nutritionServingSize?: number;
 
 	@prop({ type: Number, min: 0 })
 	public nutritionCalories?: number;
@@ -49,8 +49,5 @@ export class Product extends TimeStamps {
 	public dietaryTypes?: ProductDietaryType[];
 
 	@prop({ type: Number })
-	public storingTemperature?: number;
-
-	@prop({ type: String })
-	public storingTemperatureUnit?: string;
+	public storedTemperature?: number;
 }
