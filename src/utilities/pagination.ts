@@ -2,6 +2,7 @@ import { DocumentType, ReturnModelType } from '@typegoose/typegoose';
 import { FilterQuery, PopulateOptions } from 'mongoose';
 import { z } from 'zod';
 import { AnyParamConstructor } from '@typegoose/typegoose/lib/types';
+import { FilterDTO, PaginatedResponse } from './validation';
 
 /**
  * A helper to create a paginated Zod schema for an item type.
@@ -32,10 +33,11 @@ export interface RawPaginatedResult<T extends AnyParamConstructor<any>> {
  * The common pagination options.
  */
 export interface PaginatorOptions<TClass extends AnyParamConstructor<any>> {
-	filter?: FilterQuery<DocumentType<TClass>>;
+	query?: FilterQuery<DocumentType<TClass>>;
 	page?: number;
 	size?: number;
 	sort?: Record<string, 1 | -1>;
+	select?: Record<string, 0 | 1>;
 	populate?: PopulateOptions | (PopulateOptions | string)[];
 }
 
@@ -50,17 +52,20 @@ async function _basePaginate<T extends AnyParamConstructor<any>>(
 	model: ReturnModelType<T>,
 	options: PaginatorOptions<T>
 ): Promise<RawPaginatedResult<T>> {
-	const { filter = {}, page = 1, size = 10, sort = {}, populate } = options;
+	const { query = {}, page = 1, size = 10, sort = {}, select, populate } = options;
 
 	const skip = (page - 1) * size;
 
-	let query = model.find(filter).sort(sort).skip(skip).limit(size);
+	let result = model.find(query).sort(sort).skip(skip).limit(size);
 
+	if (select) {
+		result = result.select(select) as any;
+	}
 	if (populate) {
-		query = query.populate(populate);
+		result = result.populate(populate);
 	}
 
-	const [documents, totalElements] = await Promise.all([query.exec(), model.countDocuments(filter)]);
+	const [documents, totalElements] = await Promise.all([result.exec(), model.countDocuments(query)]);
 
 	const totalPages = Math.ceil(totalElements / size);
 
@@ -120,4 +125,51 @@ export function createPaginatorObject<T extends AnyParamConstructor<any>>(
 
 		return PaginatedSchema.parse(paginatedResult);
 	};
+}
+export async function aggregateWithPagination<T>(
+	Model: any,
+	aggregationPipeline: any[], // This will allow us to pass custom aggregation pipelines
+	query?: Partial<FilterDTO>
+): Promise<PaginatedResponse<T>> {
+	const limit: number = query?.size ?? 10;
+	const skip: number = query?.page && query?.size ? query.page * query.size : 0;
+	const searchQuery = query?.query || {};
+
+	// Pagination Logic: Create a basic pipeline for pagination and counting
+	const dataPipeline = [
+		...aggregationPipeline,
+		{ $sort: query?.sort || { createdAt: -1 } },
+		{ $skip: skip },
+		{ $limit: limit },
+	];
+
+	const countPipeline = aggregationPipeline.some(stage => stage.$group || stage.$unwind)
+		? [...aggregationPipeline, { $count: 'total' }]
+		: [...aggregationPipeline, { $count: 'total' }];
+
+	try {
+		// Execute the aggregation pipeline for both data and count
+		const [data, countResult] = await Promise.all([
+			Model.aggregate(dataPipeline).exec(),
+			Model.aggregate(countPipeline).exec(),
+		]);
+
+		// Calculate pagination metadata
+		const totalElements = countResult.length > 0 ? countResult[0].total : 0;
+		const page = Math.floor(skip / limit) + 1;
+		const totalPages = Math.ceil(totalElements / limit);
+
+		return {
+			metadata: {
+				page,
+				size: limit,
+				totalElements,
+				totalPages,
+			},
+			documents: data,
+		};
+	} catch (error) {
+		console.error('Error during aggregation:', error);
+		throw new Error('Failed to fetch paginated data');
+	}
 }
