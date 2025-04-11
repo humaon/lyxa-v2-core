@@ -1,6 +1,6 @@
 import { Index, modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { FoodGroup, ItemType, ProductDietaryType, Status } from '../../../utilities/enum';
+import { ProductType, ItemType, ProductDietaryType, Status } from '../../../utilities/enum';
 import { ProductNutrition } from './embedded/product-nutrition.model';
 
 @modelOptions({ schemaOptions: { collection: 'products' } })
@@ -21,8 +21,8 @@ export class Product extends TimeStamps {
 	@prop({ required: true, type: String, enum: ItemType })
 	public itemType!: ItemType;
 
-	@prop({ type: String, enum: FoodGroup })
-	public foodGroup?: FoodGroup;
+	@prop({ type: String, enum: ProductType })
+	public productType?: ProductType;
 
 	@prop({ required: true, type: [String] })
 	public images!: string[];
