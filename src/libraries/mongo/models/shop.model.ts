@@ -9,6 +9,7 @@ import { WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 
+
 @modelOptions({
 	schemaOptions: { collection: 'shops' },
 	options: { allowMixed: Severity.ALLOW },

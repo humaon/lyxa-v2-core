@@ -449,7 +449,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 		return z.object({
 			...baseFields,
 			...additionalFields,
-		});
+		}).passthrough();
 	}
 
 	/**

@@ -419,3 +419,8 @@ export enum RiderAssignmentStatus {
 export enum ZoneGeometryType {
 	POLYGON = 'Polygon',
 }
+
+export enum WorkingHourSettingsType {
+	GLOBAL = "Global",
+	SHOP = "Shop"
+}
