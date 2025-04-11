@@ -127,7 +127,7 @@ export enum CoreAuthIdentityType {
 	APPLE = 'apple',
 }
 
-export enum FoodGroup {
+export enum ProductType {
 	MEAT = 'meat',
 	CHICKEN = 'chicken',
 	FISH = 'fish',
