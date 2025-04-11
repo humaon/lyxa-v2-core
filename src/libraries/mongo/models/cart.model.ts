@@ -1,7 +1,7 @@
 import { prop, Ref, index, modelOptions, Severity, pre } from '@typegoose/typegoose';
 import { Shop } from './shop.model';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { CartStatus, PaymentPreference, ValueType } from '../../../utilities/enum';
+import { CartStatus, PaymentPreference } from '../../../utilities/enum';
 import { UserAddress } from './shared/address.model';
 import slugify from 'slugify';
 import { randomBytes } from 'crypto';
@@ -28,14 +28,14 @@ import { User } from './user.model';
 @index({ status: 1 })
 @index(
 	{ user: 1, shop: 1 },
-	{ 
-	  unique: true, 
-	  partialFilterExpression: { 
-		status: { $in: [CartStatus.ACTIVE, CartStatus.LOCKED] },
-		deletedAt: null
-	  }
+	{
+		unique: true,
+		partialFilterExpression: {
+			status: { $in: [CartStatus.ACTIVE, CartStatus.LOCKED] },
+			deletedAt: null,
+		},
 	}
-  )
+)
 @pre<Cart>('save', async function (next) {
 	if (this.title && !this.slug) {
 		const baseSlug = slugify(this.title, {
