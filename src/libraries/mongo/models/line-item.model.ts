@@ -2,8 +2,8 @@ import { prop, Ref, index, modelOptions, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Cart } from './cart.model';
 import { Product } from './product.model';
-import { Price } from './embedded/price.model';
-import { PriceType } from '../../../utilities/enum';
+import { PriceBreakdown } from './embedded/price-breakdown.model';
+import { PriceOption } from '../../../utilities/enum';
 import { LineItemAttribute } from './embedded/line-item-attribute.model';
 import { User } from './user.model';
 
@@ -36,11 +36,11 @@ export class LineItem extends TimeStamps {
 	@prop({ min: 1, default: 1 })
 	public quantity?: number;
 
-	@prop({ type: String, enum: PriceType, default: PriceType.PRICE })
-	public priceType?: PriceType;
+	@prop({ type: String, enum: PriceOption, default: PriceOption.SINGLE_PRICE })
+	public priceOption?: PriceOption;
 
-	@prop({ required: true, type: Price })
-	public price: Price;
+	@prop({ required: true, type: PriceBreakdown })
+	public priceBreakdown: PriceBreakdown;
 
 	@prop({ type: () => [LineItemAttribute], default: [] })
 	public attributes?: LineItemAttribute[];

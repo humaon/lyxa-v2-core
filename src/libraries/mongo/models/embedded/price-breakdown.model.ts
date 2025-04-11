@@ -1,6 +1,6 @@
 import { prop } from '@typegoose/typegoose';
 
-export class Price {
+export class PriceBreakdown {
 	@prop({ type: String })
 	public unit?: string;
 

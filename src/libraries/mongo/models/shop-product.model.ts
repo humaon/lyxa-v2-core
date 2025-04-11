@@ -1,8 +1,8 @@
 import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { PriceType, Status } from '../../../utilities/enum';
+import { PriceOption, Status } from '../../../utilities/enum';
 import { AttributeMap } from './embedded/attribute-map.model';
-import { Price } from './embedded/price.model';
+import { PriceBreakdown } from './embedded/price-breakdown.model';
 import { Product } from './product.model';
 import { ShopCategory } from './shop-category.model';
 import { Shop } from './shop.model';
@@ -15,11 +15,11 @@ export class ShopProduct extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
 
-	@prop({ type: String, enum: PriceType, default: PriceType.PRICE })
-	public priceType?: PriceType;
+	@prop({ type: String, enum: PriceOption, default: PriceOption.SINGLE_PRICE })
+	public priceOption?: PriceOption;
 
-	@prop({ required: true, type: [Price], min: 1 })
-	public prices?: Price[];
+	@prop({ required: true, type: [PriceBreakdown], min: 1 })
+	public priceBreakdowns?: PriceBreakdown[];
 
 	@prop({ type: String })
 	public description?: string;

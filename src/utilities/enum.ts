@@ -135,10 +135,10 @@ export enum FoodGroup {
 	OTHER = 'other',
 }
 
-export enum PriceType {
-	PRICE = 'price',
-	UNIT = 'unit',
-	PORTION = 'portion',
+export enum PriceOption {
+	SINGLE_PRICE = 'single_price',
+	PRICE_PER_UNIT = 'price_per_unit',
+	PRICE_PER_PORTION = 'price_per_portion',
 }
 
 export enum AttributeItemSelectionType {
