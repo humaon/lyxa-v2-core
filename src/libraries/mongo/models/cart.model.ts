@@ -27,12 +27,15 @@ import { User } from './user.model';
 @index({ shop: 1 })
 @index({ status: 1 })
 @index(
-	{ user: 1, shop: 1, status: 1 },
-	{
-		unique: true,
-		partialFilterExpression: { status: CartStatus.ACTIVE },
+	{ user: 1, shop: 1 },
+	{ 
+	  unique: true, 
+	  partialFilterExpression: { 
+		status: { $in: [CartStatus.ACTIVE, CartStatus.LOCKED] },
+		deletedAt: null
+	  }
 	}
-)
+  )
 @pre<Cart>('save', async function (next) {
 	if (this.title && !this.slug) {
 		const baseSlug = slugify(this.title, {
