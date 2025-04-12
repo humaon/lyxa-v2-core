@@ -150,12 +150,12 @@ export class ZodValidation {
 		options?: {
 			minLength?: number;
 			maxLength?: number;
-
 			optional?: boolean;
 			nullable?: boolean;
 			minMessage?: string;
 			maxMessage?: string;
 			requiredMessage?: string;
+			regex?: { pattern: RegExp; message: string }; // Add regex option
 		}
 	) {
 		let schema = z.string({
@@ -174,6 +174,11 @@ export class ZodValidation {
 				options.maxLength,
 				options.maxMessage || `${field} must be at most ${options.maxLength} characters`
 			);
+		}
+
+		// Check for regex pattern and add regex validation
+		if (options?.regex) {
+			schema = schema.regex(options.regex.pattern, options.regex.message);
 		}
 
 		if (options?.nullable && options?.optional) {
