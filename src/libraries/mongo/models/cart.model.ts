@@ -22,7 +22,7 @@ import { User } from './user.model';
 		allowMixed: Severity.ALLOW,
 	},
 })
-@index({ slug: 1 }, { unique: true })
+@index({ slug: 1 }, { unique: true, sparse: true })
 @index({ user: 1 })
 @index({ shop: 1 })
 @index({ status: 1 })
@@ -53,7 +53,7 @@ export class Cart extends TimeStamps {
 	@prop({ trim: true, maxlength: 100 })
 	public title?: string;
 
-	@prop({ unique: true, sparse: true })
+	@prop()
 	public slug?: string;
 
 	@prop({ required: true, ref: () => User })
