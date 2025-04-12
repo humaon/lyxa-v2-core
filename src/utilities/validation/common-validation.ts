@@ -181,10 +181,12 @@ export const WorkHourSettingSchema = z.object({
  * ```
  */
 export const LoginSchema = z.object({
-	email: ZodValidation.email('Email').nonempty('Email cannot be empty'),
-	password: ZodValidation.string('Password').nonempty('Password cannot be empty'),
+	email: ZodValidation.email('Email', {
+		requiredMessage: 'Please enter a valid email address.',
+		invalidMessage: 'Please enter a valid email address.',
+	}),
+	password: ZodValidation.string('Password', { requiredMessage: 'Please enter password' }),
 });
-
 const metadataSchema = z.object({
 	page: ZodValidation.number(),
 	size: ZodValidation.number(),

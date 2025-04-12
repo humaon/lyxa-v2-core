@@ -15,9 +15,7 @@ export const t = initTRPC.context<LyxaContext>().create({
 			...shape,
 			message:
 				zodErrors && typeof zodErrors === 'object'
-					? Object.entries(zodErrors)
-							.map(([field, messages]) => `${messages?.join(', ')}`)
-							.join(', ')
+					? Object.values(zodErrors)[0]?.[0] || shape.message
 					: shape.message,
 			data: {
 				...shape.data,
