@@ -21,7 +21,7 @@ let pendingModels = new Map<
 let pendingDiscriminatorModels = new Map<
 	string,
 	{
-		baseModel: any;
+		baseModelPromise: Promise<any>; // Store the promise for the base model
 		subClass: AnyParamConstructor<any>;
 		discriminatorName?: string;
 		options?: IModelOptions;
@@ -40,7 +40,7 @@ export async function initGlobalConnection(uri: string, environment: string): Pr
 				dbName: `lyxa-${environment}-global`,
 			});
 
-			connection.once('connected', () => {
+			connection.once('connected', async () => {
 				console.log('Global connection successfully established');
 				globalConnection = connection;
 
@@ -55,15 +55,26 @@ export async function initGlobalConnection(uri: string, environment: string): Pr
 				pendingModels.clear();
 
 				// Initialize any pending discriminator models
+				// Process discriminators sequentially to ensure dependencies are resolved
 				for (const [
 					modelName,
-					{ baseModel, subClass, discriminatorName, options, resolve },
+					{ baseModelPromise, subClass, discriminatorName, options, resolve },
 				] of pendingDiscriminatorModels.entries()) {
-					const model = getDiscriminatorModelForClass(baseModel, subClass, discriminatorName, {
-						existingConnection: globalConnection,
-						...options,
-					});
-					resolve(model);
+					try {
+						// Await the base model to be fully resolved
+						const actualBaseModel = await baseModelPromise;
+
+						// Create the discriminator model with the actual base model
+						const model = getDiscriminatorModelForClass(actualBaseModel, subClass, discriminatorName, {
+							existingConnection: globalConnection,
+							...options,
+						});
+						resolve(model);
+					} catch (error) {
+						console.error(`Failed to create discriminator model ${modelName}:`, error);
+						// Resolve with error to unblock the promise chain
+						resolve(Promise.reject(error));
+					}
 				}
 				pendingDiscriminatorModels.clear();
 
@@ -96,7 +107,7 @@ export function createGlobalModel<T extends AnyParamConstructor<any>>(
 
 	// Create a lazy-loaded model instance that will initialize once the connection is ready
 	let actualModel: ReturnModelType<T> | null = null;
-	let modelReadyPromise: Promise<ReturnModelType<T>> | null = null;
+	let modelReadyPromise: Promise<ReturnModelType<T>>;
 
 	// Setup the promise that will resolve once the model is ready
 	modelReadyPromise = new Promise<ReturnModelType<T>>(resolve => {
@@ -107,9 +118,14 @@ export function createGlobalModel<T extends AnyParamConstructor<any>>(
 	// Create a proxy that forwards operations to the real model once it's available
 	const modelProxy = new Proxy({} as ReturnModelType<T>, {
 		get(target, prop, receiver) {
+			// Handle special case for 'then' to make the proxy thenable
+			if (prop === 'then') {
+				return modelReadyPromise.then.bind(modelReadyPromise);
+			}
+
 			return async function (...args: any[]) {
 				if (!actualModel) {
-					actualModel = await modelReadyPromise!;
+					actualModel = await modelReadyPromise;
 				}
 
 				const propValue = (actualModel as any)[prop];
@@ -141,6 +157,22 @@ export function createGlobalDiscriminatorModel<
 
 	// If the connection is already initialized, create the model directly
 	if (globalConnection) {
+		// Ensure baseModel is fully resolved if it's a promise or proxy
+		if (baseModel instanceof Promise || (baseModel as any).then) {
+			// Create a new promise that will resolve with the discriminator model
+			const discriminatorPromise = (async () => {
+				const resolvedBaseModel = await baseModel;
+				return getDiscriminatorModelForClass(resolvedBaseModel, subClass, discriminatorName, {
+					existingConnection: globalConnection,
+					...options,
+				});
+			})();
+
+			// Return a proxy that will await the discriminator model
+			return createProxyForPromise(discriminatorPromise);
+		}
+
+		// If baseModel is not a promise, create the discriminator directly
 		return getDiscriminatorModelForClass(baseModel, subClass, discriminatorName, {
 			existingConnection: globalConnection,
 			...options,
@@ -153,13 +185,21 @@ export function createGlobalDiscriminatorModel<
 
 	// Create a lazy-loaded model instance that will initialize once the connection is ready
 	let actualModel: ReturnModelType<Sub> | null = null;
-	let modelReadyPromise: Promise<ReturnModelType<Sub>> | null = null;
+	let modelReadyPromise: Promise<ReturnModelType<Sub>>;
+
+	// Handle the case where baseModel might be a proxy or promise
+	let baseModelPromise: Promise<any>;
+	if (baseModel instanceof Promise || (baseModel as any).then) {
+		baseModelPromise = Promise.resolve(baseModel);
+	} else {
+		baseModelPromise = Promise.resolve(baseModel);
+	}
 
 	// Setup the promise that will resolve once the model is ready
 	modelReadyPromise = new Promise<ReturnModelType<Sub>>(resolve => {
 		// Register this discriminator model to be initialized when connection is ready
 		pendingDiscriminatorModels.set(modelName, {
-			baseModel,
+			baseModelPromise,
 			subClass,
 			discriminatorName,
 			options,
@@ -167,22 +207,33 @@ export function createGlobalDiscriminatorModel<
 		});
 	});
 
-	// Create a proxy that forwards operations to the real model once it's available
-	const modelProxy = new Proxy({} as ReturnModelType<Sub>, {
+	return createProxyForPromise(modelReadyPromise);
+}
+
+/**
+ * Helper function to create a proxy for a promise that will resolve to a model
+ */
+function createProxyForPromise<T extends object>(promise: Promise<T>): T {
+	let resolvedValue: T | null = null;
+
+	return new Proxy({} as T, {
 		get(target, prop, receiver) {
+			// Handle special case for 'then' to make the proxy thenable
+			if (prop === 'then') {
+				return promise.then.bind(promise);
+			}
+
 			return async function (...args: any[]) {
-				if (!actualModel) {
-					actualModel = await modelReadyPromise!;
+				if (!resolvedValue) {
+					resolvedValue = await promise;
 				}
 
-				const propValue = (actualModel as any)[prop];
+				const propValue = (resolvedValue as any)[prop];
 				if (typeof propValue === 'function') {
-					return propValue.apply(actualModel, args);
+					return propValue.apply(resolvedValue, args);
 				}
 				return propValue;
 			};
 		},
 	});
-
-	return modelProxy;
 }

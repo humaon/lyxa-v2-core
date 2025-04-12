@@ -1,11 +1,18 @@
+import fs from 'fs';
+import path from 'path';
 import { pino, Logger } from 'pino';
 import { Service } from 'typedi';
 
 @Service()
 export class LyxaLogger {
 	private readonly _logger: Logger;
+	private readonly logDirectory: string;
 
 	constructor(identifier: string, mongoURI: string) {
+		this.logDirectory = path.join(process.cwd(), 'logs');
+
+		this.ensureLogDirectoryExists();
+
 		const transports = pino.transport({
 			targets: [
 				{
@@ -18,7 +25,7 @@ export class LyxaLogger {
 				{
 					target: 'pino/file',
 					options: {
-						destination: './logs/error.log',
+						destination: path.join(this.logDirectory, 'error.log'),
 					},
 					level: 'error',
 				},
@@ -40,6 +47,14 @@ export class LyxaLogger {
 			},
 			transports
 		);
+	}
+
+	private ensureLogDirectoryExists(): void {
+		try {
+			fs.mkdirSync(this.logDirectory, { recursive: true });
+		} catch (error) {
+			console.error('Failed to create log directory:', error);
+		}
 	}
 
 	get logger(): Logger {

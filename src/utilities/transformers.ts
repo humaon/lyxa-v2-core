@@ -99,7 +99,7 @@ export class GlobalTransformer<ModelType, DTOType> {
 		throw new Error('Invalid input type for transformToBasicViewArray');
 	}
 
-	/**
+	/**r
 	 * Creates a partial view with only the specified fields
 	 *
 	 * @param {DocumentType<ModelType>} record - The document to transform

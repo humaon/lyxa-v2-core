@@ -99,36 +99,36 @@ export * from './bob-finance.model';
 export const BrandModel: ReturnModelType<typeof Brand> = getModelForClass(Brand);
 export * from './brand.model';
 
-// export const CardModel: ReturnModelType<typeof Card> = createGlobalModel(Card);
-// export const AreebaCardModel: ReturnModelType<typeof AreebaCard> = createGlobalDiscriminatorModel(
-// 	CardModel,
-// 	AreebaCard,
-// 	CardType.AREEBA
-// );
-// export * from './card.model';
-// export * from './providers/areeba-card.model';
+export const CardModel: ReturnModelType<typeof Card> = createGlobalModel(Card);
+export const AreebaCardModel: ReturnModelType<typeof AreebaCard> = createGlobalDiscriminatorModel(
+	CardModel,
+	AreebaCard,
+	CardType.AREEBA
+);
+export * from './card.model';
+export * from './providers/areeba-card.model';
 
 export const CategoryModel: ReturnModelType<typeof Category> = getModelForClass(Category);
 export * from './category.model';
 
-// export const CoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> =
-// 	createGlobalModel(CoreAuthIdentity);
-// export const CoreEmailAuthIdentityModel: ReturnModelType<typeof CoreEmailAuthIdentity> =
-// 	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreEmailAuthIdentity, CoreAuthIdentityType.EMAIL);
-// export const CorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> =
-// 	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
-// export const CoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> =
-// 	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
-// export const CoreAppleAuthIdentityModel: ReturnModelType<typeof CoreAppleAuthIdentity> =
-// 	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreAppleAuthIdentity, CoreAuthIdentityType.APPLE);
-// export * from './core-auth-identity.model';
-// export * from './providers/core-apple-auth-identity.model';
-// export * from './providers/core-email-auth-identity.model';
-// export * from './providers/core-google-auth-identity.model';
-// export * from './providers/core-phone-auth-identity.model';
+export const CoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> =
+createGlobalModel(CoreAuthIdentity);
+export const CoreEmailAuthIdentityModel: ReturnModelType<typeof CoreEmailAuthIdentity> =
+createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreEmailAuthIdentity, CoreAuthIdentityType.EMAIL);
+export const CorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> =
+createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
+export const CoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> =
+createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
+export const CoreAppleAuthIdentityModel: ReturnModelType<typeof CoreAppleAuthIdentity> =
+createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreAppleAuthIdentity, CoreAuthIdentityType.APPLE);
+export * from './core-auth-identity.model';
+export * from './providers/core-apple-auth-identity.model';
+export * from './providers/core-email-auth-identity.model';
+export * from './providers/core-google-auth-identity.model';
+export * from './providers/core-phone-auth-identity.model';
 
-// export const CoreUserModel: ReturnModelType<typeof CoreUser> = createGlobalModel(CoreUser);
-// export * from './core-user.model';
+export const CoreUserModel: ReturnModelType<typeof CoreUser> = createGlobalModel(CoreUser);
+export * from './core-user.model';
 
 export const CounterModel: ReturnModelType<typeof Counter> = getModelForClass(Counter);
 export * from './counter.model';
