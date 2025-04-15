@@ -36,7 +36,6 @@ import { Setting } from './setting.model';
 import { ShopAccessControl } from './shop-access-control.model';
 import { ShopCategory } from './shop-category.model';
 import { ShopMealPlan } from './shop-meal-plan.model';
-import { ShopProduct } from './shop-product.model';
 import { ShopReview } from './shop-review.model';
 import { Shop } from './shop.model';
 import { SubscriptionSetting } from './subscription-setting.model';
@@ -275,9 +274,6 @@ export * from './shop-category.model';
 
 export const ShopMealPlanModel: ReturnModelType<typeof ShopMealPlan> = getModelForClass(ShopMealPlan);
 export * from './shop-meal-plan.model';
-
-export const ShopProductModel: ReturnModelType<typeof ShopProduct> = getModelForClass(ShopProduct);
-export * from './shop-product.model';
 
 export const ShopReviewModel: ReturnModelType<typeof ShopReview> = getModelForClass(ShopReview);
 export * from './shop-review.model';

@@ -151,7 +151,6 @@ export enum ProductDietaryType {
 	LOW_CAL = 'low_cal',
 	VEGETARIAN = 'vegetarian',
 	VEGAN = 'vegan',
-	GLUE_FREE = 'glue_free',
 	KETO = 'keto',
 	LACTOSE_FREE = 'lactose_free',
 	HIGH_PROTEIN = 'high_protein',
