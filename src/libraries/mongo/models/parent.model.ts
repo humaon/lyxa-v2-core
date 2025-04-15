@@ -7,7 +7,7 @@ import { ParentDocument } from './embedded/parent-document.model';
 import { Address } from './shared/address.model';
 
 @index(
-	{ companyName: 1, itemType: 1 },
+	{ name: 1, itemType: 1 },
 	{
 		unique: true,
 		partialFilterExpression: { deletedAt: null },
