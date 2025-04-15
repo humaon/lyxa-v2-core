@@ -7,6 +7,6 @@ export class PriceBreakdown {
 	@prop({ type: Number, min: 0 })
 	public unitValue?: number;
 
-	@prop({ required: true, type: Number, min: 0 })
+	@prop({ required: true, type: Number, min: 0, max: 99999999 })
 	public price!: number;
 }
