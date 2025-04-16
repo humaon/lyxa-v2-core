@@ -126,50 +126,45 @@ export function createPaginatorObject<T extends AnyParamConstructor<any>>(
 		return PaginatedSchema.parse(paginatedResult);
 	};
 }
-export async function aggregateWithPagination<T>(
-	Model: any,
-	aggregationPipeline: any[], // This will allow us to pass custom aggregation pipelines
-	query?: Partial<FilterDTO>
-): Promise<PaginatedResponse<T>> {
-	const limit: number = query?.size ?? 10;
-	const skip: number = query?.page && query?.size ? query.page * query.size : 0;
-	const searchQuery = query?.query || {};
+export async function paginateAggregation(
+	model: any,
+	pipeline: any[],
+	page: number = 1,
+	size: number = 10,
+	sort: any = { createdAt: -1 }
+) {
+	// Calculate skip and limit based on the page and size
+	const skip = (page - 1) * size;
+	const limit = size;
 
-	// Pagination Logic: Create a basic pipeline for pagination and counting
-	const dataPipeline = [
-		...aggregationPipeline,
-		{ $sort: query?.sort || { createdAt: -1 } },
-		{ $skip: skip },
-		{ $limit: limit },
-	];
+	// Copy the pipeline to avoid mutation
+	const pipelineWithCount = [...pipeline];
 
-	const countPipeline = aggregationPipeline.some(stage => stage.$group || stage.$unwind)
-		? [...aggregationPipeline, { $count: 'total' }]
-		: [...aggregationPipeline, { $count: 'total' }];
+	// Step 1: Calculate total count
+	pipelineWithCount.push({ $count: 'totalCount' });
 
-	try {
-		// Execute the aggregation pipeline for both data and count
-		const [data, countResult] = await Promise.all([
-			Model.aggregate(dataPipeline).exec(),
-			Model.aggregate(countPipeline).exec(),
-		]);
+	// Step 2: Execute to get total count
+	const totalCountResult = await model.aggregate(pipelineWithCount).exec();
+	const totalElements = totalCountResult?.[0]?.totalCount || 0;
+	const totalPages = Math.ceil(totalElements / size);
 
-		// Calculate pagination metadata
-		const totalElements = countResult.length > 0 ? countResult[0].total : 0;
-		const page = Math.floor(skip / limit) + 1;
-		const totalPages = Math.ceil(totalElements / limit);
+	// Step 3: Apply pagination to the original pipeline
+	const paginatedPipeline = [...pipeline];
+	paginatedPipeline.push({ $sort: sort });
+	paginatedPipeline.push({ $skip: skip });
+	paginatedPipeline.push({ $limit: limit });
 
-		return {
-			metadata: {
-				page,
-				size: limit,
-				totalElements,
-				totalPages,
-			},
-			documents: data,
-		};
-	} catch (error) {
-		console.error('Error during aggregation:', error);
-		throw new Error('Failed to fetch paginated data');
-	}
+	// Step 4: Execute the paginated pipeline
+	const data = await model.aggregate(paginatedPipeline).exec();
+
+	// Return the paginated data with metadata
+	return {
+		metadata: {
+			page,
+			size,
+			totalElements,
+			totalPages,
+		},
+		documents: data,
+	};
 }
