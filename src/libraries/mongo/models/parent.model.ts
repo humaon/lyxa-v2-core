@@ -20,6 +20,9 @@ export class Parent extends TimeStamps {
 	public name!: string;
 
 	@prop({ required: true, type: String })
+	public email!: string;
+
+	@prop({ required: true, type: String })
 	public phoneNumber!: string;
 
 	@prop({ required: true, type: Address })
