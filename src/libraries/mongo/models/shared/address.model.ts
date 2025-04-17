@@ -28,7 +28,7 @@ export class Address {
 	@prop({ required: true, type: Number })
 	public longitude!: number;
 
-	@prop({ type: String })
+	@prop({ ref: () => Zone })
 	public zone?: Ref<Zone>;
 }
 
