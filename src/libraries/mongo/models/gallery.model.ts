@@ -2,7 +2,7 @@ import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { MediaType } from '../../../utilities/enum';
 
-@modelOptions({ schemaOptions: { collection: 'gallery' } })
+@modelOptions({ schemaOptions: { collection: 'galleries' } })
 export class Gallery extends TimeStamps {
 	@prop({ required: true, unique: true, type: String, maxlength: 50 })
 	public title!: string;
