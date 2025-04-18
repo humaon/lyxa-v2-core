@@ -71,6 +71,7 @@ import { User } from './user.model';
 import { Cart } from './cart.model';
 import { LineItem } from './line-item.model';
 import { CartParticipant } from './cart-participant.model';
+import { Gallery } from './gallery.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -111,15 +112,15 @@ export const CategoryModel: ReturnModelType<typeof Category> = getModelForClass(
 export * from './category.model';
 
 export const CoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> =
-createGlobalModel(CoreAuthIdentity);
+	createGlobalModel(CoreAuthIdentity);
 export const CoreEmailAuthIdentityModel: ReturnModelType<typeof CoreEmailAuthIdentity> =
-createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreEmailAuthIdentity, CoreAuthIdentityType.EMAIL);
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreEmailAuthIdentity, CoreAuthIdentityType.EMAIL);
 export const CorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> =
-createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
 export const CoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> =
-createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
 export const CoreAppleAuthIdentityModel: ReturnModelType<typeof CoreAppleAuthIdentity> =
-createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreAppleAuthIdentity, CoreAuthIdentityType.APPLE);
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreAppleAuthIdentity, CoreAuthIdentityType.APPLE);
 export * from './core-auth-identity.model';
 export * from './providers/core-apple-auth-identity.model';
 export * from './providers/core-email-auth-identity.model';
@@ -306,3 +307,6 @@ export * from './line-item.model';
 export const CartParticipantModel: ReturnModelType<typeof CartParticipant> =
 	getModelForClass(CartParticipant);
 export * from './cart-participant.model';
+
+export const GalleryModel: ReturnModelType<typeof Gallery> = getModelForClass(Gallery);
+export * from './gallery.model';
