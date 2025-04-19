@@ -15,4 +15,7 @@ export class Gallery extends TimeStamps {
 
 	@prop({ type: [String], default: [] })
 	public tags?: string[];
+
+	@prop({ type: [String], default: [] })
+	public brands?: string[];
 }
