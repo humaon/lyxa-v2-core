@@ -83,7 +83,7 @@ export class Product extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isDrinkIncluded?: boolean;
 
-	@prop({ type: Number, default: 0, min: 0, max: 999999999 })
+	@prop({ type: Number, default: Infinity, min: 0, max: 999999999 })
 	public orderQuantityLimit?: number;
 
 	@prop({ type: String })

@@ -420,6 +420,10 @@ export enum ZoneGeometryType {
 }
 
 export enum WorkingHourSettingsType {
-	GLOBAL = "Global",
-	SHOP = "Shop"
+	GLOBAL = 'Global',
+	SHOP = 'Shop',
+}
+
+export enum MediaType {
+	IMAGE = 'image',
 }
