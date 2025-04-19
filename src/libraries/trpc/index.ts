@@ -11,6 +11,8 @@ export const t = initTRPC.context<LyxaContext>().create({
 			zodErrors = flattened.fieldErrors;
 		}
 
+		console.log('Error:', error, shape, 'error log', zodErrors);
+
 		return {
 			...shape,
 			message:
