@@ -46,6 +46,7 @@ export class SecretManagerService {
 			});
 
 			const val = accessResponse.payload!.data!.toString();
+
 			await this.setKey(key, val);
 
 			return val;
