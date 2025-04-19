@@ -43,7 +43,13 @@ import { Subscription } from './subscription.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 import { Buy1Get1Marketing } from './providers/buy1-get1-marketing.model';
-import { CardType, CoreAuthIdentityType, CouponType, MarketingType } from '../../../utilities/enum';
+import {
+	CardType,
+	CoreAuthIdentityType,
+	CouponType,
+	MarketingType,
+	OrderType,
+} from '../../../utilities/enum';
 import { CustomCoupon } from './providers/custom-coupon.model';
 import { DiscountMarketing } from './providers/discount-marketing.model';
 import { FeaturedMarketing } from './providers/featured-marketing.model';
@@ -72,6 +78,9 @@ import { Cart } from './cart.model';
 import { LineItem } from './line-item.model';
 import { CartParticipant } from './cart-participant.model';
 import { Gallery } from './gallery.model';
+import { Order } from './order.model';
+import { RegularOrder } from './providers/regular-order.model';
+import { CourierOrder } from './providers/courier-order.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -307,6 +316,21 @@ export * from './line-item.model';
 export const CartParticipantModel: ReturnModelType<typeof CartParticipant> =
 	getModelForClass(CartParticipant);
 export * from './cart-participant.model';
+
+export const OrderModel: ReturnModelType<typeof Order> = getModelForClass(Order);
+export const RegularOrderModel: ReturnModelType<typeof RegularOrder> = getDiscriminatorModelForClass(
+	OrderModel,
+	RegularOrder,
+	OrderType.REGULAR
+);
+export const CourierOrderModel: ReturnModelType<typeof CourierOrder> = getDiscriminatorModelForClass(
+	OrderModel,
+	CourierOrder,
+	OrderType.COURIER
+);
+export * from './order.model';
+export * from './providers/regular-order.model';
+export * from './providers/courier-order.model';
 
 export const GalleryModel: ReturnModelType<typeof Gallery> = getModelForClass(Gallery);
 export * from './gallery.model';
