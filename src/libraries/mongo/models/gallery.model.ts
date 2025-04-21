@@ -10,8 +10,11 @@ export class Gallery extends TimeStamps {
 	@prop({ type: String, enum: MediaType, default: MediaType.IMAGE })
 	public mediaType?: MediaType;
 
+	@prop({ required: true, type: [String] })
+	public mediaUrls!: string[];
+
 	@prop({ required: true, type: String })
-	public mediaUrl!: string;
+	public logo?: string;
 
 	@prop({ type: [String], default: [] })
 	public tags?: string[];
