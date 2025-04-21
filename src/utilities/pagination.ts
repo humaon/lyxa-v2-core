@@ -2,6 +2,7 @@ import { DocumentType, ReturnModelType } from '@typegoose/typegoose';
 import { FilterQuery, PopulateOptions } from 'mongoose';
 import { z } from 'zod';
 import { AnyParamConstructor } from '@typegoose/typegoose/lib/types';
+import { FilterDTO, PaginatedResponse } from './validation';
 
 /**
  * A helper to create a paginated Zod schema for an item type.
@@ -32,11 +33,11 @@ export interface RawPaginatedResult<T extends AnyParamConstructor<any>> {
  * The common pagination options.
  */
 export interface PaginatorOptions<TClass extends AnyParamConstructor<any>> {
-	filter?: FilterQuery<DocumentType<TClass>>;
+	query?: FilterQuery<DocumentType<TClass>>;
 	page?: number;
 	size?: number;
 	sort?: Record<string, 1 | -1>;
-	select?: string | string[] | Record<string, 0 | 1>;
+	select?: Record<string, 0 | 1>;
 	populate?: PopulateOptions | (PopulateOptions | string)[];
 }
 
@@ -51,20 +52,20 @@ async function _basePaginate<T extends AnyParamConstructor<any>>(
 	model: ReturnModelType<T>,
 	options: PaginatorOptions<T>
 ): Promise<RawPaginatedResult<T>> {
-	const { filter = {}, page = 1, size = 10, sort = {}, select, populate } = options;
+	const { query = {}, page = 1, size = 10, sort = {}, select, populate } = options;
 
 	const skip = (page - 1) * size;
 
-	let query = model.find(filter).sort(sort).skip(skip).limit(size);
+	let result = model.find(query).sort(sort).skip(skip).limit(size);
 
 	if (select) {
-		query = query.select(select) as any;
+		result = result.select(select) as any;
 	}
 	if (populate) {
-		query = query.populate(populate);
+		result = result.populate(populate);
 	}
 
-	const [documents, totalElements] = await Promise.all([query.exec(), model.countDocuments(filter)]);
+	const [documents, totalElements] = await Promise.all([result.exec(), model.countDocuments(query)]);
 
 	const totalPages = Math.ceil(totalElements / size);
 
@@ -123,5 +124,47 @@ export function createPaginatorObject<T extends AnyParamConstructor<any>>(
 		};
 
 		return PaginatedSchema.parse(paginatedResult);
+	};
+}
+export async function paginateAggregation(
+	model: any,
+	pipeline: any[],
+	page: number = 1,
+	size: number = 10,
+	sort: any = { createdAt: -1 }
+) {
+	// Calculate skip and limit based on the page and size
+	const skip = (page - 1) * size;
+	const limit = size;
+
+	// Copy the pipeline to avoid mutation
+	const pipelineWithCount = [...pipeline];
+
+	// Step 1: Calculate total count
+	pipelineWithCount.push({ $count: 'totalCount' });
+
+	// Step 2: Execute to get total count
+	const totalCountResult = await model.aggregate(pipelineWithCount).exec();
+	const totalElements = totalCountResult?.[0]?.totalCount || 0;
+	const totalPages = Math.ceil(totalElements / size);
+
+	// Step 3: Apply pagination to the original pipeline
+	const paginatedPipeline = [...pipeline];
+	paginatedPipeline.push({ $sort: sort });
+	paginatedPipeline.push({ $skip: skip });
+	paginatedPipeline.push({ $limit: limit });
+
+	// Step 4: Execute the paginated pipeline
+	const data = await model.aggregate(paginatedPipeline).exec();
+
+	// Return the paginated data with metadata
+	return {
+		metadata: {
+			page,
+			size,
+			totalElements,
+			totalPages,
+		},
+		documents: data,
 	};
 }

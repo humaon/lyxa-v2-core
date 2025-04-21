@@ -16,7 +16,7 @@ type Metadata = {
  * Type definition for paginated response
  */
 type PaginatedResponse<T> = {
-	metadata: Metadata;
+	metadata?: Metadata;
 	documents: T[];
 };
 
@@ -83,12 +83,6 @@ export class GlobalTransformer<ModelType, DTOType> {
 		if (Array.isArray(records)) {
 			if (records.length === 0) {
 				return {
-					metadata: {
-						page: 1,
-						size: 0,
-						totalElements: 0,
-						totalPages: 0,
-					},
 					documents: [],
 				};
 			}
@@ -97,12 +91,6 @@ export class GlobalTransformer<ModelType, DTOType> {
 
 			// Return in paginated format with default metadata
 			return {
-				metadata: {
-					page: 1,
-					size: transformedRecords.length,
-					totalElements: transformedRecords.length,
-					totalPages: 1,
-				},
 				documents: transformedRecords,
 			};
 		}
@@ -111,7 +99,7 @@ export class GlobalTransformer<ModelType, DTOType> {
 		throw new Error('Invalid input type for transformToBasicViewArray');
 	}
 
-	/**
+	/**r
 	 * Creates a partial view with only the specified fields
 	 *
 	 * @param {DocumentType<ModelType>} record - The document to transform

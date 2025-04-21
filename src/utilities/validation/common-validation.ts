@@ -3,11 +3,6 @@ import { DTO, ZodValidation } from './global-validation';
 import { GeoLocationType, HolidayWorkStatus, WeekDay, WorkStatus } from '../enum';
 
 /**
- * Define allowed MongoDB sort orders
- */
-const SortOrderSchema = z.union([z.literal(1), z.literal(-1)]);
-
-/**
  * Define MongoDB query schema (fields + operators) using lazy evaluation to avoid circular dependency
  */
 const MongoQuerySchema: z.ZodType<Record<string, any>> = z.lazy(() =>
@@ -34,6 +29,21 @@ const MongoOperatorsSchema = z.object({
 	$nor: z.array(MongoQuerySchema).optional(),
 });
 
+const sortSchema = z.record(z.string(), z.union([z.literal(1), z.literal(-1)]));
+
+const populateSchema = z.object({
+	path: z.string(), // required
+	select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
+	match: z.record(z.string(), z.any()).optional(),
+	options: z
+		.object({
+			sort: sortSchema.optional(),
+			limit: z.number().optional(),
+			skip: z.number().optional(),
+		})
+		.optional(),
+});
+
 /**
  * Define the filter schema using MongoQuerySchema
  */
@@ -46,10 +56,10 @@ export const FilterSchema = z
 			.optional()
 			.default(10),
 		page: z.number().min(1, { message: 'Page number must be at least 1.' }).optional().default(1),
-		sort: z.record(z.string(), SortOrderSchema).optional(),
+		sort: sortSchema.optional(),
 		query: MongoQuerySchema.optional(),
-		select: z.array(z.string()).optional(),
-		populate: z.array(z.string()).optional(),
+		select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
+		populate: z.union([populateSchema, z.array(populateSchema)]).optional(),
 	})
 	.optional();
 
@@ -105,6 +115,23 @@ export const UserAddressSchema = AddressSchema.extend({
 	buildingName: ZodValidation.string('Building Name'),
 	deliveryOption: ZodValidation.string('Delivery Option').optional(),
 	instructions: ZodValidation.string('Instructions').optional(),
+});
+
+/**
+ * Common courier address validation schema that can be reused across models.
+ * Provides validation for address-related fields.
+ *
+ * @example
+ * ```typescript
+ * const courierAddressSchema = z.object({
+ *   name: z.string(),
+ *   address: courierAddressSchema
+ * });
+ * ```
+ */
+export const CourierAddressSchema = UserAddressSchema.extend({
+	name: ZodValidation.string('Name'),
+	phonenumber: ZodValidation.string('Phonenumber'),
 });
 
 /**
@@ -171,10 +198,12 @@ export const WorkHourSettingSchema = z.object({
  * ```
  */
 export const LoginSchema = z.object({
-	email: ZodValidation.email('Email'),
-	password: ZodValidation.string('Password'),
+	email: ZodValidation.email('Email', {
+		requiredMessage: 'Please enter a valid email address.',
+		invalidMessage: 'Please enter a valid email address.',
+	}),
+	password: ZodValidation.string('Password', { requiredMessage: 'Please enter password' }),
 });
-
 const metadataSchema = z.object({
 	page: ZodValidation.number(),
 	size: ZodValidation.number(),
@@ -184,7 +213,7 @@ const metadataSchema = z.object({
 
 export const createPaginatedSchema = <T>(documentSchema: z.ZodSchema<T>) =>
 	z.object({
-		metadata: metadataSchema,
+		metadata: metadataSchema.optional(),
 		documents: ZodValidation.array(documentSchema),
 	});
 
@@ -192,13 +221,7 @@ export const createResponseSchema = <T>(schema: z.ZodSchema<T>) =>
 	z.object({
 		success: ZodValidation.boolean(),
 		message: ZodValidation.string(),
-		data: z
-			.union([
-				schema,
-				ZodValidation.array(schema),
-				createPaginatedSchema(schema), // Add the paginated structure as an option
-			])
-			.optional(),
+		data: z.union([createPaginatedSchema(schema), schema]).optional(),
 	});
 
 /**
@@ -226,3 +249,17 @@ export const UpdateSortingOrderSchema = z.object({
 	list: ZodValidation.array(ZodValidation.objectId('_id'), 'List', 1),
 });
 export type UpdateSortingOrderDTO = DTO<typeof UpdateSortingOrderSchema>;
+
+/**
+ * Schema validation for delete
+ */
+export const DeleteSchema = z.object({
+	_id: ZodValidation.objectId('_id'),
+	softDelete: ZodValidation.boolean('Soft Delete').default(true),
+});
+export type DeleteDTO = DTO<typeof DeleteSchema>;
+
+/**
+ * Schema validation for Id
+ */
+export const IdSchema = ZodValidation.objectId();

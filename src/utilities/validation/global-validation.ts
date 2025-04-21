@@ -147,23 +147,48 @@ export class ZodValidation {
 	 */
 	static string(
 		field: string = 'Field',
-		minLength?: number,
-		maxLength?: number,
-		regex?: { pattern: RegExp; message: string }
+		options?: {
+			minLength?: number;
+			maxLength?: number;
+			optional?: boolean;
+			nullable?: boolean;
+			minMessage?: string;
+			maxMessage?: string;
+			requiredMessage?: string;
+			regex?: { pattern: RegExp; message: string }; // Add regex option
+		}
 	) {
 		let schema = z.string({
-			required_error: `${field} is required`,
-			invalid_type_error: `${field} must be a string`,
+			required_error: options?.requiredMessage || `${field} is required`,
 		});
 
-		if (minLength !== undefined) {
-			schema = schema.min(minLength, `${field} value length must be greater than or equal to ${minLength}`);
+		if (options?.minLength) {
+			schema = schema.min(
+				options.minLength,
+				options.minMessage || `${field} must be at least ${options.minLength} characters`
+			);
 		}
-		if (maxLength !== undefined) {
-			schema = schema.max(maxLength, `${field} value length must be less than or equal to ${maxLength}`);
+
+		if (options?.maxLength) {
+			schema = schema.max(
+				options.maxLength,
+				options.maxMessage || `${field} must be at most ${options.maxLength} characters`
+			);
 		}
-		if (regex !== undefined) {
-			schema = schema.regex(regex.pattern, regex.message);
+
+		// Check for regex pattern and add regex validation
+		if (options?.regex) {
+			schema = schema.regex(options.regex.pattern, options.regex.message);
+		}
+
+		if (options?.nullable && options?.optional) {
+			return schema.nullish();
+		}
+		if (options?.nullable) {
+			return schema.nullable();
+		}
+		if (options?.optional) {
+			return schema.optional();
 		}
 
 		return schema;
@@ -181,10 +206,31 @@ export class ZodValidation {
 	 * const emailSchema = ZodValidation.email("Please enter a valid email");
 	 * ```
 	 */
-	static email(field: string = 'Field') {
-		return z
-			.string({ required_error: `${field} is required` })
-			.email(`${field} must be a valid email address`);
+	static email(
+		field: string = 'Email',
+		options?: {
+			requiredMessage?: string;
+			invalidMessage?: string;
+			optional?: boolean;
+			nullable?: boolean;
+		}
+	) {
+		const schema = z
+			.string({
+				required_error: options?.requiredMessage || `${field} is required`,
+			})
+			.email(options?.invalidMessage || `${field} must be a valid email address`);
+
+		if (options?.nullable && options?.optional) {
+			return schema.nullish();
+		}
+		if (options?.nullable) {
+			return schema.nullable();
+		}
+		if (options?.optional) {
+			return schema.optional();
+		}
+		return schema;
 	}
 
 	/**
@@ -449,7 +495,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 		return z.object({
 			...baseFields,
 			...additionalFields,
-		});
+		}).passthrough();
 	}
 
 	/**
@@ -479,9 +525,11 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 	 * ```
 	 */
 	getEntitySchema() {
-		return this.baseSchema.extend({
-			_id: ZodValidation.objectId(),
-		});
+		return this.baseSchema
+			.extend({
+				_id: ZodValidation.objectId(),
+			})
+			.partial();
 	}
 
 	/**
@@ -521,7 +569,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 
 		// Simple approach - just make everything optional
 		if (Object.keys(excludeFields).length === 0) {
-			return entitySchema.partial();
+			return entitySchema;
 		}
 
 		// For the type-safe approach, we need to create a new schema

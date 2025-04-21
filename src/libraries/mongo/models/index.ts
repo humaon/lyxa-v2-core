@@ -36,7 +36,6 @@ import { Setting } from './setting.model';
 import { ShopAccessControl } from './shop-access-control.model';
 import { ShopCategory } from './shop-category.model';
 import { ShopMealPlan } from './shop-meal-plan.model';
-import { ShopProduct } from './shop-product.model';
 import { ShopReview } from './shop-review.model';
 import { Shop } from './shop.model';
 import { SubscriptionSetting } from './subscription-setting.model';
@@ -44,7 +43,13 @@ import { Subscription } from './subscription.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 import { Buy1Get1Marketing } from './providers/buy1-get1-marketing.model';
-import { CardType, CoreAuthIdentityType, CouponType, MarketingType } from '../../../utilities/enum';
+import {
+	CardType,
+	CoreAuthIdentityType,
+	CouponType,
+	MarketingType,
+	OrderType,
+} from '../../../utilities/enum';
 import { CustomCoupon } from './providers/custom-coupon.model';
 import { DiscountMarketing } from './providers/discount-marketing.model';
 import { FeaturedMarketing } from './providers/featured-marketing.model';
@@ -72,6 +77,10 @@ import { User } from './user.model';
 import { Cart } from './cart.model';
 import { LineItem } from './line-item.model';
 import { CartParticipant } from './cart-participant.model';
+import { Gallery } from './gallery.model';
+import { Order } from './order.model';
+import { RegularOrder } from './providers/regular-order.model';
+import { CourierOrder } from './providers/courier-order.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -99,36 +108,36 @@ export * from './bob-finance.model';
 export const BrandModel: ReturnModelType<typeof Brand> = getModelForClass(Brand);
 export * from './brand.model';
 
-// export const CardModel: ReturnModelType<typeof Card> = createGlobalModel(Card);
-// export const AreebaCardModel: ReturnModelType<typeof AreebaCard> = createGlobalDiscriminatorModel(
-// 	CardModel,
-// 	AreebaCard,
-// 	CardType.AREEBA
-// );
-// export * from './card.model';
-// export * from './providers/areeba-card.model';
+export const CardModel: ReturnModelType<typeof Card> = createGlobalModel(Card);
+export const AreebaCardModel: ReturnModelType<typeof AreebaCard> = createGlobalDiscriminatorModel(
+	CardModel,
+	AreebaCard,
+	CardType.AREEBA
+);
+export * from './card.model';
+export * from './providers/areeba-card.model';
 
 export const CategoryModel: ReturnModelType<typeof Category> = getModelForClass(Category);
 export * from './category.model';
 
-// export const CoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> =
-// 	createGlobalModel(CoreAuthIdentity);
-// export const CoreEmailAuthIdentityModel: ReturnModelType<typeof CoreEmailAuthIdentity> =
-// 	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreEmailAuthIdentity, CoreAuthIdentityType.EMAIL);
-// export const CorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> =
-// 	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
-// export const CoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> =
-// 	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
-// export const CoreAppleAuthIdentityModel: ReturnModelType<typeof CoreAppleAuthIdentity> =
-// 	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreAppleAuthIdentity, CoreAuthIdentityType.APPLE);
-// export * from './core-auth-identity.model';
-// export * from './providers/core-apple-auth-identity.model';
-// export * from './providers/core-email-auth-identity.model';
-// export * from './providers/core-google-auth-identity.model';
-// export * from './providers/core-phone-auth-identity.model';
+export const CoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> =
+	createGlobalModel(CoreAuthIdentity);
+export const CoreEmailAuthIdentityModel: ReturnModelType<typeof CoreEmailAuthIdentity> =
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreEmailAuthIdentity, CoreAuthIdentityType.EMAIL);
+export const CorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> =
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
+export const CoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> =
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
+export const CoreAppleAuthIdentityModel: ReturnModelType<typeof CoreAppleAuthIdentity> =
+	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreAppleAuthIdentity, CoreAuthIdentityType.APPLE);
+export * from './core-auth-identity.model';
+export * from './providers/core-apple-auth-identity.model';
+export * from './providers/core-email-auth-identity.model';
+export * from './providers/core-google-auth-identity.model';
+export * from './providers/core-phone-auth-identity.model';
 
-// export const CoreUserModel: ReturnModelType<typeof CoreUser> = createGlobalModel(CoreUser);
-// export * from './core-user.model';
+export const CoreUserModel: ReturnModelType<typeof CoreUser> = createGlobalModel(CoreUser);
+export * from './core-user.model';
 
 export const CounterModel: ReturnModelType<typeof Counter> = getModelForClass(Counter);
 export * from './counter.model';
@@ -276,9 +285,6 @@ export * from './shop-category.model';
 export const ShopMealPlanModel: ReturnModelType<typeof ShopMealPlan> = getModelForClass(ShopMealPlan);
 export * from './shop-meal-plan.model';
 
-export const ShopProductModel: ReturnModelType<typeof ShopProduct> = getModelForClass(ShopProduct);
-export * from './shop-product.model';
-
 export const ShopReviewModel: ReturnModelType<typeof ShopReview> = getModelForClass(ShopReview);
 export * from './shop-review.model';
 
@@ -310,3 +316,21 @@ export * from './line-item.model';
 export const CartParticipantModel: ReturnModelType<typeof CartParticipant> =
 	getModelForClass(CartParticipant);
 export * from './cart-participant.model';
+
+export const OrderModel: ReturnModelType<typeof Order> = getModelForClass(Order);
+export const RegularOrderModel: ReturnModelType<typeof RegularOrder> = getDiscriminatorModelForClass(
+	OrderModel,
+	RegularOrder,
+	OrderType.REGULAR
+);
+export const CourierOrderModel: ReturnModelType<typeof CourierOrder> = getDiscriminatorModelForClass(
+	OrderModel,
+	CourierOrder,
+	OrderType.COURIER
+);
+export * from './order.model';
+export * from './providers/regular-order.model';
+export * from './providers/courier-order.model';
+
+export const GalleryModel: ReturnModelType<typeof Gallery> = getModelForClass(Gallery);
+export * from './gallery.model';

@@ -1,14 +1,22 @@
 import { modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import bcrypt from 'bcryptjs';
+import { Query } from 'mongoose';
 import { ShopRole } from '../../../utilities/enum';
 import { Parent } from './parent.model';
 import { Shop } from './shop.model';
+import { hashPassword } from '../../../utilities/common/password';
 
 @pre<ShopAccessControl>('save', async function (next) {
 	if (this.isModified('password')) {
-		const salt = await bcrypt.genSalt(10);
-		this.password = await bcrypt.hash(this.password, salt);
+		this.password = await hashPassword(this.password);
+	}
+	next();
+})
+@pre<Query<any, ShopAccessControl>>('findOneAndUpdate', async function (next) {
+	const update = this.getUpdate() as Record<string, any>;
+	if (update?.password) {
+		update.password = await hashPassword(update.password);
+		this.setUpdate(update);
 	}
 	next();
 })

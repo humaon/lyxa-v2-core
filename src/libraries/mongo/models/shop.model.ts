@@ -9,6 +9,7 @@ import { WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 
+
 @modelOptions({
 	schemaOptions: { collection: 'shops' },
 	options: { allowMixed: Severity.ALLOW },
@@ -95,7 +96,7 @@ export class Shop extends TimeStamps {
 	public tags?: Ref<Tag>[];
 
 	@prop({ type: Boolean, default: false })
-	public isSelfDelivery?: boolean;
+	public isShopDelivery?: boolean;
 
 	@prop({ type: Number })
 	public deliveryFee?: number;

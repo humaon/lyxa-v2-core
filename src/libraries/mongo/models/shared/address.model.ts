@@ -1,6 +1,6 @@
-import {index, prop} from '@typegoose/typegoose';
-import { GeoLocationType } from '../../../../utilities/enum';
+import { Zone } from '../zone.model';
 import {GeoLocation} from "./geo-location.model";
+import {index, prop, Ref} from '@typegoose/typegoose';
 
 @index({ location: '2dsphere' })
 export class Address {
@@ -27,6 +27,9 @@ export class Address {
 
 	@prop({ required: true, type: Number })
 	public longitude!: number;
+
+	@prop({ ref: () => Zone })
+	public zone?: Ref<Zone>;
 }
 
 export class UserAddress extends Address {
@@ -44,4 +47,12 @@ export class UserAddress extends Address {
 
 	@prop({ type: String })
 	public instructions?: string;
+}
+
+export class CourierAddress extends UserAddress {
+	@prop({ type: String })
+	public name: string;
+
+	@prop({ required: true, type: String })
+	public phonenumber: string;
 }

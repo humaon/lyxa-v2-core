@@ -1,0 +1,51 @@
+import { prop } from '@typegoose/typegoose';
+
+export class OrderPricing {
+	@prop({ type: Number, default: 0 })
+	subtotal?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondarySubtotal?: number;
+
+	@prop({ type: Number, default: 0 })
+	deliveryFee?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryDeliveryFee?: number;
+
+	@prop({ type: Number, default: 0 })
+	riderTips?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryRiderTips?: number;
+
+	@prop({ type: Number, default: 0 })
+	serviceCharge?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryServiceCharge?: number;
+
+	@prop({ type: Number, default: 0 })
+	total?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryTotal?: number;
+
+	@prop({ type: Number, default: 0 })
+	wallet?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryWallet?: number;
+
+	@prop({ type: Number, default: 0 })
+	card?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryCard?: number;
+
+	@prop({ type: Number, default: 0 })
+	cash?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryCash?: number;
+}

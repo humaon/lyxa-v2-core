@@ -92,13 +92,28 @@ export class ErrorHandler {
 		}
 
 		if (error instanceof ZodError) {
-			throw new TRPCError({
-				code: 'BAD_REQUEST',
-				message: 'Validation error',
-				cause: error.flatten(),
-			});
-		}
+			try {
+				console.log('ZodError:', error.flatten());
+				const formatted = error.errors.map(e => ({
+					field: e.path.join('.'),
+					message: e.message,
+				}));
 
+				throw new TRPCError({
+					code: 'BAD_REQUEST',
+					message: 'Validation error',
+					cause: formatted,
+				});
+			} catch (err) {
+				// Handle any issues with flattening or logging
+				console.error('Error while processing ZodError:', err);
+				throw new TRPCError({
+					code: 'INTERNAL_SERVER_ERROR',
+					message: 'Error processing validation error',
+					cause: err,
+				});
+			}
+		}
 		if (error instanceof MongoNetworkError) {
 			throw new TRPCError({
 				code: 'INTERNAL_SERVER_ERROR',
