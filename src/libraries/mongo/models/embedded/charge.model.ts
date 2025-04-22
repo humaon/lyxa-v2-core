@@ -6,5 +6,5 @@ export class Charge {
 	public valueType?: ValueType;
 
 	@prop({ required: true, type: Number, min: 0 })
-	public value?: number;
+	public value!: number;
 }

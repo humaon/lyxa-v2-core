@@ -1,4 +1,4 @@
-import { modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
+import { index, modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Query } from 'mongoose';
 import { ShopRole } from '../../../utilities/enum';
@@ -20,19 +20,23 @@ import { hashPassword } from '../../../utilities/common/password';
 	}
 	next();
 })
+@index({ email: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 @modelOptions({ schemaOptions: { collection: 'shopAccessControls' } })
 export class ShopAccessControl extends TimeStamps {
-	@prop({ required: true, type: String, unique: true })
-	public email!: string;
+	@prop({ required: true, type: String, maxlength: 50 })
+	public name!: string;
 
 	@prop({ required: true, type: String })
+	public email!: string;
+
+	@prop({ required: true, type: String, minlength: 8 })
 	public password!: string;
 
 	@prop({ required: true, ref: () => Parent })
-	public parent!: Ref<Parent>;
+	public parent?: Ref<Parent>;
 
-	@prop({ required: true, ref: () => Shop })
-	public shops!: Ref<Shop>[];
+	@prop({ ref: () => Shop, default: [] })
+	public shops?: Ref<Shop>[];
 
 	@prop({ required: true, type: String, enum: ShopRole })
 	public role!: ShopRole;

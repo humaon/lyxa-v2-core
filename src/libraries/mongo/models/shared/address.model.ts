@@ -54,5 +54,5 @@ export class CourierAddress extends UserAddress {
 	public name: string;
 
 	@prop({ required: true, type: String })
-	public phonenumber: string;
+	public phoneNumber: string;
 }

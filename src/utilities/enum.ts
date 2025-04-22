@@ -184,7 +184,6 @@ export enum ClickType {
 }
 
 export enum ChargeType {
-	GLOBAL = 'global',
 	CUSTOM = 'custom',
 }
 
@@ -196,8 +195,10 @@ export enum ShopOnlineStatus {
 
 export enum ShopRole {
 	PARENT = 'parent',
+	PARENT_MANAGER = 'parent_manager',
 	PARENT_ORDER_MANAGER = 'parent_order_manager',
 	SHOP = 'shop',
+	SHOP_MANAGER = 'shop_manager',
 	SHOP_ORDER_MANAGER = 'shop_order_manager',
 }
 
