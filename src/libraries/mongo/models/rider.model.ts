@@ -92,7 +92,7 @@ export class Rider extends TimeStamps {
 	public contractImage?: string;
 
 	@prop({ type: String, enum: CreatedBy, default: CreatedBy.ADMIN })
-	public createdBy?: CreatedBy;
+	public createBy?: CreatedBy;
 
 	@prop({ type: Boolean, default: false })
 	public isLogin?: boolean;
