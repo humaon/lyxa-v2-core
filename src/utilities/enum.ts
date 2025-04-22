@@ -74,8 +74,7 @@ export enum RatingAccountType {
 }
 
 export enum GeoLocationType {
-	POINT = 'point',
-	POLYGON = 'polygon',
+	POINT = 'Point',
 }
 
 export enum UpdatedField {
