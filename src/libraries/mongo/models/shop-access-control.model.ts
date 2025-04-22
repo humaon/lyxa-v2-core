@@ -33,10 +33,10 @@ export class ShopAccessControl extends TimeStamps {
 	public password!: string;
 
 	@prop({ required: true, ref: () => Parent })
-	public parent!: Ref<Parent>;
+	public parent?: Ref<Parent>;
 
-	@prop({ required: true, ref: () => Shop, default: [] })
-	public shops!: Ref<Shop>[];
+	@prop({ ref: () => Shop, default: [] })
+	public shops?: Ref<Shop>[];
 
 	@prop({ required: true, type: String, enum: ShopRole })
 	public role!: ShopRole;
