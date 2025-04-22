@@ -207,7 +207,7 @@ export const LoginSchema = z.object({
 	}),
 	password: ZodValidation.string('Password', { requiredMessage: 'Please enter password' }),
 });
-export type LoginSchemaDTO = DTO<typeof LoginSchema>;
+export type LoginDTO = DTO<typeof LoginSchema>;
 
 const metadataSchema = z.object({
 	page: ZodValidation.number(),
