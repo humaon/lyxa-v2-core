@@ -118,6 +118,23 @@ export const UserAddressSchema = AddressSchema.extend({
 });
 
 /**
+ * Common courier address validation schema that can be reused across models.
+ * Provides validation for address-related fields.
+ *
+ * @example
+ * ```typescript
+ * const courierAddressSchema = z.object({
+ *   name: z.string(),
+ *   address: courierAddressSchema
+ * });
+ * ```
+ */
+export const CourierAddressSchema = UserAddressSchema.extend({
+	name: ZodValidation.string('Name'),
+	phonenumber: ZodValidation.string('Phonenumber'),
+});
+
+/**
  * Common duration validation schema that can be reused across models.
  * Provides validation for duration fields.
  *

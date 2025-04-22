@@ -35,6 +35,9 @@ export class Product extends TimeStamps {
 	@prop({ type: String, enum: ProductType, default: ProductType.OTHER })
 	public productType?: ProductType;
 
+	@prop({ required: true, type: String })
+	public logo!: string;
+
 	@prop({ required: true, type: [String] })
 	public images!: string[];
 
@@ -83,7 +86,7 @@ export class Product extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isDrinkIncluded?: boolean;
 
-	@prop({ type: Number, default: 0, min: 0, max: 999999999 })
+	@prop({ type: Number, default: Infinity, min: 0, max: 999999999 })
 	public orderQuantityLimit?: number;
 
 	@prop({ type: String })
