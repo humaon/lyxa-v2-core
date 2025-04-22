@@ -7,14 +7,6 @@ import { ParentDocument } from './embedded/parent-document.model';
 import { Address } from './shared/address.model';
 import { Duration } from './shared/duration.model';
 
-@index(
-	{ name: 1, itemType: 1 },
-	{
-		unique: true,
-		partialFilterExpression: { deletedAt: null },
-		name: 'companyName_itemType_unique',
-	}
-)
 @modelOptions({ schemaOptions: { collection: 'parents' } })
 export class Parent extends TimeStamps {
 	@prop({ required: true, type: String, maxlength: 50 })
