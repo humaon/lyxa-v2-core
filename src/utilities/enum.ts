@@ -184,7 +184,6 @@ export enum ClickType {
 }
 
 export enum ChargeType {
-	GLOBAL = 'global',
 	CUSTOM = 'custom',
 }
 

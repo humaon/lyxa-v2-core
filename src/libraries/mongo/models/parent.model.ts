@@ -5,6 +5,7 @@ import { Admin } from './admin.model';
 import { Charge } from './embedded/charge.model';
 import { ParentDocument } from './embedded/parent-document.model';
 import { Address } from './shared/address.model';
+import { Duration } from './shared/duration.model';
 
 @index(
 	{ name: 1, itemType: 1 },
@@ -28,11 +29,14 @@ export class Parent extends TimeStamps {
 	@prop({ required: true, type: Address })
 	public address!: Address;
 
-	@prop({ required: true, type: String, enum: ChargeType })
+	@prop({ required: true, type: String, enum: ChargeType, default: ChargeType.CUSTOM })
 	public chargeType!: ChargeType;
 
 	@prop({ type: Charge })
 	public charge?: Charge;
+
+	@prop({ required: true, type: Duration })
+	public commissionDuration!: Duration;
 
 	@prop({ required: true, type: String, enum: ItemType })
 	public itemType!: ItemType;
