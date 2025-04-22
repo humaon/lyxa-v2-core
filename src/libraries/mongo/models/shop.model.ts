@@ -5,7 +5,7 @@ import { Brand } from './brand.model';
 import { ShopDocument } from './embedded/shop-document.model';
 import { Parent } from './parent.model';
 import { Address } from './shared/address.model';
-import { WorkHourSetting } from './shared/work-hour.model';
+import { StartEndTime, WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 
@@ -115,6 +115,9 @@ export class Shop extends TimeStamps {
 
 	@prop({ type: WorkHourSetting })
 	public workHourSetting?: WorkHourSetting;
+
+	@prop({ type: () => [StartEndTime], default: []})
+	public shopActiveTimingsOfCurrentDate?: StartEndTime[];
 
 	@prop({ required: false, type: () => Boolean })
 	public isFavouriteCategoryVisible?: boolean;
