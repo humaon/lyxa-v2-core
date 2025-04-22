@@ -25,7 +25,7 @@ export class ShopAccessControl extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public email!: string;
 
-	@prop({ required: true, type: String })
+	@prop({ required: true, type: String, minlength: 8 })
 	public password!: string;
 
 	@prop({ required: true, ref: () => Parent })

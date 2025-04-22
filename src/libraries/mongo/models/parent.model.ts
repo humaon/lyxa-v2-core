@@ -17,7 +17,7 @@ import { Duration } from './shared/duration.model';
 )
 @modelOptions({ schemaOptions: { collection: 'parents' } })
 export class Parent extends TimeStamps {
-	@prop({ required: true, type: String })
+	@prop({ required: true, type: String, maxlength: 50 })
 	public name!: string;
 
 	@prop({ required: true, type: String })
@@ -32,8 +32,8 @@ export class Parent extends TimeStamps {
 	@prop({ required: true, type: String, enum: ChargeType, default: ChargeType.CUSTOM })
 	public chargeType!: ChargeType;
 
-	@prop({ type: Charge })
-	public charge?: Charge;
+	@prop({ required: true, type: Charge })
+	public charge!: Charge;
 
 	@prop({ required: true, type: Duration })
 	public commissionDuration!: Duration;

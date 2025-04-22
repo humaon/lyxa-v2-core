@@ -91,10 +91,13 @@ export const AddressSchema = z.object({
 	city: ZodValidation.string('City'),
 	state: ZodValidation.string('State'),
 	country: ZodValidation.string('Country'),
-	geoLocationType: ZodValidation.enumType(GeoLocationType, 'GeoLocationType').default(GeoLocationType.POINT),
-	coordinates: ZodValidation.array(ZodValidation.number('Coordinate'), 'Coordinates', 2, 2),
+	location: z.object({
+		type: ZodValidation.enumType(GeoLocationType, 'GeoLocationType').default(GeoLocationType.POINT),
+		coordinates: ZodValidation.array(ZodValidation.number('Coordinate'), 'Coordinates', 2, 2),
+	}),
 	latitude: ZodValidation.number('Latitude'),
 	longitude: ZodValidation.number('Longitude'),
+	zone: ZodValidation.objectId('Zone').optional(),
 });
 
 /**
@@ -131,7 +134,7 @@ export const UserAddressSchema = AddressSchema.extend({
  */
 export const CourierAddressSchema = UserAddressSchema.extend({
 	name: ZodValidation.string('Name'),
-	phonenumber: ZodValidation.string('Phonenumber'),
+	phoneNumber: ZodValidation.string('Phone Number'),
 });
 
 /**
