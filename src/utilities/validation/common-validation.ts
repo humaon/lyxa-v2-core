@@ -207,13 +207,14 @@ export const LoginSchema = z.object({
 	}),
 	password: ZodValidation.string('Password', { requiredMessage: 'Please enter password' }),
 });
+export type LoginDTO = DTO<typeof LoginSchema>;
+
 const metadataSchema = z.object({
 	page: ZodValidation.number(),
 	size: ZodValidation.number(),
 	totalElements: ZodValidation.number(),
 	totalPages: ZodValidation.number(),
 });
-
 export const createPaginatedSchema = <T>(documentSchema: z.ZodSchema<T>) =>
 	z.object({
 		metadata: metadataSchema.optional(),
