@@ -7,15 +7,13 @@ import { UserAddress } from './shared/address.model';
 import { Coupon } from './coupon.model';
 import { Subscription } from './subscription.model';
 import { Status } from '../../../utilities/enum';
+import { OTPFields } from './embedded/otp-fields.model';
 
 @index({ location: '2dsphere' })
 @modelOptions({ schemaOptions: { collection: 'users' } })
 export class User extends TimeStamps {
 	@prop({ required: true, type: mongoose.Types.ObjectId, ref: () => CoreUser })
 	public coreUser!: Ref<CoreUser>;
-
-	@prop({ type: String })
-	public companyName?: string;
 
 	@prop({ type: () => [String], ref: () => Product })
 	public favoriteProducts?: Ref<Product>[];
@@ -72,4 +70,10 @@ export class User extends TimeStamps {
 
 	@prop({ type: Boolean, default: false })
 	public isSubscribed?: boolean;
+
+	@prop({ type: String, unique: true })
+	public phoneNumber?: string;
+
+	@prop({ type: OTPFields })
+	public phoneOtpInfo?: OTPFields;
 }
