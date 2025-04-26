@@ -8,7 +8,7 @@ export class RiderTimeout extends TimeStamps {
 	public rider!: Ref<Rider>;
 
 	@prop({ type: Date })
-	public Date?: Date;
+	public date?: Date;
 
 	@prop({ type: Date })
 	public timeIn?: Date;
