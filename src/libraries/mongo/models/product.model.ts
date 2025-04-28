@@ -44,7 +44,7 @@ export class Product extends TimeStamps {
 	@prop({ type: String, enum: PriceOption, default: PriceOption.SINGLE_PRICE })
 	public priceOption?: PriceOption;
 
-	@prop({ required: true, type: [PriceBreakdown], min: 1 })
+	@prop({ required: true, type: [PriceBreakdown] })
 	public priceBreakdowns?: PriceBreakdown[];
 
 	@prop({ type: String, maxlength: 250 })
