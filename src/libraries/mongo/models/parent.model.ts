@@ -1,4 +1,4 @@
-import { index, modelOptions, prop, Ref, Severity } from '@typegoose/typegoose';
+import { index, modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ChargeType, ItemType, Status } from '../../../utilities/enum';
 import { Admin } from './admin.model';
@@ -6,14 +6,8 @@ import { Charge } from './embedded/charge.model';
 import { ParentDocument } from './embedded/parent-document.model';
 import { Address } from './shared/address.model';
 import { Duration } from './shared/duration.model';
-import { Shop } from './shop.model';
 
-@modelOptions({
-	schemaOptions: { collection: 'parents', toJSON: { virtuals: true }, toObject: { virtuals: true } },
-	options: {
-		allowMixed: Severity.ALLOW,
-	},
-})
+@modelOptions({ schemaOptions: { collection: 'parents' } })
 export class Parent extends TimeStamps {
 	@prop({ required: true, type: String, maxlength: 50 })
 	public name!: string;
@@ -53,13 +47,4 @@ export class Parent extends TimeStamps {
 
 	@prop({ required: true, type: ParentDocument })
 	public document!: ParentDocument;
-
-	@prop({
-		ref: () => Shop,
-		foreignField: 'parent',
-		localField: '_id',
-		count: true,
-		match: { deletedAt: null },
-	})
-	public shopCount?: number;
 }
