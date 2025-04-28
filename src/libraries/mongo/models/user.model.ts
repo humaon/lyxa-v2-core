@@ -71,9 +71,12 @@ export class User extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isSubscribed?: boolean;
 
-	@prop({ type: String, unique: true })
+	@prop({ type: String, unique: true, sparse: true })
 	public phoneNumber?: string;
 
 	@prop({ type: OTPFields })
 	public phoneOtpInfo?: OTPFields;
+
+	@prop({ type: Boolean, default: false })
+	public isPhoneVerified?: boolean;
 }

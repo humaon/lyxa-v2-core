@@ -1,7 +1,11 @@
 import { prop } from '@typegoose/typegoose';
 
 export class OTPFields {
-	@prop({ required: true, type: String, enum: ['email_verification', 'reset_password'] })
+	@prop({
+		required: true,
+		type: String,
+		enum: ['email_verification', 'reset_password', 'phone_verification'],
+	})
 	public type!: 'email_verification' | 'reset_password';
 
 	@prop({ required: false, type: String })

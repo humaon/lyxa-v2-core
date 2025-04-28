@@ -22,8 +22,8 @@ export class CoreUser extends TimeStamps {
 	@prop({ type: () => [String], default: [] })
 	public fcmTokens?: string[];
 
-	@prop({ required: true, type: String })
-	public profilePhoto!: string;
+	@prop({ type: String })
+	public profilePhoto?: string;
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;
