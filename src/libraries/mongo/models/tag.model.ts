@@ -1,7 +1,8 @@
-import { modelOptions, prop } from '@typegoose/typegoose';
+import { Index, modelOptions, prop } from '@typegoose/typegoose';
 import { ItemType, Status } from '../../../utilities/enum';
 
 @modelOptions({ schemaOptions: { collection: 'tags' } })
+@Index({ name: 1, itemType: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 export class Tag {
 	@prop({ required: true, type: String })
 	public name!: string;
