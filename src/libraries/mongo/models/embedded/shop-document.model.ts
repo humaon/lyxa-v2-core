@@ -1,12 +1,12 @@
 import { prop } from '@typegoose/typegoose';
 
 export class ShopDocument {
-	@prop({ required: true, type: String })
+	@prop({ type: String })
 	public commercialCircularDocument!: string;
 
-	@prop({ required: true, type: String })
+	@prop({ type: String })
 	public taxRegistration!: string;
 
-	@prop({ required: true, type: String })
+	@prop({ type: String })
 	public identityDoc!: string;
 }
