@@ -48,11 +48,11 @@ export class Parent extends TimeStamps {
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;
 
-	@prop({ required: true, type: String })
-	public profilePhoto!: string;
+	@prop({ type: String })
+	public profilePhoto?: string;
 
-	@prop({ required: true, type: ParentDocument })
-	public document!: ParentDocument;
+	@prop({ type: ParentDocument })
+	public document?: ParentDocument;
 
 	@prop({
 		ref: () => Shop,

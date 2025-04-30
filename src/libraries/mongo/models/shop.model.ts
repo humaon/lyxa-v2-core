@@ -1,4 +1,4 @@
-import { modelOptions, prop, Ref, Severity } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref, Severity, Index } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
 import { Brand } from './brand.model';
@@ -14,6 +14,10 @@ import { Zone } from './zone.model';
 	schemaOptions: { collection: 'shops' },
 	options: { allowMixed: Severity.ALLOW },
 })
+@Index(
+	{ name: 1, itemType: 1 },
+	{ unique: true, partialFilterExpression: { deletedAt: null} }
+)
 export class Shop extends TimeStamps {
 	@prop({ required: true, unique: true, type: String })
 	public slug!: string;
@@ -51,14 +55,14 @@ export class Shop extends TimeStamps {
 	@prop({ required: true, ref: () => Zone })
 	public zone!: Ref<Zone>;
 
-	@prop({ required: true, type: String })
-	public logo!: string;
+	@prop({ type: String })
+	public logo?: string;
 
-	@prop({ required: true, type: String })
-	public banner!: string;
+	@prop({ type: String })
+	public banner?: string;
 
-	@prop({ required: true, type: ShopDocument })
-	public document!: ShopDocument;
+	@prop({ type: ShopDocument })
+	public document?: ShopDocument;
 
 	@prop({ required: true, type: Boolean })
 	public isBeirutAuthentic!: boolean;
