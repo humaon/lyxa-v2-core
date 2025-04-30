@@ -1,9 +1,14 @@
-import { modelOptions, prop, getModelForClass, ReturnModelType, mongoose, Ref } from '@typegoose/typegoose';
+import { modelOptions, prop, Severity, mongoose, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { UpdatedField } from '../../../utilities/enum';
 import { Admin } from './admin.model';
 
-@modelOptions({ schemaOptions: { collection: 'activityLogs' } })
+@modelOptions({
+	schemaOptions: { collection: 'activityLogs' },
+	options: {
+		allowMixed: Severity.ALLOW,
+	},
+})
 export class ActivityLog extends TimeStamps {
 	@prop({ required: true, ref: () => Admin })
 	public admin!: Ref<Admin>;
