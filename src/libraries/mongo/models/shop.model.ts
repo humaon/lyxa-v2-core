@@ -16,7 +16,7 @@ import { Zone } from './zone.model';
 })
 @Index(
 	{ name: 1, itemType: 1 },
-	{ unique: true }
+	{ unique: true, partialFilterExpression: { deletedAt: null} }
 )
 export class Shop extends TimeStamps {
 	@prop({ required: true, unique: true, type: String })
@@ -56,13 +56,13 @@ export class Shop extends TimeStamps {
 	public zone!: Ref<Zone>;
 
 	@prop({ type: String })
-	public logo!: string;
+	public logo?: string;
 
 	@prop({ type: String })
-	public banner!: string;
+	public banner?: string;
 
 	@prop({ type: ShopDocument })
-	public document!: ShopDocument;
+	public document?: ShopDocument;
 
 	@prop({ required: true, type: Boolean })
 	public isBeirutAuthentic!: boolean;
