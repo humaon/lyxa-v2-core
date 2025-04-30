@@ -5,14 +5,26 @@ import { GeoLocation } from './shared/geo-location.model';
 import { RiderReview } from './rider-review.model';
 import { Zone } from './zone.model';
 import { Shop } from './shop.model';
-import { CreatedBy, Language, LiveStatus, RiderType, ShiftType, Status } from '../../../utilities/enum';
+import { CreatedBy, Language, LiveStatus, RiderBagSize, RiderType, ShiftType, Status } from '../../../utilities/enum';
 import { RiderEquipment } from './embedded/rider-equipment.model';
+import { Query } from 'mongoose';
+import { hashPassword } from '../../../utilities/common/password';
 
-@pre<Rider>('save', async function () {
-	if (!this.isModified('password')) return;
-	const salt = await bcrypt.genSalt(10);
-	this.password = await bcrypt.hash(this.password as string, salt);
+@pre<Rider>('save', async function (next) {
+	if (this.isModified('password')) {
+		this.password = await hashPassword(this.password);
+	}
+	next();
 })
+@pre<Query<any, Rider>>('findOneAndUpdate', async function (next) {
+	const update = this.getUpdate() as Record<string, any>;
+	if (update?.password) {
+		update.password = await hashPassword(update.password);
+		this.setUpdate(update);
+	}
+	next();
+})
+
 @index({ location: '2dsphere' })
 @modelOptions({ schemaOptions: { collection: 'riders', timestamps: true } })
 export class Rider extends TimeStamps {
@@ -26,7 +38,7 @@ export class Rider extends TimeStamps {
 	public email!: string;
 
 	@prop({ type: String })
-	public password?: string;
+	public password!: string;
 
 	@prop({ type: String })
 	public gender?: string;
@@ -114,6 +126,9 @@ export class Rider extends TimeStamps {
 
 	@prop({ type: String, enum: RiderType, default: RiderType.LYXA_RIDER })
 	public riderType?: RiderType;
+
+	@prop({ type: String, enum: RiderBagSize, default: RiderBagSize.REGULAR })
+	public bagSize?: RiderBagSize;
 
 	@prop({ type: String, ref: () => Shop })
 	public shop?: Ref<Shop>;

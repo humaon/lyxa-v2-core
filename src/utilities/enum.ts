@@ -358,6 +358,11 @@ export enum RiderType {
 	LYXA_RIDER = 'lyxa_rider',
 }
 
+export enum RiderBagSize {
+	REGULAR = 'regular',
+	LARGE = 'large',
+}
+
 export enum Language {
 	EN = 'en',
 	AR = 'ar',

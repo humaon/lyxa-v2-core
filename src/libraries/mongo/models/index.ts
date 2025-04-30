@@ -81,6 +81,8 @@ import { Gallery } from './gallery.model';
 import { Order } from './order.model';
 import { RegularOrder } from './providers/regular-order.model';
 import { CourierOrder } from './providers/courier-order.model';
+import { OrderDelivery } from './order-delivery.model';
+
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -334,3 +336,6 @@ export * from './providers/courier-order.model';
 
 export const GalleryModel: ReturnModelType<typeof Gallery> = getModelForClass(Gallery);
 export * from './gallery.model';
+
+export const OrderDeliveryModel: ReturnModelType<typeof OrderDelivery> = getModelForClass(OrderDelivery);
+export * from './order-delivery.model';
