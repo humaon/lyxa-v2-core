@@ -24,11 +24,11 @@ export function corsMiddleware(options: CorsOptions = {}) {
 	const config: Required<CorsOptions> = {
 		origin: options.origin || '*',
 		methods: options.methods || ['GET, POST, OPTIONS'],
-		allowedHeaders: options.allowedHeaders || ['Content-Type', 'Authorization', 'X-Requested-With'],
-		exposedHeaders: options.exposedHeaders || ['Content-Range', 'X-Content-Range'],
 		credentials: options.credentials || false,
 		maxAge: options.maxAge || 86400, // 24 hours
 		preflightContinue: options.preflightContinue || false,
+		allowedHeaders: options.allowedHeaders || ['Content-Type', 'Authorization', 'X-Requested-With', 'x-refresh-token'],
+		exposedHeaders: options.exposedHeaders || ['Content-Range', 'X-Content-Range', 'X-New-Access-Token', 'X-New-Refresh-Token'],
 	};
 
 	// Convert arrays to comma-separated strings for header values
