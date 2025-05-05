@@ -166,7 +166,7 @@ export class UploadService {
 		await file.delete();
 	}
 
-	private extractFilenameFromUrl(url: string): string {
+	public extractFilenameFromUrl(url: string): string {
 		try {
 			const urlObj = new URL(url);
 			const pathParts = urlObj.pathname.split('/');
