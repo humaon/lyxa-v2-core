@@ -166,6 +166,26 @@ export class UploadService {
 		await file.delete();
 	}
 
+	private extractFilenameFromUrl(url: string): string {
+		try {
+			const urlObj = new URL(url);
+			const pathParts = urlObj.pathname.split('/');
+			return decodeURIComponent(pathParts[pathParts.length - 1]);
+		} catch (err) {
+			throw new Error(`Invalid URL: ${url}`);
+		}
+	}
+
+	async deleteFileByUrl(url: string): Promise<void> {
+		const filename = this.extractFilenameFromUrl(url);
+		const file = this.bucket.file(filename);
+		const [exists] = await file.exists();
+		if (!exists) {
+			throw new Error('File does not exist.');
+		}
+		await file.delete();
+	}
+
 	async downloadImage(url: string): Promise<Buffer> {
 		const response = await axios.get(url, { responseType: 'arraybuffer' });
 		return Buffer.from(response.data, 'binary');
