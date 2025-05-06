@@ -30,4 +30,7 @@ export class CoreUser extends TimeStamps {
 
 	@prop({ required: true, type: () => [String] })
 	public deviceIds!: string[];
+
+	@prop({ required: true, type: String })
+	public stripeCustomerId!: string;
 }
