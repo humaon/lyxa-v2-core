@@ -40,10 +40,10 @@ export class CourierOrder extends Order {
 	courierType!: CourierServiceType;
 
 	@prop({ required: true, type: () => CourierAddress })
-	pickupLocation!: CourierAddress;
+	pickupAddress!: CourierAddress;
 
 	@prop({ required: true, type: CourierAddress })
-	deliveryLocation!: CourierAddress;
+	deliveryAddress!: CourierAddress;
 
 	@prop({ type: () => [CourierItem], default: [] })
 	items?: CourierItem[];

@@ -20,10 +20,10 @@ export class RegularOrder extends Order {
 	itemType?: string;
 
 	@prop({ required: true, type: Address })
-	pickupLocation: Address;
+	pickupAddress: Address;
 
 	@prop({ required: true, type: UserAddress })
-	deliveryLocation: UserAddress;
+	deliveryAddress: UserAddress;
 
 	@prop({ ref: () => Parent })
 	parent?: Ref<Parent>;

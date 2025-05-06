@@ -1,9 +1,10 @@
-import { modelOptions, prop } from '@typegoose/typegoose';
+import { Index, modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 
 @modelOptions({ schemaOptions: { collection: 'brands' } })
+@Index({ name: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 export class Brand extends TimeStamps {
-	@prop({ required: true, unique: true, type: String })
+	@prop({ required: true, type: String })
 	public name!: string;
 
 	@prop({ type: String })
