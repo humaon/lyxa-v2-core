@@ -25,14 +25,14 @@ export class RegularOrder extends Order {
 	@prop({ required: true, type: UserAddress })
 	deliveryAddress: UserAddress;
 
-	@prop({ ref: () => Parent })
-	parent?: Ref<Parent>;
+	@prop({ equired: true, ref: () => Parent })
+	parent!: Ref<Parent>;
 
-	@prop({ ref: () => Shop })
-	shop?: Ref<Shop>;
+	@prop({ required: true, ref: () => Shop })
+	shop!: Ref<Shop>;
 
-	@prop({ ref: () => Cart })
-	cart?: Ref<Cart>;
+	@prop({ required: true, ref: () => Cart, unique: true })
+	cart!: Ref<Cart>;
 
 	@prop({ type: Boolean, default: false })
 	public isShopDelivery?: boolean;
