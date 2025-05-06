@@ -60,6 +60,7 @@ export const FilterSchema = z
 		query: MongoQuerySchema.optional(),
 		select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
 		populate: z.union([populateSchema, z.array(populateSchema)]).optional(),
+		search: z.object({ searchKey: z.string(), searchFields: z.array(z.string()).optional() }).optional(),
 	})
 	.optional();
 
