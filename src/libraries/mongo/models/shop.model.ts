@@ -8,6 +8,7 @@ import { Address } from './shared/address.model';
 import { StartEndTime, WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
+import { DeliveryInfo } from './embedded/delivery-info.model';
 
 
 @modelOptions({
@@ -137,4 +138,7 @@ export class Shop extends TimeStamps {
 
 	@prop({ type: Number, default: 0 })
 	public sortingOrder?: number;
+
+	@prop({ type: DeliveryInfo })
+	public deliveryInfo?: DeliveryInfo;
 }
