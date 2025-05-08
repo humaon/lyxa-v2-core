@@ -15,21 +15,10 @@ class Charge {
 	public riderCut!: number;
 }
 
-class DeliveryCharge {
+export class DeliveryCharge {
 	@prop({ type: String, enum: OrderType, default: OrderType.REGULAR })
 	type: string;
 
 	@prop({ type: () => [Charge], default: [] })
 	charges: Charge[]
-}
-
-export class ChargeSetting {
-	@prop({ type: String, enum: ValueType, default: ValueType.PERCENTAGE })
-	public valueType?: ValueType;
-
-	@prop({ type: Number, min: 0 })
-	public value?: number;
-
-	@prop({ type: () => DeliveryCharge })
-	public deliveryCharges?: DeliveryCharge;
 }
