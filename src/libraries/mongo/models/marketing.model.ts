@@ -8,6 +8,9 @@ import { Shop } from './shop.model';
 	schemaOptions: {
 		collection: 'marketings',
 		discriminatorKey: 'marketingType',
+		toJSON: { virtuals: true },
+		toObject: { virtuals: true },
+		id: false,
 	},
 })
 export class Marketing extends TimeStamps {

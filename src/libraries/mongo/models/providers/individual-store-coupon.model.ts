@@ -9,8 +9,8 @@ export class IndividualStoreCoupon extends BaseCoupon {
 	@prop({ type: [String], enum: ItemType, default: [] })
 	public itemTypes?: ItemType[];
 
-	@prop({ ref: () => Shop, default: [] })
-	public shops?: Ref<Shop>[];
+	@prop({ required: true, ref: () => Shop })
+	public shops!: Ref<Shop>[];
 
 	@prop({ type: Boolean, default: false })
 	public isShopCoverExpenses?: boolean;
