@@ -38,14 +38,8 @@ export class OrderPricing {
 	secondaryWallet?: number;
 
 	@prop({ type: Number, default: 0 })
-	card?: number;
+	paidAmount?: number;
 
 	@prop({ type: Number, default: 0 })
-	secondaryCard?: number;
-
-	@prop({ type: Number, default: 0 })
-	cash?: number;
-
-	@prop({ type: Number, default: 0 })
-	secondaryCash?: number;
+	secondaryPaidAmount?: number;
 }
