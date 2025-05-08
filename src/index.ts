@@ -1,17 +1,18 @@
-import {LibraryManager} from './libraries';
-import {Container} from 'typedi';
+import { LibraryManager } from './libraries';
+import { Container } from 'typedi';
 import mongoose from 'mongoose';
-import {ConfigurationOptions, ConfigurationService} from './libraries/configuration';
-import {EnvironmentConfigurationType} from './libraries/configuration/types/EnvironmentConfigurationType';
-import {LyxaLogger} from './libraries/logger';
-import {RedisService} from './libraries/redis';
-import {initGlobalConnection} from './libraries/mongo';
-import {SecretManagerService} from './libraries/secrets';
-import {MicroServiceDispatcher} from './libraries/dispatcher';
-import {TwilioService} from './libraries/twilio';
-import {FirebaseService} from './libraries/firebase';
-import {initEventBus, subscribeToEvent} from './libraries/event';
-import {SubscriptionRegistry} from './libraries/event/registry/SubscriptionRegistry';
+import { ConfigurationOptions, ConfigurationService } from './libraries/configuration';
+import { EnvironmentConfigurationType } from './libraries/configuration/types/EnvironmentConfigurationType';
+import { LyxaLogger } from './libraries/logger';
+import { RedisService } from './libraries/redis';
+import { initGlobalConnection } from './libraries/mongo';
+import { SecretManagerService } from './libraries/secrets';
+import { MicroServiceDispatcher } from './libraries/dispatcher';
+import { TwilioService } from './libraries/twilio';
+import { FirebaseService } from './libraries/firebase';
+import { initEventBus, subscribeToEvent } from './libraries/event';
+import { SubscriptionRegistry } from './libraries/event/registry/SubscriptionRegistry';
+import { MapService, GoogleMapsService } from './libraries/map';
 
 export { ConfigurationOptions } from './libraries/configuration';
 export { EnvironmentConfigurationType } from './libraries/configuration/types/EnvironmentConfigurationType';
@@ -25,7 +26,7 @@ export async function bootstrapCore(options?: ConfigurationOptions) {
 
 		const gracefulShutdown = async () => {
 			getLibraries().getLogger().logger.info('Received shutdown signal, shutting down gracefully...');
-			process.exit()
+			process.exit();
 		};
 
 		process.on('SIGTERM', gracefulShutdown);
@@ -34,7 +35,7 @@ export async function bootstrapCore(options?: ConfigurationOptions) {
 			getLibraries().getLogger().logger.error('Uncaught exception, shutting down...', err);
 			gracefulShutdown();
 		});
-		process.on('exit', (code) => {
+		process.on('exit', code => {
 			getLibraries().getLogger().logger.info(`Exiting with code: ${code}`);
 		});
 
@@ -82,6 +83,12 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 	// Setup twilio
 	const twilioServiceInstance = new TwilioService();
 	Container.set(TwilioService, twilioServiceInstance);
+
+	// Setup map service
+	const googleMapsKey = await getLibraries().getSecretsService().getKey('GOOGLE_MAPS_API_KEY');
+	const googleMapService = new GoogleMapsService(googleMapsKey as string);
+	const mapServiceInstance = new MapService(googleMapService);
+	Container.set(MapService, mapServiceInstance);
 
 	console.log('Initialized everything');
 
