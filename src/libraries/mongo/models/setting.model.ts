@@ -2,7 +2,7 @@ import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { PaymentMethod } from '../../../utilities/enum';
 import { BusinessDevelopmentSetting } from './embedded/business-development-setting.model';
-import { ChargeSetting } from './embedded/charge-setting.model';
+import { DeliveryCharge } from './embedded/delivery-charge-setting.model';
 import { CourierSetting } from './embedded/courier-setting.model';
 import { CurrencySetting } from './embedded/currency-setting.model';
 import { PayoutSetting } from './embedded/payout-setting.model';
@@ -12,8 +12,8 @@ import { WorkHourSetting } from './shared/work-hour.model';
 
 @modelOptions({ schemaOptions: { collection: 'settings' } })
 export class Setting extends TimeStamps {
-	@prop({ type: ChargeSetting })
-	public chargeSetting?: ChargeSetting;
+	@prop({ type: () => [DeliveryCharge] })
+	public deliveryCharges: DeliveryCharge[];
 
 	@prop({ type: ServiceFeeSetting })
 	public serviceFeeSetting?: ServiceFeeSetting;
