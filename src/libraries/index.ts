@@ -8,6 +8,7 @@ import { ConfigurationService } from './configuration';
 import { UploadService } from './upload';
 import { FirebaseService } from './firebase';
 import { TokenRepository } from './auth/repository';
+import { MapService } from './map';
 
 @Service()
 export class LibraryManager {
@@ -40,5 +41,8 @@ export class LibraryManager {
 	}
 	public getTenetUploadService(): UploadService {
 		return new UploadService('lyxa-' + this.getConfigurationService().options.tenet);
+	}
+	public getMapService(): MapService {
+		return Container.get(MapService);
 	}
 }
