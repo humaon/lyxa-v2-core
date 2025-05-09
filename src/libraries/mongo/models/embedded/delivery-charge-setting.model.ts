@@ -1,7 +1,7 @@
 import { prop } from '@typegoose/typegoose';
-import { ValueType, OrderType } from '../../../../utilities/enum';
+import { OrderType } from '../../../../utilities/enum';
 
-class Charge {
+export class Charge {
 	@prop({ required: true, type: Number, min: 0 })
 	public from!: number;
 
