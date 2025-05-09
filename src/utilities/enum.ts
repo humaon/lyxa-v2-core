@@ -41,7 +41,7 @@ export enum ValueType {
 
 export enum PaymentMethod {
 	CASH = 'cash',
-	CARD = 'card',
+	ONLINE = 'online',
 }
 
 export enum PaymentStatus {
@@ -323,6 +323,7 @@ export enum PaymentPreference {
 }
 
 export enum CardType {
+	STRIPE = 'stripe',
 	AREEBA = 'areeba',
 }
 
@@ -431,4 +432,15 @@ export enum WorkingHourSettingsType {
 
 export enum MediaType {
 	IMAGE = 'image',
+}
+
+export enum SettlementType {
+	ADD_CREDIT = 'add_credit',
+	REMOVE_CREDIT = 'remove_credit',
+	EXPIRED_LOYALTY_POINTS = 'expired_loyalty_points',
+	RIDER_SETTLE_CASH = 'rider_settle_cash',
+	SETTLE_VAT = 'settle_vat',
+	SETTLE_FEATURED_AMOUNT = 'settle_featured_amount',
+	SETTLE_SUBSCRIPTION_AMOUNT = 'settle_subscription_amount',
+	SETTLE_PAYOUT = 'settle_payout',
 }

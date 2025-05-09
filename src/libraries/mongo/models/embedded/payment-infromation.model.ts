@@ -2,18 +2,13 @@ import { prop } from '@typegoose/typegoose';
 import { CardType } from '../../../../utilities/enum';
 
 export class PaymentInformation {
-	@prop({
-		required: true,
-		enum: CardType,
-		type: String,
-		default: CardType.AREEBA,
-	})
+	@prop({ required: true, type: String, enum: CardType, default: CardType.STRIPE })
 	public cardType!: CardType;
 
-	@prop()
+	@prop({ type: String })
 	public referenceId?: string;
 
-	@prop()
+	@prop({ type: String })
 	public transactionId?: string;
 
 	@prop({ type: () => Object })

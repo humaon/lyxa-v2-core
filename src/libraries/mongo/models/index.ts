@@ -82,7 +82,10 @@ import { Order } from './order.model';
 import { RegularOrder } from './providers/regular-order.model';
 import { CourierOrder } from './providers/courier-order.model';
 import { OrderDelivery } from './order-delivery.model';
-
+import { OrderFinance } from './order-finance.model';
+import { RegularOrderFinance } from './providers/regular-order-finance.model';
+import { CourierOrderFinance } from './providers/courier-order-finance.model';
+import { FinanceSettlement } from './finance-settlement.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -118,6 +121,13 @@ export const AreebaCardModel: ReturnModelType<typeof AreebaCard> = createGlobalD
 );
 export * from './card.model';
 export * from './providers/areeba-card.model';
+
+export const CartModel: ReturnModelType<typeof Cart> = getModelForClass(Cart);
+export * from './cart.model';
+
+export const CartParticipantModel: ReturnModelType<typeof CartParticipant> =
+	getModelForClass(CartParticipant);
+export * from './cart-participant.model';
 
 export const CategoryModel: ReturnModelType<typeof Category> = getModelForClass(Category);
 export * from './category.model';
@@ -191,6 +201,16 @@ export const FilterContainerModel: ReturnModelType<typeof FilterContainer> =
 	getModelForClass(FilterContainer);
 export * from './filter-container.model';
 
+export const FinanceSettlementModel: ReturnModelType<typeof FinanceSettlement> =
+	getModelForClass(FinanceSettlement);
+export * from './finance-settlement.model';
+
+export const GalleryModel: ReturnModelType<typeof Gallery> = getModelForClass(Gallery);
+export * from './gallery.model';
+
+export const LineItemModel: ReturnModelType<typeof LineItem> = getModelForClass(LineItem);
+export * from './line-item.model';
+
 export const ListContainerModel: ReturnModelType<typeof ListContainer> = getModelForClass(ListContainer);
 export * from './list-container.model';
 
@@ -234,6 +254,33 @@ export * from './notification.model';
 
 export const NutritionModel: ReturnModelType<typeof Nutrition> = getModelForClass(Nutrition);
 export * from './nutrition.model';
+
+export const OrderModel: ReturnModelType<typeof Order> = getModelForClass(Order);
+export const RegularOrderModel: ReturnModelType<typeof RegularOrder> = getDiscriminatorModelForClass(
+	OrderModel,
+	RegularOrder,
+	OrderType.REGULAR
+);
+export const CourierOrderModel: ReturnModelType<typeof CourierOrder> = getDiscriminatorModelForClass(
+	OrderModel,
+	CourierOrder,
+	OrderType.COURIER
+);
+export * from './order.model';
+export * from './providers/regular-order.model';
+export * from './providers/courier-order.model';
+
+export const OrderDeliveryModel: ReturnModelType<typeof OrderDelivery> = getModelForClass(OrderDelivery);
+export * from './order-delivery.model';
+
+export const OrderFinanceModel: ReturnModelType<typeof OrderFinance> = getModelForClass(OrderFinance);
+export const RegularOrderFinanceModel: ReturnModelType<typeof RegularOrderFinance> =
+	getDiscriminatorModelForClass(OrderFinanceModel, RegularOrderFinance, OrderType.REGULAR);
+export const CourierOrderFinanceModel: ReturnModelType<typeof CourierOrderFinance> =
+	getDiscriminatorModelForClass(OrderFinanceModel, CourierOrderFinance, OrderType.COURIER);
+export * from './order-finance.model';
+export * from './providers/regular-order-finance.model';
+export * from './providers/courier-order-finance.model';
 
 export const ParentModel: ReturnModelType<typeof Parent> = getModelForClass(Parent);
 export * from './parent.model';
@@ -308,34 +355,3 @@ export * from './user.model';
 
 export const ZoneModel: ReturnModelType<typeof Zone> = getModelForClass(Zone);
 export * from './zone.model';
-
-export const CartModel: ReturnModelType<typeof Cart> = getModelForClass(Cart);
-export * from './cart.model';
-
-export const LineItemModel: ReturnModelType<typeof LineItem> = getModelForClass(LineItem);
-export * from './line-item.model';
-
-export const CartParticipantModel: ReturnModelType<typeof CartParticipant> =
-	getModelForClass(CartParticipant);
-export * from './cart-participant.model';
-
-export const OrderModel: ReturnModelType<typeof Order> = getModelForClass(Order);
-export const RegularOrderModel: ReturnModelType<typeof RegularOrder> = getDiscriminatorModelForClass(
-	OrderModel,
-	RegularOrder,
-	OrderType.REGULAR
-);
-export const CourierOrderModel: ReturnModelType<typeof CourierOrder> = getDiscriminatorModelForClass(
-	OrderModel,
-	CourierOrder,
-	OrderType.COURIER
-);
-export * from './order.model';
-export * from './providers/regular-order.model';
-export * from './providers/courier-order.model';
-
-export const GalleryModel: ReturnModelType<typeof Gallery> = getModelForClass(Gallery);
-export * from './gallery.model';
-
-export const OrderDeliveryModel: ReturnModelType<typeof OrderDelivery> = getModelForClass(OrderDelivery);
-export * from './order-delivery.model';
