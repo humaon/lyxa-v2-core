@@ -324,6 +324,7 @@ export enum PaymentPreference {
 
 export enum CardType {
 	STRIPE = 'stripe',
+	AREEBA = 'areeba',
 }
 
 export enum CardUserType {

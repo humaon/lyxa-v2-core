@@ -20,12 +20,6 @@ export class OrderPricing {
 	secondaryRiderTips?: number;
 
 	@prop({ type: Number, default: 0 })
-	serviceCharge?: number;
-
-	@prop({ type: Number, default: 0 })
-	secondaryServiceCharge?: number;
-
-	@prop({ type: Number, default: 0 })
 	total?: number;
 
 	@prop({ type: Number, default: 0 })
