@@ -1,11 +1,39 @@
-import { modelOptions, prop, Ref } from '@typegoose/typegoose';
+import { modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { BannerClickType, BannerLinkType, BannerUserType, ItemType, Status } from '../../../utilities/enum';
 import { Shop } from './shop.model';
 import { Product } from './product.model';
 import { ListContainer } from './list-container.model';
+import { BannerModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'banners' } })
+@pre<Banner>('save', async function (next) {
+	// Only set sortingOrder if it's a new document or sortingOrder is not set
+	if (this.isNew || typeof this.sortingOrder === 'undefined') {
+		try {
+			// Find the maximum sortingOrder that aren't deleted
+			const maxSortingOrder = await BannerModel.aggregate<{ maxSortingOrder: number }>([
+				{
+					$match: {
+						deletedAt: null,
+					},
+				},
+				{
+					$group: {
+						_id: null,
+						maxSortingOrder: { $max: '$sortingOrder' },
+					},
+				},
+			]).exec();
+
+			// Set the new sortingOrder to max + 1 (or 0 if no items found)
+			this.sortingOrder = (maxSortingOrder[0]?.maxSortingOrder ?? -1) + 1;
+		} catch (error) {
+			return next(error as Error);
+		}
+	}
+	next();
+})
 export class Banner extends TimeStamps {
 	@prop({ required: true, type: String })
 	public title!: string;

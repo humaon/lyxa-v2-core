@@ -250,8 +250,8 @@ export const TokenSchema = z.object({
  * Schema validation for sorting order
  */
 export const UpdateSortingOrderSchema = z.object({
-	startIndex: ZodValidation.number('StartIndex').default(1),
-	list: ZodValidation.array(ZodValidation.objectId('_id'), 'List', 1),
+	_id: ZodValidation.objectId('_id'),
+	newPosition: ZodValidation.number('newPosition'),
 });
 export type UpdateSortingOrderDTO = DTO<typeof UpdateSortingOrderSchema>;
 

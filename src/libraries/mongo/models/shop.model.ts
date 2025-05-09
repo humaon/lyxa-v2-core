@@ -1,4 +1,4 @@
-import { modelOptions, prop, Ref, Severity, Index } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref, Severity, Index, pre } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
 import { Brand } from './brand.model';
@@ -9,16 +9,42 @@ import { StartEndTime, WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 import { DeliveryInfo } from './embedded/delivery-info.model';
-
+import { ShopModel } from '.';
 
 @modelOptions({
 	schemaOptions: { collection: 'shops' },
 	options: { allowMixed: Severity.ALLOW },
 })
-@Index(
-	{ name: 1, itemType: 1 },
-	{ unique: true, partialFilterExpression: { deletedAt: null} }
-)
+@Index({ name: 1, itemType: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
+@Index({ itemType: 1, deletedAt: 1 })
+@pre<Shop>('save', async function (next) {
+	// Only set sortingOrder if it's a new document or sortingOrder is not set
+	if (this.isNew || typeof this.sortingOrder === 'undefined') {
+		try {
+			// Find the maximum sortingOrder for shops with the same itemType that aren't deleted
+			const maxSortingOrder = await ShopModel.aggregate<{ maxSortingOrder: number }>([
+				{
+					$match: {
+						itemType: this.itemType,
+						deletedAt: null,
+					},
+				},
+				{
+					$group: {
+						_id: null,
+						maxSortingOrder: { $max: '$sortingOrder' },
+					},
+				},
+			]).exec();
+
+			// Set the new sortingOrder to max + 1 (or 0 if no items found)
+			this.sortingOrder = (maxSortingOrder[0]?.maxSortingOrder ?? -1) + 1;
+		} catch (error) {
+			return next(error as Error);
+		}
+	}
+	next();
+})
 export class Shop extends TimeStamps {
 	@prop({ required: true, unique: true, type: String })
 	public slug!: string;
@@ -121,7 +147,7 @@ export class Shop extends TimeStamps {
 	@prop({ type: WorkHourSetting })
 	public workHourSetting?: WorkHourSetting;
 
-	@prop({ type: () => [StartEndTime], default: []})
+	@prop({ type: () => [StartEndTime], default: [] })
 	public shopActiveTimingsOfCurrentDate?: StartEndTime[];
 
 	@prop({ required: false, type: () => Boolean })
@@ -136,9 +162,9 @@ export class Shop extends TimeStamps {
 	@prop({ required: false, type: () => String })
 	public bestSellerCategoryTitle?: string;
 
-	@prop({ type: Number, default: 0 })
-	public sortingOrder?: number;
-
 	@prop({ type: DeliveryInfo })
 	public deliveryInfo?: DeliveryInfo;
+
+	@prop({ type: Number })
+	public sortingOrder?: number;
 }

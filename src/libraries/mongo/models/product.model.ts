@@ -1,4 +1,4 @@
-import { Index, modelOptions, prop, Ref } from '@typegoose/typegoose';
+import { Index, modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ProductType, ItemType, ProductDietaryType, Status, PriceOption } from '../../../utilities/enum';
 import { ProductNutrition } from './embedded/product-nutrition.model';
@@ -6,6 +6,7 @@ import { Shop } from './shop.model';
 import { PriceBreakdown } from './embedded/price-breakdown.model';
 import { AttributeMap } from './embedded/attribute-map.model';
 import { ShopCategory } from './shop-category.model';
+import { ProductModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'products' } })
 @Index({ name: 1, shop: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
@@ -16,6 +17,36 @@ import { ShopCategory } from './shop-category.model';
 		partialFilterExpression: { barcode: { $exists: true, $nin: [null, '0000000'] }, deletedAt: null },
 	}
 )
+@Index({ shop: 1, shopCategory: 1, deletedAt: 1 })
+@pre<Product>('save', async function (next) {
+	// Only set sortingOrder if it's a new document or sortingOrder is not set
+	if (this.isNew || typeof this.sortingOrder === 'undefined') {
+		try {
+			// Find the maximum sortingOrder for products with the same shop and shopCategory that aren't deleted
+			const maxSortingOrder = await ProductModel.aggregate<{ maxSortingOrder: number }>([
+				{
+					$match: {
+						shop: this.shop,
+						shopCategory: this.shopCategory,
+						deletedAt: null,
+					},
+				},
+				{
+					$group: {
+						_id: null,
+						maxSortingOrder: { $max: '$sortingOrder' },
+					},
+				},
+			]).exec();
+
+			// Set the new sortingOrder to max + 1 (or 0 if no items found)
+			this.sortingOrder = (maxSortingOrder[0]?.maxSortingOrder ?? -1) + 1;
+		} catch (error) {
+			return next(error as Error);
+		}
+	}
+	next();
+})
 export class Product extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
@@ -95,6 +126,6 @@ export class Product extends TimeStamps {
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;
 
-	@prop({ type: Number, default: 0 })
+	@prop({ type: Number })
 	public sortingOrder?: number;
 }
