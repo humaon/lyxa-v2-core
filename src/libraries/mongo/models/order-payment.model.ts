@@ -2,8 +2,6 @@ import { index, modelOptions, prop, Ref, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Order } from './order.model';
 import { PaymentMethod, PaymentStatus } from '../../../utilities/enum';
-import { Transaction } from './transaction.model';
-import { Card } from './card.model';
 import { PaymentInformation } from './embedded/payment-infromation.model';
 import { PaymentAttempt } from './embedded/payment-attempt.model';
 
@@ -23,10 +21,10 @@ import { PaymentAttempt } from './embedded/payment-attempt.model';
 @index({ paymentMethod: 1 })
 @index({ createdAt: -1 })
 export class OrderPayment extends TimeStamps {
-	@prop({ ref: () => Order, required: true, index: true })
+	@prop({ required: true, ref: () => Order, index: true })
 	order: Ref<Order>;
 
-	@prop({ enum: PaymentMethod, type: String })
+	@prop({ type: String, enum: PaymentMethod, default: PaymentMethod.CASH })
 	paymentMethod?: PaymentMethod;
 
 	@prop({ type: () => PaymentInformation })
@@ -34,12 +32,6 @@ export class OrderPayment extends TimeStamps {
 
 	@prop({ type: String, enum: PaymentStatus, default: PaymentStatus.PENDING })
 	status?: PaymentStatus;
-
-	@prop({ ref: () => Transaction })
-	transaction?: Ref<Transaction>;
-
-	@prop({ ref: () => Card })
-	card?: Ref<Card>;
 
 	@prop()
 	receiptUrl?: string;
