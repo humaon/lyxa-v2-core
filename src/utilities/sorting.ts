@@ -34,14 +34,12 @@ export class SortingService<T extends AnyParamConstructor<any>> {
 
 		const query =
 			newPosition > oldPosition
-				? { sortingOrder: { $gt: oldPosition, $lte: newPosition } }
-				: { sortingOrder: { $gte: newPosition, $lt: oldPosition } };
+				? { $gt: oldPosition, $lte: newPosition }
+				: { $gte: newPosition, $lt: oldPosition };
 
 		const direction = newPosition > oldPosition ? -1 : 1;
 
-		await this.model.updateMany(query, {
-			$inc: { sortingOrder: direction },
-		});
+		await this.model.updateMany({ sortingOrder: query }, { $inc: { sortingOrder: direction } });
 
 		(record as any).sortingOrder = newPosition;
 		await record.save();
