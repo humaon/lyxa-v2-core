@@ -36,7 +36,7 @@ export class OrderPayment extends TimeStamps {
 	@prop()
 	receiptUrl?: string;
 
-	@prop({ type: [{ type: () => PaymentAttempt }], default: [] })
+	@prop({ type: [PaymentAttempt], default: [] })
 	attempts?: PaymentAttempt[];
 
 	@prop({ type: String })
