@@ -21,7 +21,7 @@ import { PaymentAttempt } from './embedded/payment-attempt.model';
 @index({ paymentMethod: 1 })
 @index({ createdAt: -1 })
 export class OrderPayment extends TimeStamps {
-	@prop({ required: true, ref: () => Order, index: true })
+	@prop({ required: true, ref: () => Order, index: true, unique: true })
 	order: Ref<Order>;
 
 	@prop({ type: String, enum: PaymentMethod, default: PaymentMethod.CASH })
