@@ -86,6 +86,7 @@ import { OrderFinance } from './order-finance.model';
 import { RegularOrderFinance } from './providers/regular-order-finance.model';
 import { CourierOrderFinance } from './providers/courier-order-finance.model';
 import { FinanceSettlement } from './finance-settlement.model';
+import { OrderPayment } from './order-payment.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -281,6 +282,9 @@ export const CourierOrderFinanceModel: ReturnModelType<typeof CourierOrderFinanc
 export * from './order-finance.model';
 export * from './providers/regular-order-finance.model';
 export * from './providers/courier-order-finance.model';
+
+export const OrderPaymentModel: ReturnModelType<typeof OrderPayment> = getModelForClass(OrderPayment);
+export * from './order-payment.model';
 
 export const ParentModel: ReturnModelType<typeof Parent> = getModelForClass(Parent);
 export * from './parent.model';
