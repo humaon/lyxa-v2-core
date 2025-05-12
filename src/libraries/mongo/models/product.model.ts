@@ -66,11 +66,11 @@ export class Product extends TimeStamps {
 	@prop({ type: String, enum: ProductType, default: ProductType.OTHER })
 	public productType?: ProductType;
 
-	@prop({ required: true, type: String })
-	public logo!: string;
+	@prop({ type: String })
+	public logo?: string;
 
-	@prop({ required: true, type: [String] })
-	public images!: string[];
+	@prop({ type: [String], default: [] })
+	public images?: string[];
 
 	@prop({ type: String, enum: PriceOption, default: PriceOption.SINGLE_PRICE })
 	public priceOption?: PriceOption;
