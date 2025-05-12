@@ -23,8 +23,6 @@ export class GoogleMapsService implements IMapService {
 
 			const { data } = await axios.get(url);
 
-			console.log(`getDistanceInfo Data: ${data}`);
-
 			const legs = data.routes[0].legs[0];
 
 			const distance = legs.distance;
