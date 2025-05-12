@@ -1,10 +1,40 @@
-import { modelOptions, prop, Ref } from '@typegoose/typegoose';
+import { Index, modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, Status } from '../../../utilities/enum';
 import { Shop } from './shop.model';
 import { Tag } from './tag.model';
+import { ListContainerModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'listContainers' } })
+@Index({ itemType: 1, deletedAt: 1 })
+@pre<ListContainer>('save', async function (next) {
+	// Only set sortingOrder if it's a new document or sortingOrder is not set
+	if (this.isNew || typeof this.sortingOrder === 'undefined') {
+		try {
+			// Find the maximum sortingOrder for listContainers with the same itemType that aren't deleted
+			const maxSortingOrder = await ListContainerModel.aggregate<{ maxSortingOrder: number }>([
+				{
+					$match: {
+						itemType: this.itemType,
+						deletedAt: null,
+					},
+				},
+				{
+					$group: {
+						_id: null,
+						maxSortingOrder: { $max: '$sortingOrder' },
+					},
+				},
+			]).exec();
+
+			// Set the new sortingOrder to max + 1 (or 0 if no items found)
+			this.sortingOrder = (maxSortingOrder[0]?.maxSortingOrder ?? -1) + 1;
+		} catch (error) {
+			return next(error as Error);
+		}
+	}
+	next();
+})
 export class ListContainer extends TimeStamps {
 	@prop({ required: true, type: String })
 	public name!: string;
@@ -30,6 +60,6 @@ export class ListContainer extends TimeStamps {
 	@prop({ enum: Status, default: Status.ACTIVE })
 	public status?: Status;
 
-	@prop({ type: Number, default: 0 })
+	@prop({ type: Number })
 	public sortingOrder?: number;
 }
