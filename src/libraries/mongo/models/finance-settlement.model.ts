@@ -3,17 +3,24 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Order } from './order.model';
 import { Shop } from './shop.model';
 import { Rider } from './rider.model';
-import { SettlementType } from '../../../utilities/enum';
+import { ItemType, SettlementType } from '../../../utilities/enum';
 import { User } from './user.model';
 import { Admin } from './admin.model';
+import { Parent } from './parent.model';
 
 @modelOptions({ schemaOptions: { collection: 'financeSettlements' } })
 export class FinanceSettlement extends TimeStamps {
 	@prop({ ref: () => Order, index: true })
 	public order?: Ref<Order>;
 
+	@prop({ ref: () => Parent, index: true })
+	public parent: Ref<Parent>;
+
 	@prop({ ref: () => Shop, index: true })
 	public shop?: Ref<Shop>;
+
+	@prop({ type: String, enum: ItemType, index: true })
+	public itemType?: ItemType;
 
 	@prop({ ref: () => Rider, index: true })
 	public rider?: Ref<Rider>;

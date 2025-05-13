@@ -6,25 +6,25 @@ import { CourierOrderStatusTimeline } from '../embedded/status-timeline.model';
 
 class CourierItem {
 	@prop({ required: true })
-	productName: string;
+	public productName: string;
 
 	@prop()
-	productImage?: string;
+	public productImage?: string;
 
 	@prop({ required: true, min: 1 })
-	quantity: number;
+	public quantity: number;
 
 	@prop()
-	unitPrice?: number;
+	public unitPrice?: number;
 
 	@prop()
-	secondaryUnitPrice?: number;
+	public secondaryUnitPrice?: number;
 
 	@prop()
-	totalPrice?: number;
+	public totalPrice?: number;
 
 	@prop()
-	secondaryTotalPrice?: number;
+	public secondaryTotalPrice?: number;
 }
 
 export class CourierOrder extends Order {
@@ -37,14 +37,14 @@ export class CourierOrder extends Order {
 	public statusTimeline: CourierOrderStatusTimeline[];
 
 	@prop({ required: true, type: String, enum: CourierServiceType })
-	courierType!: CourierServiceType;
+	public courierType!: CourierServiceType;
 
 	@prop({ required: true, type: () => CourierAddress })
-	pickupAddress!: CourierAddress;
+	public pickupAddress!: CourierAddress;
 
 	@prop({ required: true, type: CourierAddress })
-	deliveryAddress!: CourierAddress;
+	public deliveryAddress!: CourierAddress;
 
 	@prop({ type: () => [CourierItem], default: [] })
-	items?: CourierItem[];
+	public items?: CourierItem[];
 }
