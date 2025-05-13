@@ -419,6 +419,7 @@ export enum RiderAssignmentStatus {
 	ASSIGNED = 'assigned',
 	REJECTED = 'rejected',
 	CANCELED = 'canceled',
+	UNASSIGNED = 'unassigned', // for unassigning rider from order by admin
 }
 
 export enum ZoneGeometryType {

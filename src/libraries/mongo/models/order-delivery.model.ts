@@ -28,29 +28,29 @@ export class RiderAssignment {
 
 export class TripLeg {
 	@prop({ type: String })
-	name: string;
+	name?: string;
 
 	@prop({ type: String })
-	address: string;
+	address?: string;
 
 	@prop({ required: true, type: Number })
-	latitude: number;
+	latitude?: number;
 
 	@prop({ required: true, type: Number })
-	longitude: number;
+	longitude?: number;
 
 	@prop({
 		type: String,
 		enum: FaqAccountType,
 		default: FaqAccountType.RIDER,
 	})
-	type: string;
+	type?: string;
 
 	@prop({ ref: () => Rider })
 	rider?: Ref<Rider>;
 
 	@prop({ ref: () => Order })
-	order: Ref<Order>;
+	order?: Ref<Order>;
 
 	@prop({ ref: () => User })
 	user?: Ref<User>;
@@ -59,24 +59,24 @@ export class TripLeg {
 	shop?: Ref<Shop>;
 
 	@prop()
-	totalDistance: IDistance;
+	totalDistance?: IDistance;
 
 	@prop()
-	totalDuration: IDuration;
+	totalDuration?: IDuration;
 
 	@prop({ type: [[Number]] })
-	public totalOverviewPolyline: number[][];
+	totalOverviewPolyline?: number[][];
 
 	@prop()
-	distance: IDistance;
+	distance?: IDistance;
 
 	@prop()
-	duration: IDuration;
+	duration?: IDuration;
 
 	@prop({
 		type: [[Number]],
 	})
-	public overviewPolyline: number[][];
+	overviewPolyline?: number[][];
 }
 
 @modelOptions({
