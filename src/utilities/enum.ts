@@ -403,6 +403,12 @@ export enum DeliveryStatus {
 	CANCELLED = 'cancelled',
 }
 
+export enum OrderFinanceStatus {
+	PENDING = 'pending',
+	DELIVERED = 'delivered',
+	CANCELLED = 'cancelled',
+}
+
 export enum OrderCancelBy {
 	USER = 'user',
 	ADMIN = 'admin',
