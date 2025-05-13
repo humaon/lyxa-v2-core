@@ -15,10 +15,16 @@ export class SortingService<T extends AnyParamConstructor<any>> {
 
 	/**
 	 * Updates sorting order of a record and adjusts others accordingly.
+	 * Supports an optional filter function to scope the sorting update.
+	 *
 	 * @param data - The DTO containing _id and newPosition
+	 * @param getQueryFilters - Optional function to generate filters for scoped updates
 	 * @returns Status message
 	 */
-	public async updateSortingOrder(data: UpdateSortingOrderDTO): Promise<string> {
+	public async updateSortingOrder(
+		data: UpdateSortingOrderDTO,
+		getQueryFilters?: (record: any) => Record<string, any>
+	): Promise<string> {
 		const { _id, newPosition } = data;
 
 		const record = await this.model.findById(_id);
@@ -32,14 +38,19 @@ export class SortingService<T extends AnyParamConstructor<any>> {
 			return 'Record already in desired position';
 		}
 
-		const query =
+		// Base sorting range query
+		const rangeQuery =
 			newPosition > oldPosition
-				? { $gt: oldPosition, $lte: newPosition }
-				: { $gte: newPosition, $lt: oldPosition };
+				? { sortingOrder: { $gt: oldPosition, $lte: newPosition } }
+				: { sortingOrder: { $gte: newPosition, $lt: oldPosition } };
+
+		// Apply dynamic filters if provided
+		const customFilters = getQueryFilters?.(record) ?? {};
+		const finalQuery = { ...rangeQuery, ...customFilters };
 
 		const direction = newPosition > oldPosition ? -1 : 1;
 
-		await this.model.updateMany({ sortingOrder: query }, { $inc: { sortingOrder: direction } });
+		await this.model.updateMany(finalQuery, { $inc: { sortingOrder: direction } });
 
 		(record as any).sortingOrder = newPosition;
 		await record.save();
