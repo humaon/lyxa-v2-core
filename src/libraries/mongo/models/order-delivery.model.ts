@@ -2,7 +2,10 @@ import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Order } from './order.model';
 import { Rider } from './rider.model';
-import { RiderAssignmentStatus } from '../../../utilities/enum';
+import { RiderAssignmentStatus, FaqAccountType } from '../../../utilities/enum';
+import { User } from './user.model';
+import { Shop } from './shop.model';
+import { IDistance, IDuration } from '../../map/interfaces/IMapService';
 
 export class RiderAssignment {
 	@prop({ ref: () => Rider, required: true })
@@ -23,6 +26,59 @@ export class RiderAssignment {
 	reason?: string;
 }
 
+export class TripLeg {
+	@prop({ type: String })
+	name?: string;
+
+	@prop({ type: String })
+	address?: string;
+
+	@prop({ required: true, type: Number })
+	latitude?: number;
+
+	@prop({ required: true, type: Number })
+	longitude?: number;
+
+	@prop({
+		type: String,
+		enum: FaqAccountType,
+		default: FaqAccountType.RIDER,
+	})
+	type?: string;
+
+	@prop({ ref: () => Rider })
+	rider?: Ref<Rider>;
+
+	@prop({ ref: () => Order })
+	order?: Ref<Order>;
+
+	@prop({ ref: () => User })
+	user?: Ref<User>;
+
+	@prop({ ref: () => Shop })
+	shop?: Ref<Shop>;
+
+	@prop()
+	totalDistance?: IDistance;
+
+	@prop()
+	totalDuration?: IDuration;
+
+	@prop({ type: [[Number]] })
+	totalOverviewPolyline?: number[][];
+
+	@prop()
+	distance?: IDistance;
+
+	@prop()
+	duration?: IDuration;
+
+	@prop({
+		type: [[Number]],
+	})
+	overviewPolyline?: number[][];
+}
+
 @modelOptions({
 	schemaOptions: {
 		timestamps: true,
@@ -32,7 +88,7 @@ export class RiderAssignment {
 	},
 })
 export class OrderDelivery extends TimeStamps {
-	@prop({ ref: () => Order, required: true, index: true })
+	@prop({ ref: () => Order, required: true, index: true, unique: true })
 	order: Ref<Order>;
 
 	@prop({ ref: () => Rider })
@@ -62,9 +118,9 @@ export class OrderDelivery extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	lastSearchRadiusInKm?: number;
 
-	@prop({ type: Number, default: 0 })
-	deliveryDistanceInKm?: number;
-
 	@prop({ type: String })
 	note?: string;
+
+	@prop({ type: () => [TripLeg], default: [] })
+	tripSummary: TripLeg[];
 }
