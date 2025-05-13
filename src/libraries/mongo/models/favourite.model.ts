@@ -1,14 +1,14 @@
 import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { FavouriteType } from '../../../utilities/enum';
-import { CoreUser } from './core-user.model';
+import { User } from './user.model';
 import { Product } from './product.model';
 import { Shop } from './shop.model';
 
 @modelOptions({ schemaOptions: { collection: 'favourites' } })
 export class Favourite extends TimeStamps {
-	@prop({ required: true, ref: () => CoreUser })
-	public user!: Ref<CoreUser>;
+	@prop({ required: true, ref: () => User })
+	public user!: Ref<User>;
 
 	@prop({ enum: FavouriteType, required: true })
 	public favouriteType!: FavouriteType;

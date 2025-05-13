@@ -27,13 +27,15 @@ export class SecretManagerService {
 	}
 
 	public async getKey(key: string): Promise<string | undefined> {
-		const environmentTransformedKey = this._configurationService.options.environment + '_' + key;
+		console.log(key, 'key---');
+		const environmentTransformedKey = this._configurationService?.options?.environment + '_' + key;
 
 		console.log('Attempting to fetch the following secret key: ' + environmentTransformedKey);
 
 		try {
+			console.log('Fetching from Redis...', this?._configurationService?.options?.environment + '_KEYS');
 			const data = await this._redisManager.getCachedObjectByGroup<string>(
-				this._configurationService.options.environment + '_KEYS',
+				this?._configurationService?.options?.environment + '_KEYS',
 				key
 			);
 
