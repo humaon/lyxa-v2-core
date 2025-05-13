@@ -17,7 +17,7 @@ export class RiderAssignment {
 		default: RiderAssignmentStatus.REQUESTED,
 		required: true,
 	})
-	status: string;
+	status: RiderAssignmentStatus;
 
 	@prop({ required: true, default: Date.now })
 	timestamp: Date;
@@ -44,7 +44,7 @@ export class TripLeg {
 		enum: FaqAccountType,
 		default: FaqAccountType.RIDER,
 	})
-	type?: string;
+	type?: FaqAccountType;
 
 	@prop({ ref: () => Rider })
 	rider?: Ref<Rider>;
