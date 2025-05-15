@@ -4,6 +4,6 @@ export class CustomerSupport {
 	@prop({ type: String })
 	phoneNumber?: string;
 
-	@prop({ type: Number, default: 0, min: 0 })
-	whatsAppNumber?: number; // in mins
+	@prop({ type: String, default: 0, min: 0 })
+	whatsAppNumber?: string;
 }
