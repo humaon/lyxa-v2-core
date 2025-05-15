@@ -1,7 +1,7 @@
 import { prop } from '@typegoose/typegoose';
 import { WeekDay } from '../../../../utilities/enum';
 
-export class PayoutSetting {
+export class  PayoutSetting {
 	@prop({ required: true, type: Number, enum: WeekDay })
 	issuanceDay!: WeekDay;
 
