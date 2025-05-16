@@ -6,7 +6,7 @@ export class PlusSettings {
 	public packageType: PlusSettings;
 
 	@prop({ type: Number, required: true })
-	amount: number;
+	public amount: number;
 
 	@prop({ type: Boolean, default: true })
 	public isActive: boolean;

@@ -4,5 +4,5 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 @modelOptions({ schemaOptions: { collection: 'default-chat' } })
 export class DefaultChat extends TimeStamps {
 	@prop({ required: true, type: String })
-	text: string;
+	public text: string;
 }
