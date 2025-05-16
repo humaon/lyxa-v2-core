@@ -2,7 +2,7 @@ import { modelOptions, mongoose, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Order } from './order.model';
 import { Rider } from './rider.model';
-import { RiderAssignmentStatus, FaqAccountType } from '../../../utilities/enum';
+import { RiderAssignmentStatus, FaqAccountType, ItemType, DeliveryStatus } from '../../../utilities/enum';
 import { User } from './user.model';
 import { Shop } from './shop.model';
 import { IDistance, IDuration } from '../../map/interfaces/IMapService';
@@ -50,13 +50,27 @@ export class TripLeg {
 	rider?: Ref<Rider>;
 
 	@prop({ ref: () => Order })
-	order?: Ref<Order>;
+	orders?: mongoose.Types.ObjectId[];
 
 	@prop({ ref: () => User })
 	user?: Ref<User>;
 
 	@prop({ ref: () => Shop })
 	shop?: Ref<Shop>;
+
+	@prop({
+		type: String,
+		enum: ItemType,
+	})
+	shopType?: ItemType;
+
+	@prop({
+		type: String,
+		enum: DeliveryStatus,
+		default: DeliveryStatus.PENDING,
+		required: true,
+	})
+	status?: DeliveryStatus;
 
 	@prop()
 	totalDistance?: IDistance;
