@@ -12,6 +12,7 @@ import { WorkHourSetting } from './shared/work-hour.model';
 import { RiderBatchesSettings } from './embedded/rider-batches.model';
 import { CustomerSupport } from './embedded/customer-support-numbers.model';
 import { CustomerSupportBatchesSettings } from './embedded/customer-support-batches.model';
+import { PlusSettings } from './embedded/plus-settings.model';
 
 @modelOptions({ schemaOptions: { collection: 'settings' } })
 export class Setting extends TimeStamps {
@@ -71,4 +72,9 @@ export class Setting extends TimeStamps {
 
 	@prop({ type: () => [CustomerSupportBatchesSettings], default: [] })
 	public customerSupportBatches?: CustomerSupportBatchesSettings[];
+
+	@prop({ type: () => [PlusSettings], default: [] })
+	public plusSettings?: PlusSettings[];
+
+
 }
