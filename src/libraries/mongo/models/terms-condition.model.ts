@@ -3,11 +3,11 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 
 @modelOptions({
 	schemaOptions: {
-		collection: 'terms-conditions',
+		collection: 'termsAndconditions',
 		timestamps: true,
 	},
 })
-export class TermConditions extends TimeStamps {
+export class TermAndConditions extends TimeStamps {
 	@prop({ default: '' })
 	public privacyMessage: string;
 
