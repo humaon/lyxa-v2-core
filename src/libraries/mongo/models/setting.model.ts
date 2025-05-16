@@ -13,11 +13,15 @@ import { RiderBatchesSettings } from './embedded/rider-batches.model';
 import { CustomerSupport } from './embedded/customer-support-numbers.model';
 import { CustomerSupportBatchesSettings } from './embedded/customer-support-batches.model';
 import { PlusSettings } from './embedded/plus-settings.model';
+import { ChargeSetting } from './embedded/charge-settings.model';
 
 @modelOptions({ schemaOptions: { collection: 'settings' } })
 export class Setting extends TimeStamps {
 	@prop({ type: () => [DeliveryCharge] })
 	public deliveryCharges: DeliveryCharge[];
+
+	@prop({ type: ChargeSetting })
+	public chargeSetting: ChargeSetting;
 
 	@prop({ type: ServiceFeeSetting })
 	public serviceFeeSetting?: ServiceFeeSetting;
@@ -75,6 +79,4 @@ export class Setting extends TimeStamps {
 
 	@prop({ type: () => [PlusSettings], default: [] })
 	public plusSettings?: PlusSettings[];
-
-
 }
