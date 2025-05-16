@@ -7,7 +7,7 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 		timestamps: true,
 	},
 })
-export class TermAndConditions extends TimeStamps {
+export class TermsAndConditions extends TimeStamps {
 	@prop({ default: '' })
 	public privacyMessage: string;
 
