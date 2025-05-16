@@ -3,7 +3,7 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 
 @modelOptions({
 	schemaOptions: {
-		collection: 'termsAndconditions',
+		collection: 'terms-and-conditions',
 		timestamps: true,
 	},
 })
