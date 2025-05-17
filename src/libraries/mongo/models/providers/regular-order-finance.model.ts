@@ -19,6 +19,9 @@ export class RegularOrderFinance extends OrderFinance {
 	@prop({ required: true, type: String, enum: ItemType, index: true })
 	public itemType!: ItemType;
 
+	@prop({ type: Boolean, default: false })
+	public isShopDelivery?: boolean;
+
 	@prop({ type: () => RegularOrderProfit })
 	public companyProfit?: RegularOrderProfit;
 
@@ -47,5 +50,5 @@ export class RegularOrderFinance extends OrderFinance {
 	public replacementOrder?: MarketingCut;
 
 	@prop({ type: () => MarketingCut })
-	public endureLoss?: MarketingCut;
+	public endorseLoss?: MarketingCut;
 }
