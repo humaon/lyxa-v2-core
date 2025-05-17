@@ -10,11 +10,11 @@ export class CoreUser extends TimeStamps {
 	@prop({ required: true, type: String })
 	public email!: string;
 
-	@prop({ required: true, type: String })
-	public gender!: string;
+	@prop({ required: false, type: String })
+	public gender?: string;
 
-	@prop({ required: true, type: Date })
-	public dob!: Date;
+	@prop({ required: false, type: Date })
+	public dob?: Date;
 
 	@prop({ required: true, type: String })
 	public countryISO2!: string;
