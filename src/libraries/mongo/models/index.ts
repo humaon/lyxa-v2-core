@@ -88,7 +88,7 @@ import { CourierOrderFinance } from './providers/courier-order-finance.model';
 import { FinanceSettlement } from './finance-settlement.model';
 import { OrderPayment } from './order-payment.model';
 import { DefaultChat } from './default-chat.model';
-import { TermsAndConditions } from './terms-condition.model';
+import { TermsAndConditions } from './terms-and-conditions.model';
 
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -368,4 +368,4 @@ export const DefaultChatModel: ReturnModelType <typeof DefaultChat> = getModelFo
 export * from './default-chat.model'
 
 export const TermsAndConditionsModel: ReturnModelType<typeof TermsAndConditions> = getModelForClass(TermsAndConditions)
-export * from './terms-condition.model'
+export * from './terms-and-conditions.model'
