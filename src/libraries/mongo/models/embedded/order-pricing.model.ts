@@ -8,6 +8,18 @@ export class OrderPricing {
 	secondarySubtotal?: number;
 
 	@prop({ type: Number, default: 0 })
+	discount?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryDiscount?: number;
+
+	@prop({ type: Number, default: 0 })
+	couponDiscount?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryCouponDiscount?: number;
+
+	@prop({ type: Number, default: 0 })
 	deliveryFee?: number;
 
 	@prop({ type: Number, default: 0 })

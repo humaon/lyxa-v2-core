@@ -1,6 +1,7 @@
 import { Index, modelOptions, pre, prop } from '@typegoose/typegoose';
 import { ItemType, Status } from '../../../utilities/enum';
 import { TagModel } from '.';
+import { Query } from 'mongoose';
 
 @modelOptions({ schemaOptions: { collection: 'tags' } })
 @Index({ name: 1, itemType: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
@@ -14,6 +15,7 @@ import { TagModel } from '.';
 				{
 					$match: {
 						itemType: this.itemType,
+						status: Status.ACTIVE,
 						deletedAt: null,
 					},
 				},
@@ -31,6 +33,73 @@ import { TagModel } from '.';
 			return next(error as Error);
 		}
 	}
+
+	// Add this code to handle status change from inactive to active
+	if (this.isModified('status') && this.status === Status.ACTIVE) {
+		// Check if status was previously inactive
+		const original = await TagModel.findById(this._id);
+		if (original && original.status !== Status.ACTIVE) {
+			try {
+				// Find the maximum sortingOrder for active tags with the same itemType
+				const maxSortingOrder = await TagModel.aggregate<{ maxSortingOrder: number }>([
+					{
+						$match: {
+							itemType: this.itemType,
+							status: Status.ACTIVE,
+							deletedAt: null,
+						},
+					},
+					{
+						$group: {
+							_id: null,
+							maxSortingOrder: { $max: '$sortingOrder' },
+						},
+					},
+				]).exec();
+
+				// Set the sortingOrder to max + 1 (or 0 if no items found)
+				this.sortingOrder = (maxSortingOrder[0]?.maxSortingOrder ?? -1) + 1;
+			} catch (error) {
+				return next(error as Error);
+			}
+		}
+	}
+
+	next();
+})
+@pre<Tag>('findOneAndUpdate', async function (this: Query<any, Tag>, next) {
+	const update = this.getUpdate() as any;
+
+	if (update?.status === Status.ACTIVE) {
+		// Get current document (before update)
+		const tag = await this.model.findOne(this.getQuery());
+
+		if (tag && tag.status !== Status.ACTIVE) {
+			// Find the maximum sortingOrder for active tags with the same itemType
+			const maxSortingOrder = await TagModel.aggregate<{ maxSortingOrder: number }>([
+				{
+					$match: {
+						itemType: tag.itemType,
+						status: Status.ACTIVE,
+						deletedAt: null,
+					},
+				},
+				{
+					$group: {
+						_id: null,
+						maxSortingOrder: { $max: '$sortingOrder' },
+					},
+				},
+			]).exec();
+
+			// Set the sortingOrder to max + 1 (or 0 if no items found)
+			update.sortingOrder = (maxSortingOrder[0]?.maxSortingOrder ?? -1) + 1;
+
+			// Inject the new sortingOrder into the update
+			this.setUpdate(update);
+		}
+	}
+
 	next();
 })
 export class Tag {

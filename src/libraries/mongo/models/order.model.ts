@@ -2,7 +2,6 @@ import { prop, Ref, modelOptions, index, Severity } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { OrderType } from '../../../utilities/enum';
 import { OrderCancel } from './embedded/order-cancel.model';
-import { OrderPricing } from './embedded/order-pricing.model';
 import { User } from './user.model';
 
 @modelOptions({
@@ -38,13 +37,8 @@ export class Order extends TimeStamps {
 	@prop({ type: Date })
 	public scheduledFor?: Date;
 
-	@prop({ type: () => OrderPricing })
-	public pricing: OrderPricing;
-
-	// payment: OrderPayment;  This should be a virtual field to understand if the payment is done or not
-
 	@prop({ type: () => OrderCancel })
-	public orderCancel: OrderCancel;
+	public orderCancel?: OrderCancel;
 
 	@prop({ type: Boolean, default: false })
 	public isLateOrder?: boolean;

@@ -9,11 +9,19 @@ import { PayoutSetting } from './embedded/payout-setting.model';
 import { RiderSetting } from './embedded/rider-setting.model';
 import { ServiceFeeSetting } from './embedded/service-fee-setting.model';
 import { WorkHourSetting } from './shared/work-hour.model';
+import { RiderBatchesSettings } from './embedded/rider-batches.model';
+import { CustomerSupport } from './embedded/customer-support-numbers.model';
+import { CustomerSupportBatchesSettings } from './embedded/customer-support-batches.model';
+import { PlusSettings } from './embedded/plus-settings.model';
+import { ChargeSetting } from './embedded/charge-settings.model';
 
 @modelOptions({ schemaOptions: { collection: 'settings' } })
 export class Setting extends TimeStamps {
 	@prop({ type: () => [DeliveryCharge] })
 	public deliveryCharges: DeliveryCharge[];
+
+	@prop({ type: ChargeSetting })
+	public chargeSetting: ChargeSetting;
 
 	@prop({ type: ServiceFeeSetting })
 	public serviceFeeSetting?: ServiceFeeSetting;
@@ -42,6 +50,9 @@ export class Setting extends TimeStamps {
 	@prop({ type: () => [Number], default: [] })
 	public riderSearchRanges?: number[];
 
+	@prop({ type: () => [RiderBatchesSettings], default: [] })
+	public riderBatches?: RiderBatchesSettings[];
+
 	@prop({ type: Number, default: Infinity })
 	public nearByShopDistance?: number;
 
@@ -60,6 +71,12 @@ export class Setting extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isGroupOrderEnabled?: boolean;
 
-	@prop({ type: String })
-	public customerSupportPhoneNumber?: string;
+	@prop({ type: CustomerSupport })
+	public customerSupport?: CustomerSupport;
+
+	@prop({ type: () => [CustomerSupportBatchesSettings], default: [] })
+	public customerSupportBatches?: CustomerSupportBatchesSettings[];
+
+	@prop({ type: () => [PlusSettings], default: [] })
+	public plusSettings?: PlusSettings[];
 }

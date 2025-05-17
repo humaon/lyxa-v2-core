@@ -451,3 +451,9 @@ export enum SettlementType {
 	SETTLE_SUBSCRIPTION_AMOUNT = 'settle_subscription_amount',
 	SETTLE_PAYOUT = 'settle_payout',
 }
+
+export enum PlusSettingsPackageType {
+	MONTHLY = 'monthly',
+	YEARLY = 'yearly',
+	WEEKLY = 'weekly',
+}

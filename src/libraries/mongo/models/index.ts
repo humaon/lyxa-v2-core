@@ -87,6 +87,9 @@ import { RegularOrderFinance } from './providers/regular-order-finance.model';
 import { CourierOrderFinance } from './providers/courier-order-finance.model';
 import { FinanceSettlement } from './finance-settlement.model';
 import { OrderPayment } from './order-payment.model';
+import { DefaultChat } from './default-chat.model';
+import { TermsAndConditions } from './terms-condition.model';
+
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -359,3 +362,10 @@ export * from './user.model';
 
 export const ZoneModel: ReturnModelType<typeof Zone> = getModelForClass(Zone);
 export * from './zone.model';
+
+
+export const DefaultChatModel: ReturnModelType <typeof DefaultChat> = getModelForClass(DefaultChat)
+export * from './default-chat.model'
+
+export const TermsAndConditionsModel: ReturnModelType<typeof TermsAndConditions> = getModelForClass(TermsAndConditions)
+export * from './terms-condition.model'
