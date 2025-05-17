@@ -14,10 +14,22 @@ export class OrderPricing {
 	secondaryDiscount?: number;
 
 	@prop({ type: Number, default: 0 })
+	loyaltyPointDiscount?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryLoyaltyPointDiscount?: number;
+
+	@prop({ type: Number, default: 0 })
 	couponDiscount?: number;
 
 	@prop({ type: Number, default: 0 })
 	secondaryCouponDiscount?: number;
+
+	@prop({ type: Number, default: 0 })
+	punchMarketingDiscount?: number;
+
+	@prop({ type: Number, default: 0 })
+	secondaryPunchMarketingDiscount?: number;
 
 	@prop({ type: Number, default: 0 })
 	deliveryFee?: number;

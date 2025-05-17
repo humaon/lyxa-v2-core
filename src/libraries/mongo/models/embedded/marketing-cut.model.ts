@@ -1,13 +1,14 @@
 import { prop, Ref } from '@typegoose/typegoose';
 import { Coupon } from '../coupon.model';
 
-export class MarketingCut {
+export class CompanyCut {
 	@prop({ type: Number, default: 0 })
 	public companyCut?: number;
 
 	@prop({ type: Number, default: 0 })
 	public secondaryCompanyCut?: number;
-
+}
+export class MarketingCut extends CompanyCut {
 	@prop({ type: Number, default: 0 })
 	public shopCut?: number;
 
@@ -15,7 +16,7 @@ export class MarketingCut {
 	public secondaryShopCut?: number;
 }
 
-export class LoyaltyPoint extends MarketingCut {
+export class LoyaltyPoint extends CompanyCut {
 	@prop({ type: Number, default: 0 })
 	public redeemCashback?: number;
 
