@@ -5,5 +5,5 @@ export class SupportReasonInfo {
 	public question?: string;
 
 	@prop({ type: String, maxlength: 200 })
-	public answer!: string;
+	public answer?: string;
 }
