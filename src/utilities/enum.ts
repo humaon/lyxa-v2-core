@@ -457,3 +457,24 @@ export enum PlusSettingsPackageType {
 	YEARLY = 'yearly',
 	WEEKLY = 'weekly',
 }
+
+export enum   SupportReasonTypeEnum {
+	ORDER = 'order',
+	ACCOUNT = 'account',
+	SHOP = 'shop',
+	FAQ = 'faq'
+}
+
+export enum CancellationReasonTypeEnum {
+	USER = 'user',
+	COURIER = 'courier',
+	SHOP = 'shop',
+	RESOLVE_CHAT = 'resolve_chat',
+	LYXA_PLUS_SUBSCRIPTION = 'lyxa_plus_subscription'
+}
+
+export enum SettingsReasonStatus {
+	ACTIVE = 'active',
+	INACTIVE = 'inactive',
+	DELETE = 'delete'
+}
