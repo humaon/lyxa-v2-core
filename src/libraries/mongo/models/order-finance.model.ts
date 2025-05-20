@@ -21,7 +21,7 @@ export class OrderFinance extends TimeStamps {
 	public status?: string;
 
 	@prop({ type: String, enum: PaymentMethod, default: PaymentMethod.CASH })
-	paymentMethod?: PaymentMethod;
+	public paymentMethod?: PaymentMethod;
 
 	@prop({ type: () => OrderPricing })
 	public pricing?: OrderPricing;

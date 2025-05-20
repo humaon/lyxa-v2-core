@@ -450,6 +450,7 @@ export enum SettlementType {
 	SETTLE_FEATURED_AMOUNT = 'settle_featured_amount',
 	SETTLE_SUBSCRIPTION_AMOUNT = 'settle_subscription_amount',
 	SETTLE_PAYOUT = 'settle_payout',
+	TOP_UP = 'top_up',
 }
 
 export enum PlusSettingsPackageType {
