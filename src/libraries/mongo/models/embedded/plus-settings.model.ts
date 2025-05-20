@@ -3,7 +3,7 @@ import { PlusSettingsPackageType } from '../../../../utilities/enum';
 
 export class PlusSettings {
 	@prop({ required: true, type: String, enum: PlusSettingsPackageType })
-	public packageType: PlusSettings;
+	public packageType: PlusSettingsPackageType;
 
 	@prop({ type: Number, required: true })
 	public amount: number;

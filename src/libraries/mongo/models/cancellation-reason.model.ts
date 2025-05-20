@@ -7,8 +7,8 @@ export class CancellationReason extends TimeStamps {
     @prop({ required: true, type: String })
     public reason: string;
 
-    @prop({ required: true, type: String, enum: SupportReasonTypeEnum })
-    public reasonType: SupportReasonTypeEnum;
+    @prop({ required: true, type: String, enum: CancellationReasonTypeEnum })
+    public reasonType: CancellationReasonTypeEnum;
 
     @prop({ required: true, type: String, enum: SettingsReasonStatus })
     public status: SettingsReasonStatus;
