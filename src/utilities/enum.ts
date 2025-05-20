@@ -459,11 +459,11 @@ export enum PlusSettingsPackageType {
 	WEEKLY = 'weekly',
 }
 
-export enum   SupportReasonTypeEnum {
+export enum SupportReasonTypeEnum {
 	ORDER = 'order',
 	ACCOUNT = 'account',
 	SHOP = 'shop',
-	FAQ = 'faq'
+	FAQ = 'faq',
 }
 
 export enum CancellationReasonTypeEnum {
@@ -471,11 +471,17 @@ export enum CancellationReasonTypeEnum {
 	COURIER = 'courier',
 	SHOP = 'shop',
 	RESOLVE_CHAT = 'resolve_chat',
-	LYXA_PLUS_SUBSCRIPTION = 'lyxa_plus_subscription'
+	LYXA_PLUS_SUBSCRIPTION = 'lyxa_plus_subscription',
 }
 
 export enum SettingsReasonStatus {
 	ACTIVE = 'active',
 	INACTIVE = 'inactive',
-	DELETE = 'delete'
+	DELETE = 'delete',
+}
+
+export enum AddRemoveCreditAccountType {
+	USER = 'user',
+	SHOP = 'shop',
+	RIDER = 'rider',
 }
