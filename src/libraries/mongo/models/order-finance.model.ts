@@ -1,6 +1,7 @@
 import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { OrderPricing } from './embedded/order-pricing.model';
+import { PaymentInformation } from './embedded/payment-infromation.model';
 import { Order } from './order.model';
 import { OrderFinanceStatus, OrderType, PaymentMethod } from '../../../utilities/enum';
 import { RiderProfit } from './embedded/profit.model';
@@ -22,6 +23,9 @@ export class OrderFinance extends TimeStamps {
 
 	@prop({ type: String, enum: PaymentMethod, default: PaymentMethod.CASH })
 	paymentMethod?: PaymentMethod;
+
+	@prop({ type: () => PaymentInformation })
+	paymentInformation?: PaymentInformation;
 
 	@prop({ type: () => OrderPricing })
 	public pricing?: OrderPricing;
