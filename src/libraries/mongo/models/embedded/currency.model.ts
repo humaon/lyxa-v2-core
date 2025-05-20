@@ -8,20 +8,5 @@ export class Currency {
 	public name!: string;
 
 	@prop({ type: String })
-	public symbolNative?: string;
-
-	@prop({ type: Number })
-	public decimalDigits?: number;
-
-	@prop({ type: Number })
-	public rounding?: number;
-
-	@prop({ type: String })
 	public code?: string;
-
-	@prop({ type: String })
-	public namePlural?: string;
-
-	@prop({ type: String })
-	public flag?: string;
 }
