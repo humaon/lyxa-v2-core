@@ -63,7 +63,8 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 	await mongoose.connect(mongoUrl!, { dbName: `lyxa-${options!.environment}-${options!.tenet}` });
 	mongoose.set(
 		'debug',
-		getLibraries().getConfigurationService().options.environment == EnvironmentConfigurationType.DEV
+		false
+		//getLibraries().getConfigurationService().options.environment == EnvironmentConfigurationType.DEV
 	);
 
 	await initGlobalConnection(mongoUrl!, options!.environment);
