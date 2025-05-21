@@ -94,10 +94,13 @@ export const AddressSchema = z.object({
 	country: ZodValidation.string('Country'),
 	location: z.object({
 		type: ZodValidation.enumType(GeoLocationType, 'GeoLocationType').default(GeoLocationType.POINT),
-		coordinates: ZodValidation.array(ZodValidation.number('Coordinate'), 'Coordinates', 2, 2),
+		coordinates: z.tuple([
+			ZodValidation.number('Longitude', { min: -180, max: 180 }),
+			ZodValidation.number('Latitude', { min: -90, max: 90 }),
+		]),
 	}),
-	latitude: ZodValidation.number('Latitude'),
-	longitude: ZodValidation.number('Longitude'),
+	latitude: ZodValidation.number('Latitude', { min: -90, max: 90 }),
+	longitude: ZodValidation.number('Longitude', { min: -180, max: 180 }),
 	zone: ZodValidation.objectId('Zone').optional(),
 });
 
