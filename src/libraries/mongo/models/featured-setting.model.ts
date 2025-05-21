@@ -5,7 +5,7 @@ import { FeaturedItem } from './embedded/featured-item.mode';
 
 @modelOptions({ schemaOptions: { collection: 'featuredSettings' } })
 export class FeaturedSetting extends TimeStamps {
-	@prop({ required: true, unique: true, type: String, enum: ItemType })
+	@prop({ required: true, type: String, enum: ItemType })
 	public itemType!: ItemType;
 
 	@prop({ type: () => [FeaturedItem], default: [] })
