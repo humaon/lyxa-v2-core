@@ -4,7 +4,7 @@ import { ItemType } from '../../../utilities/enum';
 
 @modelOptions({ schemaOptions: { collection: 'dealSettings' } })
 export class DealSetting extends TimeStamps {
-	@prop({ required: true, unique: true, type: String, enum: ItemType })
+	@prop({ required: true, type: String, enum: ItemType })
 	public itemType?: ItemType;
 
 	@prop({ type: [Number], default: [] })
