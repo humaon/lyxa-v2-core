@@ -1,5 +1,5 @@
 export enum AccountType {
-	USER =  'user',
+	USER = 'user',
 	SHOP = 'shop',
 	RIDER = 'rider',
 	COMPANY = 'company',
@@ -461,6 +461,11 @@ export enum SettlementType {
 	ORDER_REFUND_BY_COMPANY = 'order_refund_by_company',
 	ORDER_REFUND_TO_USER = 'order_refund_to_user',
 	TOP_UP = 'top_up',
+}
+
+export enum AddRemoveCreditSettlementType {
+	ADD_CREDIT = 'add_credit',
+	REMOVE_CREDIT = 'remove_credit',
 }
 
 export enum PlusSettingsPackageType {
