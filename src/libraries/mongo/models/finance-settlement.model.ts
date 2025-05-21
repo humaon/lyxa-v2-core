@@ -45,4 +45,7 @@ export class FinanceSettlement extends TimeStamps {
 
 	@prop({ ref: () => Admin })
 	public settleBy?: Ref<Admin>;
+
+	@prop({ type: String, maxlength: 250 })
+	public adminNote?: string;
 }
