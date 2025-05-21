@@ -1,4 +1,4 @@
-import { index, modelOptions, mongoose, prop, Ref } from '@typegoose/typegoose';
+import { index, modelOptions, mongoose, prop, Ref, getModelForClass } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CoreUser } from './core-user.model';
 import { Product } from './product.model';
@@ -39,12 +39,10 @@ export class User extends TimeStamps {
 	@prop({ type: Date })
 	public repeatedOrderAt?: Date;
 
-	@prop({
-		type: Number,
-		default: 0,
-		set: (points: number) => Math.max(points, 0),
-		get: (points: number) => Math.max(points, 0),
-	})
+	@prop({ type: Number, default: 0 })
+	public walletBalance?: number;
+
+	@prop({ type: Number, default: 0 })
 	public tempRewardPoints?: number;
 
 	@prop({ type: () => [String], ref: () => Coupon })
@@ -79,4 +77,13 @@ export class User extends TimeStamps {
 
 	@prop({ type: Boolean, default: false })
 	public isPhoneVerified?: boolean;
+
+	// Static method to increment/decrement wallet balance
+	public static async updateWallet(userId: string, amount: number): Promise<void> {
+		const user = await this.findByIdAndUpdate(userId, { $inc: { walletBalance: amount } }, { new: true });
+
+		if (!user) {
+			throw new Error('User not found');
+		}
+	}
 }
