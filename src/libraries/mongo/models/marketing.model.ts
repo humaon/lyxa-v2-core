@@ -21,7 +21,7 @@ export class Marketing extends TimeStamps {
 	public marketingType!: MarketingType;
 
 	@prop({ required: true, type: Boolean })
-	public isAppliedByAdmin!: boolean;
+	public isAppliedByCompany!: boolean;
 
 	@prop({ required: true, type: Duration })
 	public duration!: Duration;
