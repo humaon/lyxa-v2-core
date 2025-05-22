@@ -137,4 +137,7 @@ export class OrderDelivery extends TimeStamps {
 
 	@prop({ type: () => [TripLeg], default: [] })
 	tripSummary: TripLeg[];
+	
+	@prop({ type: String })
+	image?: string;
 }
