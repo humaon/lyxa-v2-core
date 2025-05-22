@@ -19,8 +19,12 @@ export class LoyaltyPointMarketing extends Marketing {
 	@prop({ ref: () => LoyaltyPointCategory })
 	public category?: Ref<LoyaltyPointCategory>;
 
-	@prop({ ref: () => ProductMarketing, default: [] })
-	public products?: Ref<ProductMarketing>[];
+	@prop({
+		ref: () => ProductMarketing,
+		foreignField: 'marketing',
+		localField: '_id',
+	})
+	public products: Ref<ProductMarketing>;
 
 	@prop({ type: Number, default: 0 })
 	public spendLimit?: number;
