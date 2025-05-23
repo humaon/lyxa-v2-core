@@ -111,19 +111,56 @@ export enum UpdatedField {
 	CUSTOMER_SUPPORT_PHONE_NUMBER = 'customer_support_phone_number',
 }
 
-export enum SectionType {
+export enum UserAppSectionType {
+	SHOW_ALL = 'all',
 	STORE_PUNCHES = 'store_punches',
+	AUTHENTIC_BEIRUT = 'authentic_beirut',
+	CRAZY_OFFER_SHOPS = 'crazy_offer_shops',
+	
+	NEAR_ME = 'near_me',
 	NEARBY_RESTAURANT = 'nearby_restaurant',
 	NEARBY_GROCERY = 'nearby_grocery',
-	NEARBY_PHARMACY = 'nearby_pharmacy',
-	DISCOUNT = 'discount',
+	NEARBY_PET = 'nearby_pet',
+	NEARBY_FLOWERS = 'nearby_flowers',
+	NEARBY_COFFEE = 'nearby_coffee',
+
+	OFFERS = 'discount',
+	OFFERS_RESTAURANT = 'discount_restaurant',
+	OFFERS_GROCERY = 'discoun_grocery',
+	OFFERS_PET = 'discount_pet',
+	OFFERS_FLOWERS = 'discount_flowers',
+	OFFERS_COFFEE = 'discount_coffee',
+
 	FREE_DELIVERY = 'free_delivery',
-	CRAZY_OFFER_SHOPS = 'crazy_offer_shops',
+	FREE_DELIVERY_RESTAURANT = 'free_delivery_restaurant',
+	FREE_DELIVERY_GROCERY = 'free_delivery_grocery',
+	FREE_DELIVERY_PET  = 'free_delivery_pet',
+	FREE_DELIVERY_FLOWERS = 'free_delivery_flowers',
+	FREE_DELIVERY_COFFEE = 'free_delivery_coffee',
+
+	
 	ORDER_AGAIN = 'order_again',
-	FEATURED = 'featured',
-	LOVE = 'love',
-	AUTHENTIC_BEIRUT = 'authentic_beirut',
-	NEAR_ME = 'near_me',
+	ORDER_AGAIN_RESTAURANT = 'order_again_restaurant',
+	ORDER_AGAIN_GROCERY = 'order_again_grocery',
+	ORDER_AGAIN_PET  = 'order_againy_pet',
+	ORDER_AGAIN_FLOWERS = 'order_again_flowers',
+	ORDER_AGAIN_COFFEE = 'order_again_coffee',
+
+	TOP_PICKS = 'top_picks',
+	TOP_PICKS_RESTAURANT = 'top_picks_restaurant',
+	TOP_PICKS_GROCERY = 'top_picks_grocery',
+	TOP_PICKS_PET  = 'top_picks_pet',
+	TOP_PICKS_FLOWERS = 'top_picks_flowers',
+	TOP_PICKS_COFFEE = 'top_picks_coffee',
+}
+
+export enum UserAppSectionItemType {
+	HOME = 'home',
+	FOOD = 'food',
+	GROCERY = 'grocery',
+	COFFEE = 'coffee',
+	PET = 'pet',
+	FLOWER = 'flower'	
 }
 
 export enum CoreAuthIdentityType {
