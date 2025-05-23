@@ -36,7 +36,7 @@ export class ErrorHandler {
 			message: string;
 		}
 	> = {
-		11000: { code: 'CONFLICT', message: 'Duplicate key error: A record with this value already exists.' },
+		11000: { code: 'CONFLICT', message: 'A record with this value already exists.' },
 		11001: { code: 'CONFLICT', message: 'Duplicate key error on index update.' },
 		121: { code: 'BAD_REQUEST', message: 'Document validation failed.' },
 		7: { code: 'INTERNAL_SERVER_ERROR', message: 'Not primary - database is in recovery mode.' },
