@@ -111,19 +111,55 @@ export enum UpdatedField {
 	CUSTOMER_SUPPORT_PHONE_NUMBER = 'customer_support_phone_number',
 }
 
-export enum SectionType {
+export enum UserAppSectionType {
+	SHOW_ALL = 'show_all',
 	STORE_PUNCHES = 'store_punches',
-	NEARBY_RESTAURANT = 'nearby_restaurant',
-	NEARBY_GROCERY = 'nearby_grocery',
-	NEARBY_PHARMACY = 'nearby_pharmacy',
-	DISCOUNT = 'discount',
-	FREE_DELIVERY = 'free_delivery',
-	CRAZY_OFFER_SHOPS = 'crazy_offer_shops',
-	ORDER_AGAIN = 'order_again',
-	FEATURED = 'featured',
-	LOVE = 'love',
 	AUTHENTIC_BEIRUT = 'authentic_beirut',
+	CRAZY_OFFER_SHOPS = 'crazy_offer_shops',
+	
 	NEAR_ME = 'near_me',
+	NEARBY_FOOD = 'nearby_food',
+	NEARBY_GROCERY = 'nearby_grocery',
+	NEARBY_PET = 'nearby_pet',
+	NEARBY_FLOWER = 'nearby_flower',
+	NEARBY_COFFEE = 'nearby_coffee',
+
+	OFFERS = 'offers',
+	OFFERS_food = 'offers_food',
+	OFFERS_GROCERY = 'offers_grocery',
+	OFFERS_PET = 'offers_pet',
+	OFFERS_FLOWER = 'offers_flower',
+	OFFERS_COFFEE = 'offers_coffee',
+
+	FREE_DELIVERY = 'free_delivery',
+	FREE_DELIVERY_food = 'free_delivery_food',
+	FREE_DELIVERY_GROCERY = 'free_delivery_grocery',
+	FREE_DELIVERY_PET  = 'free_delivery_pet',
+	FREE_DELIVERY_FLOWER = 'free_delivery_flower',
+	FREE_DELIVERY_COFFEE = 'free_delivery_coffee',
+	
+	ORDER_AGAIN = 'order_again',
+	ORDER_AGAIN_food = 'order_again_food',
+	ORDER_AGAIN_GROCERY = 'order_again_grocery',
+	ORDER_AGAIN_PET  = 'order_againy_pet',
+	ORDER_AGAIN_FLOWER = 'order_again_flower',
+	ORDER_AGAIN_COFFEE = 'order_again_coffee',
+
+	TOP_PICKS = 'top_picks',
+	TOP_PICKS_food = 'top_picks_food',
+	TOP_PICKS_GROCERY = 'top_picks_grocery',
+	TOP_PICKS_PET  = 'top_picks_pet',
+	TOP_PICKS_FLOWER = 'top_picks_flower',
+	TOP_PICKS_COFFEE = 'top_picks_coffee',
+}
+
+export enum UserAppSectionItemType {
+	HOME = 'home',
+	FOOD = 'food',
+	GROCERY = 'grocery',
+	COFFEE = 'coffee',
+	PET = 'pet',
+	FLOWER = 'flower'	
 }
 
 export enum CoreAuthIdentityType {
