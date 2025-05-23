@@ -172,7 +172,7 @@ export class ZodValidation {
 		if (options?.maxLength) {
 			schema = schema.max(
 				options.maxLength,
-				options.maxMessage || `${field} must be at most ${options.maxLength} characters`
+				options.maxMessage || `${field} shouldn’t exceed ${options.maxLength} characters`
 			);
 		}
 
@@ -495,7 +495,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 		return z.object({
 			...baseFields,
 			...additionalFields,
-		}).passthrough();
+		});
 	}
 
 	/**
@@ -510,7 +510,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 	 * ```
 	 */
 	getBaseSchema() {
-		return this.baseSchema;
+		return this.baseSchema.strict();
 	}
 
 	/**
@@ -529,7 +529,8 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 			.extend({
 				_id: ZodValidation.objectId(),
 			})
-			.partial();
+			.partial()
+			.passthrough();
 	}
 
 	/**
@@ -587,7 +588,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 		}
 
 		// Create a new schema with the filtered fields
-		return z.object(filteredShape).partial();
+		return z.object(filteredShape).partial().strict();
 	}
 
 	/**
