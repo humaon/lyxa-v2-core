@@ -13,6 +13,7 @@ import { FirebaseService } from './libraries/firebase';
 import { initEventBus, subscribeToEvent } from './libraries/event';
 import { SubscriptionRegistry } from './libraries/event/registry/SubscriptionRegistry';
 import { MapService, GoogleMapsService } from './libraries/map';
+import { CachedSettingsService } from './libraries/cache/settings';
 
 export { ConfigurationOptions } from './libraries/configuration';
 export { EnvironmentConfigurationType } from './libraries/configuration/types/EnvironmentConfigurationType';
@@ -89,6 +90,9 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 	const googleMapService = new GoogleMapsService(googleMapsKey as string);
 	const mapServiceInstance = new MapService(googleMapService);
 	Container.set(MapService, mapServiceInstance);
+
+	const settingsServiceInstance = new CachedSettingsService(redisInstance);
+	Container.set(CachedSettingsService, settingsServiceInstance);
 
 	console.log('Initialized everything');
 
