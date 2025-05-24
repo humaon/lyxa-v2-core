@@ -30,7 +30,7 @@ export class Zone extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public riderWeeklyReward?: number;
 
-	@prop({type: Boolean })
+	@prop({type: Boolean ,default: true})
 	public isIncludedReward?: boolean
 }
  
