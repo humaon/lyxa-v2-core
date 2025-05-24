@@ -12,7 +12,7 @@ export class Zone extends TimeStamps {
 	public area?: string;
 
 	@prop({ required: true, type: ZoneGeometry })
-	public geometry!: ZoneGeometry;
+	public geometry!: ZoneGeometry; 
 
 	@prop({ type: String, enum: ZoneStatus, default: ZoneStatus.ACTIVE })
 	public status?: ZoneStatus;
@@ -29,4 +29,8 @@ export class Zone extends TimeStamps {
 
 	@prop({ type: Number, default: 0 })
 	public riderWeeklyReward?: number;
+
+	@prop({type: Boolean })
+	public isIncludedReward?: boolean
 }
+ 
