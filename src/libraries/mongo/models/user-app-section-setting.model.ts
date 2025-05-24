@@ -1,9 +1,13 @@
-import { modelOptions, pre, prop } from '@typegoose/typegoose';
+import { Index, modelOptions, pre, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Status, UserAppSectionItemType, UserAppSectionType } from '../../../utilities/enum';
 import { UserAppSectionSettingModel } from '.';
 
-@modelOptions({ schemaOptions: { collection: 'userAppSectionSetting' } })
+@modelOptions({ schemaOptions: { collection: 'userAppSectionSetting'} })
+@Index(
+	{ itemType: 1, section: 1 },
+	{ unique: true }
+)
 @pre<UserAppSectionSetting>('save', async function (next) {
 	// Only set sortingOrder if it's a new document or sortingOrder is not set
 	if (this.isNew || typeof this.sortingOrder === 'undefined') {
