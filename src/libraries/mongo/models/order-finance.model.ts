@@ -21,8 +21,11 @@ export class OrderFinance extends TimeStamps {
 	@prop({ type: String, enum: OrderFinanceStatus, default: OrderFinanceStatus.PENDING })
 	public status?: string;
 
+	@prop({ type: Number, default: 1 })
+	public exchangeRate?: number;
+
 	@prop({ type: String, enum: PaymentMethod, default: PaymentMethod.CASH })
-	paymentMethod?: PaymentMethod;
+	public paymentMethod?: PaymentMethod;
 
 	@prop({ type: () => PaymentInformation })
 	paymentInformation?: PaymentInformation;

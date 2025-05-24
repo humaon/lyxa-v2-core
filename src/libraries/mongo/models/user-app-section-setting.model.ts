@@ -1,15 +1,15 @@
 import { modelOptions, pre, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { ItemType, SectionType, Status } from '../../../utilities/enum';
-import { AppScreenSettingModel } from '.';
+import { Status, UserAppSectionItemType, UserAppSectionType } from '../../../utilities/enum';
+import { UserAppSectionSettingModel } from '.';
 
-@modelOptions({ schemaOptions: { collection: 'appScreenSettings' } })
-@pre<AppScreenSetting>('save', async function (next) {
+@modelOptions({ schemaOptions: { collection: 'userAppSectionSetting' } })
+@pre<UserAppSectionSetting>('save', async function (next) {
 	// Only set sortingOrder if it's a new document or sortingOrder is not set
 	if (this.isNew || typeof this.sortingOrder === 'undefined') {
 		try {
 			// Find the maximum sortingOrder  that aren't deleted
-			const maxSortingOrder = await AppScreenSettingModel.aggregate<{ maxSortingOrder: number }>([
+			const maxSortingOrder = await UserAppSectionSettingModel.aggregate<{ maxSortingOrder: number }>([
 				{
 					$match: {
 						deletedAt: null,
@@ -31,12 +31,12 @@ import { AppScreenSettingModel } from '.';
 	}
 	next();
 })
-export class AppScreenSetting extends TimeStamps {
-	@prop({ required: true, type: String, enum: ItemType })
-	public itemType!: ItemType;
+export class UserAppSectionSetting extends TimeStamps {
+	@prop({ required: true, type: String, enum: UserAppSectionItemType })
+	public itemType!: UserAppSectionItemType;
 
-	@prop({ required: true, type: String, enum: SectionType })
-	public section!: SectionType;
+	@prop({ required: true, type: String, enum: UserAppSectionType })
+	public section!: UserAppSectionType;
 
 	@prop({ required: true, type: String })
 	public alias!: string;

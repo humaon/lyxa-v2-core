@@ -1,3 +1,10 @@
+export enum AccountType {
+	USER = 'user',
+	SHOP = 'shop',
+	RIDER = 'rider',
+	COMPANY = 'company',
+}
+
 export enum Status {
 	ACTIVE = 'active',
 	INACTIVE = 'inactive',
@@ -104,19 +111,55 @@ export enum UpdatedField {
 	CUSTOMER_SUPPORT_PHONE_NUMBER = 'customer_support_phone_number',
 }
 
-export enum SectionType {
+export enum UserAppSectionType {
+	SHOW_ALL = 'show_all',
 	STORE_PUNCHES = 'store_punches',
-	NEARBY_RESTAURANT = 'nearby_restaurant',
-	NEARBY_GROCERY = 'nearby_grocery',
-	NEARBY_PHARMACY = 'nearby_pharmacy',
-	DISCOUNT = 'discount',
-	FREE_DELIVERY = 'free_delivery',
-	CRAZY_OFFER_SHOPS = 'crazy_offer_shops',
-	ORDER_AGAIN = 'order_again',
-	FEATURED = 'featured',
-	LOVE = 'love',
 	AUTHENTIC_BEIRUT = 'authentic_beirut',
+	CRAZY_OFFER_SHOPS = 'crazy_offer_shops',
+	
 	NEAR_ME = 'near_me',
+	NEARBY_FOOD = 'nearby_food',
+	NEARBY_GROCERY = 'nearby_grocery',
+	NEARBY_PET = 'nearby_pet',
+	NEARBY_FLOWER = 'nearby_flower',
+	NEARBY_COFFEE = 'nearby_coffee',
+
+	OFFERS = 'offers',
+	OFFERS_FOOD = 'offers_food',
+	OFFERS_GROCERY = 'offers_grocery',
+	OFFERS_PET = 'offers_pet',
+	OFFERS_FLOWER = 'offers_flower',
+	OFFERS_COFFEE = 'offers_coffee',
+
+	FREE_DELIVERY = 'free_delivery',
+	FREE_DELIVERY_FOOD = 'free_delivery_food',
+	FREE_DELIVERY_GROCERY = 'free_delivery_grocery',
+	FREE_DELIVERY_PET  = 'free_delivery_pet',
+	FREE_DELIVERY_FLOWER = 'free_delivery_flower',
+	FREE_DELIVERY_COFFEE = 'free_delivery_coffee',
+	
+	ORDER_AGAIN = 'order_again',
+	ORDER_AGAIN_FOOD = 'order_again_food',
+	ORDER_AGAIN_GROCERY = 'order_again_grocery',
+	ORDER_AGAIN_PET  = 'order_againy_pet',
+	ORDER_AGAIN_FLOWER = 'order_again_flower',
+	ORDER_AGAIN_COFFEE = 'order_again_coffee',
+
+	TOP_PICKS = 'top_picks',
+	TOP_PICKS_FOOD = 'top_picks_food',
+	TOP_PICKS_GROCERY = 'top_picks_grocery',
+	TOP_PICKS_PET  = 'top_picks_pet',
+	TOP_PICKS_FLOWER = 'top_picks_flower',
+	TOP_PICKS_COFFEE = 'top_picks_coffee',
+}
+
+export enum UserAppSectionItemType {
+	HOME = 'home',
+	FOOD = 'food',
+	GROCERY = 'grocery',
+	COFFEE = 'coffee',
+	PET = 'pet',
+	FLOWER = 'flower'	
 }
 
 export enum CoreAuthIdentityType {
@@ -450,6 +493,15 @@ export enum SettlementType {
 	SETTLE_FEATURED_AMOUNT = 'settle_featured_amount',
 	SETTLE_SUBSCRIPTION_AMOUNT = 'settle_subscription_amount',
 	SETTLE_PAYOUT = 'settle_payout',
+	ORDER_REFUND_BY_SHOP = 'order_refund_by_shop',
+	ORDER_REFUND_BY_COMPANY = 'order_refund_by_company',
+	ORDER_REFUND_TO_USER = 'order_refund_to_user',
+	TOP_UP = 'top_up',
+}
+
+export enum AddRemoveCreditSettlementType {
+	ADD_CREDIT = 'add_credit',
+	REMOVE_CREDIT = 'remove_credit',
 }
 
 export enum PlusSettingsPackageType {
@@ -458,11 +510,11 @@ export enum PlusSettingsPackageType {
 	WEEKLY = 'weekly',
 }
 
-export enum   SupportReasonTypeEnum {
+export enum SupportReasonTypeEnum {
 	ORDER = 'order',
 	ACCOUNT = 'account',
 	SHOP = 'shop',
-	FAQ = 'faq'
+	FAQ = 'faq',
 }
 
 export enum CancellationReasonTypeEnum {
@@ -470,11 +522,17 @@ export enum CancellationReasonTypeEnum {
 	COURIER = 'courier',
 	SHOP = 'shop',
 	RESOLVE_CHAT = 'resolve_chat',
-	LYXA_PLUS_SUBSCRIPTION = 'lyxa_plus_subscription'
+	LYXA_PLUS_SUBSCRIPTION = 'lyxa_plus_subscription',
 }
 
 export enum SettingsReasonStatus {
 	ACTIVE = 'active',
 	INACTIVE = 'inactive',
-	DELETE = 'delete'
+	DELETE = 'delete',
+}
+
+export enum AddRemoveCreditAccountType {
+	USER = 'user',
+	SHOP = 'shop',
+	RIDER = 'rider',
 }

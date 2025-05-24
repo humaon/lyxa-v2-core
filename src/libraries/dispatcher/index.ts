@@ -11,7 +11,13 @@ export class MicroServiceDispatcher {
 		this._secretService = secretService;
 	}
 
-	public async getMicroService<T extends AnyRouter>(serviceName: string, customURL?: string) {
+	public async getMicroService<T extends AnyRouter>(
+		serviceName: string,
+		customURL?: string,
+		options?: {
+			headers?: Record<string, string>;
+		}
+	) {
 		const deploymentURL =
 			customURL ??
 			(await this._secretService.getKey(
@@ -29,6 +35,7 @@ export class MicroServiceDispatcher {
 			links: [
 				httpBatchLink({
 					url: deploymentURL,
+					headers: async () => options?.headers ?? {},
 				}),
 			],
 		});

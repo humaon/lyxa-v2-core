@@ -2,7 +2,7 @@ import { getDiscriminatorModelForClass, getModelForClass, ReturnModelType } from
 import { Admin } from './admin.model';
 import { AdminAccessControl } from './admin-access-control.model';
 import { ActivityLog } from './activity-log.model';
-import { AppScreenSetting } from './app-screen-setting.model';
+import { UserAppSectionSetting } from './user-app-section-setting.model';
 import { Attribute } from './attribute.model';
 import { Banner } from './banner.model';
 import { BOBFinance } from './bob-finance.model';
@@ -102,9 +102,9 @@ export * from './admin-access-control.model';
 export const AdminModel: ReturnModelType<typeof Admin> = getModelForClass(Admin);
 export * from './admin.model';
 
-export const AppScreenSettingModel: ReturnModelType<typeof AppScreenSetting> =
-	getModelForClass(AppScreenSetting);
-export * from './app-screen-setting.model';
+export const UserAppSectionSettingModel: ReturnModelType<typeof UserAppSectionSetting> =
+	getModelForClass(UserAppSectionSetting);
+export * from './user-app-section-setting.model';
 
 export const AttributeModel: ReturnModelType<typeof Attribute> = getModelForClass(Attribute);
 export * from './attribute.model';

@@ -16,10 +16,12 @@ export class ProductMarketing {
 	@prop({ ref: () => LoyaltyPointCategory })
 	public loyaltyPointCategory?: Ref<LoyaltyPointCategory>;
 
-	@prop({ type: String, enum: ValueType, default: ValueType.PERCENTAGE })
+	@prop({ type: Boolean, default: false })
+	public isBuy1Get1?: boolean;
+
+	@prop({ type: String, enum: ValueType })
 	public valueType?: ValueType;
 
-	@prop({ required: true, type: Number })
-	public value!: number;
+	@prop({ type: Number })
+	public value?: number;
 }
-

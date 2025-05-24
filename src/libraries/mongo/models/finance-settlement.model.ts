@@ -3,18 +3,21 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Order } from './order.model';
 import { Shop } from './shop.model';
 import { Rider } from './rider.model';
-import { ItemType, SettlementType } from '../../../utilities/enum';
+import { AccountType, ItemType, SettlementType } from '../../../utilities/enum';
 import { User } from './user.model';
 import { Admin } from './admin.model';
 import { Parent } from './parent.model';
 
 @modelOptions({ schemaOptions: { collection: 'financeSettlements' } })
 export class FinanceSettlement extends TimeStamps {
+	@prop({ required: true, type: String, enum: AccountType })
+	public accountType!: AccountType;
+
 	@prop({ ref: () => Order, index: true })
 	public order?: Ref<Order>;
 
 	@prop({ ref: () => Parent, index: true })
-	public parent: Ref<Parent>;
+	public parent?: Ref<Parent>;
 
 	@prop({ ref: () => Shop, index: true })
 	public shop?: Ref<Shop>;
@@ -28,15 +31,21 @@ export class FinanceSettlement extends TimeStamps {
 	@prop({ ref: () => User, index: true })
 	public user?: Ref<User>;
 
-	@prop({ type: String, enum: SettlementType })
-	public settlementType: SettlementType;
+	@prop({ required: true, type: String, enum: SettlementType })
+	public settlementType!: SettlementType;
 
 	@prop({ type: Number, default: 0 })
-	public amount: number;
+	public amount?: number;
 
 	@prop({ type: Number, default: 0 })
-	public secondaryAmount: number;
+	public secondaryAmount?: number;
+
+	@prop({ type: String })
+	public paymentIntentId?: string;
 
 	@prop({ ref: () => Admin })
-	public settleBy: Ref<Admin>;
+	public settleBy?: Ref<Admin>;
+
+	@prop({ type: String, maxlength: 250 })
+	public adminNote?: string;
 }

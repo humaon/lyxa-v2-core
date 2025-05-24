@@ -1,4 +1,4 @@
-import { index, modelOptions, mongoose, prop, Ref } from '@typegoose/typegoose';
+import { index, modelOptions, mongoose, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CoreUser } from './core-user.model';
 import { Product } from './product.model';
@@ -12,7 +12,7 @@ import { OTPFields } from './embedded/otp-fields.model';
 @index({ location: '2dsphere' })
 @modelOptions({ schemaOptions: { collection: 'users' } })
 export class User extends TimeStamps {
-	@prop({ required: true, type: mongoose.Types.ObjectId, ref: () => CoreUser })
+	@prop({ required: true, ref: () => CoreUser })
 	public coreUser!: Ref<CoreUser>;
 
 	@prop({ type: () => [String], ref: () => Product })
@@ -39,12 +39,10 @@ export class User extends TimeStamps {
 	@prop({ type: Date })
 	public repeatedOrderAt?: Date;
 
-	@prop({
-		type: Number,
-		default: 0,
-		set: (points: number) => Math.max(points, 0),
-		get: (points: number) => Math.max(points, 0),
-	})
+	@prop({ type: Number, default: 0 })
+	public walletBalance?: number;
+
+	@prop({ type: Number, default: 0 })
 	public tempRewardPoints?: number;
 
 	@prop({ type: () => [String], ref: () => Coupon })
@@ -74,9 +72,13 @@ export class User extends TimeStamps {
 	@prop({ type: String, unique: true, sparse: true })
 	public phoneNumber?: string;
 
-	@prop({ type: OTPFields })
+	@prop({ type: () => OTPFields })
 	public phoneOtpInfo?: OTPFields;
 
 	@prop({ type: Boolean, default: false })
 	public isPhoneVerified?: boolean;
+
+	public static async updateWallet(this: ReturnModelType<typeof User>, userId: string, amount: number) {
+		return this.findByIdAndUpdate(userId, { $inc: { walletBalance: amount } }, { new: true });
+	}
 }
