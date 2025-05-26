@@ -52,4 +52,7 @@ export class OrderDelivery extends TimeStamps {
 	
 	@prop({ type: String })
 	image?: string;
+
+	@prop({ type: String })
+	pin?: string;
 }
