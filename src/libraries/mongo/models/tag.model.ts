@@ -103,14 +103,14 @@ import { Query } from 'mongoose';
 	next();
 })
 export class Tag {
-	@prop({ required: true, type: String })
+	@prop({ required: true, type: String, trim: true, maxlength: 30 })
 	public name!: string;
 
-	@prop({ type: String })
-	public image?: string;
+	@prop({ required: true, type: String })
+	public image!: string;
 
 	@prop({ required: true, type: String, enum: ItemType })
-	public itemType?: ItemType;
+	public itemType!: ItemType;
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;

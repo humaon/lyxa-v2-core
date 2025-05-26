@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { mongoose } from '@typegoose/typegoose';
+import { parsePhoneNumberFromString } from 'libphonenumber-js';
 
 /**
  * Enhanced validation utilities for creating robust Zod schemas.
@@ -172,7 +173,7 @@ export class ZodValidation {
 		if (options?.maxLength) {
 			schema = schema.max(
 				options.maxLength,
-				options.maxMessage || `${field} must be at most ${options.maxLength} characters`
+				options.maxMessage || `${field} shouldn’t exceed ${options.maxLength} characters`
 			);
 		}
 
@@ -260,10 +261,21 @@ export class ZodValidation {
 	 * const phoneSchema = ZodValidation.phoneNumber("Phone number");
 	 * ```
 	 */
+
 	static phoneNumber(field: string = 'Field') {
-		return z
-			.string({ required_error: `${field} is required` })
-			.regex(/^[+]{1}(?:[0-9\-\\(\\)\\/.]\s?){6,15}[0-9]{1}$/, `${field} must be a valid phone number`);
+		return z.string({ required_error: `${field} is required` }).refine(
+			value => {
+				try {
+					const phone = parsePhoneNumberFromString(value);
+					return phone?.isValid();
+				} catch {
+					return false;
+				}
+			},
+			{
+				message: `please input a valid phone number`,
+			}
+		);
 	}
 
 	/**
@@ -495,7 +507,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 		return z.object({
 			...baseFields,
 			...additionalFields,
-		}).passthrough();
+		});
 	}
 
 	/**
@@ -510,7 +522,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 	 * ```
 	 */
 	getBaseSchema() {
-		return this.baseSchema;
+		return this.baseSchema.strict();
 	}
 
 	/**
@@ -529,7 +541,8 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 			.extend({
 				_id: ZodValidation.objectId(),
 			})
-			.partial();
+			.partial()
+			.passthrough();
 	}
 
 	/**
@@ -587,7 +600,7 @@ export class SchemaBuilder<T extends z.ZodRawShape> {
 		}
 
 		// Create a new schema with the filtered fields
-		return z.object(filteredShape).partial();
+		return z.object(filteredShape).partial().strict();
 	}
 
 	/**
