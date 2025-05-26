@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { mongoose } from '@typegoose/typegoose';
+import { parsePhoneNumberFromString } from 'libphonenumber-js';
 
 /**
  * Enhanced validation utilities for creating robust Zod schemas.
@@ -260,10 +261,21 @@ export class ZodValidation {
 	 * const phoneSchema = ZodValidation.phoneNumber("Phone number");
 	 * ```
 	 */
+
 	static phoneNumber(field: string = 'Field') {
-		return z
-			.string({ required_error: `${field} is required` })
-			.regex(/^[+]{1}(?:[0-9\-\\(\\)\\/.]\s?){6,15}[0-9]{1}$/, `${field} must be a valid phone number`);
+		return z.string({ required_error: `${field} is required` }).refine(
+			value => {
+				try {
+					const phone = parsePhoneNumberFromString(value);
+					return phone?.isValid();
+				} catch {
+					return false;
+				}
+			},
+			{
+				message: `please input a valid phone number`,
+			}
+		);
 	}
 
 	/**

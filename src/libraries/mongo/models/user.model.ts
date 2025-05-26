@@ -27,12 +27,6 @@ export class User extends TimeStamps {
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;
 
-	@prop({ type: String })
-	public socialId?: string;
-
-	@prop({ type: Number, default: 0 })
-	public tempBalance?: number;
-
 	@prop({ type: Number, default: 0 })
 	public orderCompleted?: number;
 
@@ -41,9 +35,6 @@ export class User extends TimeStamps {
 
 	@prop({ type: Number, default: 0 })
 	public walletBalance?: number;
-
-	@prop({ type: Number, default: 0 })
-	public tempRewardPoints?: number;
 
 	@prop({ type: () => [String], ref: () => Coupon })
 	public coupons?: Ref<Coupon>[];
