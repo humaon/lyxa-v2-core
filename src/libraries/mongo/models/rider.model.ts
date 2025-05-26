@@ -121,7 +121,7 @@ export class Rider extends TimeStamps {
 	@prop({ type: String, enum: ShiftType, default: ShiftType.DAY })
 	public shift?: ShiftType;
 
-	@prop({ type: String, ref: () => Zone })
+	@prop({ ref: () => Zone })
 	public zone?: Ref<Zone>;
 
 	@prop({ type: String, enum: RiderType, default: RiderType.LYXA_RIDER })
