@@ -6,6 +6,7 @@ import { Order } from './order.model';
 import { OrderFinanceStatus, OrderType, PaymentMethod } from '../../../utilities/enum';
 import { RiderProfit } from './embedded/profit.model';
 import { Rider } from './rider.model';
+import { CashSettlement } from './embedded/cash-settlement.model';
 
 @modelOptions({ schemaOptions: { collection: 'orderFinances' } })
 export class OrderFinance extends TimeStamps {
@@ -35,6 +36,9 @@ export class OrderFinance extends TimeStamps {
 
 	@prop({ type: () => RiderProfit })
 	public riderProfit?: RiderProfit;
+
+	@prop({ type: () => CashSettlement })
+	public cashSettlement?: CashSettlement;
 
 	@prop({ type: Date })
 	public processedAt?: Date;
