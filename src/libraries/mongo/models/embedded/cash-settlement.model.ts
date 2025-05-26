@@ -8,7 +8,7 @@ export class CashSettlement {
 	secondarySettlementAmount?: number;
 
 	@prop({ type: Number, default: 0 })
-	recievedAmount?: number;
+	receivedAmount?: number;
 
 	@prop({ type: Number, default: 0 })
 	secondaryReceivedAmount?: number;
