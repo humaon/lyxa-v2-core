@@ -151,8 +151,6 @@ export class ZodValidation {
 		options?: {
 			minLength?: number;
 			maxLength?: number;
-			optional?: boolean;
-			nullable?: boolean;
 			minMessage?: string;
 			maxMessage?: string;
 			requiredMessage?: string;
@@ -182,16 +180,6 @@ export class ZodValidation {
 			schema = schema.regex(options.regex.pattern, options.regex.message);
 		}
 
-		if (options?.nullable && options?.optional) {
-			return schema.nullish();
-		}
-		if (options?.nullable) {
-			return schema.nullable();
-		}
-		if (options?.optional) {
-			return schema.optional();
-		}
-
 		return schema;
 	}
 
@@ -212,8 +200,6 @@ export class ZodValidation {
 		options?: {
 			requiredMessage?: string;
 			invalidMessage?: string;
-			optional?: boolean;
-			nullable?: boolean;
 		}
 	) {
 		const schema = z
@@ -222,15 +208,6 @@ export class ZodValidation {
 			})
 			.email(options?.invalidMessage || `${field} must be a valid email address`);
 
-		if (options?.nullable && options?.optional) {
-			return schema.nullish();
-		}
-		if (options?.nullable) {
-			return schema.nullable();
-		}
-		if (options?.optional) {
-			return schema.optional();
-		}
 		return schema;
 	}
 
@@ -273,7 +250,7 @@ export class ZodValidation {
 				}
 			},
 			{
-				message: `please input a valid phone number`,
+				message: `Please input a valid phone number`,
 			}
 		);
 	}

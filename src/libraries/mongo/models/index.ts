@@ -88,7 +88,6 @@ import { TermsAndConditions } from './terms-and-conditions.model';
 import { CancellationReason } from './cancellation-reason.model';
 import { SupportReason } from './support-reason.model';
 
-
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
 
@@ -349,15 +348,19 @@ export * from './user.model';
 export const ZoneModel: ReturnModelType<typeof Zone> = getModelForClass(Zone);
 export * from './zone.model';
 
-
-export const DefaultChatModel: ReturnModelType <typeof DefaultChat> = getModelForClass(DefaultChat);
+export const DefaultChatModel: ReturnModelType<typeof DefaultChat> = getModelForClass(DefaultChat);
 export * from './default-chat.model';
 
-export const TermsAndConditionsModel: ReturnModelType<typeof TermsAndConditions> = getModelForClass(TermsAndConditions);
+export const TermsAndConditionsModel: ReturnModelType<typeof TermsAndConditions> =
+	getModelForClass(TermsAndConditions);
 export * from './terms-and-conditions.model';
 
-export const SupportReasonModel: ReturnModelType<typeof SupportReason> = getModelForClass(SupportReason)
+export const SupportReasonModel: ReturnModelType<typeof SupportReason> = getModelForClass(SupportReason);
 export * from './support-reason.model';
 
-export const CancellationReasonModel: ReturnModelType<typeof CancellationReason> = getModelForClass(CancellationReason);
+export const CancellationReasonModel: ReturnModelType<typeof CancellationReason> =
+	getModelForClass(CancellationReason);
 export * from './cancellation-reason.model';
+
+export * from './embedded/trip-leg.mode';
+export * from './embedded/rider-assignment-model';
