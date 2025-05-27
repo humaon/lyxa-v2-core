@@ -55,5 +55,5 @@ export class RegularOrder extends Order {
 	public refundInformation?: OrderRefund;
 
 	@prop({ required: true, type: RegularOrderFinance })
-	public orderFinance: RegularOrderFinance;
+	public finance: RegularOrderFinance;
 }
