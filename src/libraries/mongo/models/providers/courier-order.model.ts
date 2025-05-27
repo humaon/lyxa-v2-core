@@ -3,6 +3,7 @@ import { Order } from '../order.model';
 import { CourierOrderStatus, CourierServiceType, OrderType } from '../../../../utilities/enum';
 import { CourierAddress } from '../shared/address.model';
 import { CourierOrderStatusTimeline } from '../embedded/status-timeline.model';
+import { CourierOrderFinance } from '../embedded/courier-order-finance.model';
 
 class CourierItem {
 	@prop({ required: true })
@@ -47,4 +48,7 @@ export class CourierOrder extends Order {
 
 	@prop({ type: () => [CourierItem], default: [] })
 	public items?: CourierItem[];
+
+	@prop({ required: true, type: CourierOrderFinance })
+	public orderFinance: CourierOrderFinance;
 }
