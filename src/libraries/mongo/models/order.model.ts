@@ -30,6 +30,9 @@ export class Order extends TimeStamps {
 
 	@prop({ ref: () => Rider, index: true })
 	public rider?: Ref<Rider>;
+
+	@prop({ type: Number })
+	public deliveredTimeInMinutes: number;
 	
 	@prop({ type: String })
 	public instruction?: string;

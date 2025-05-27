@@ -3,8 +3,12 @@ import { OrderFinance } from './order-finance.model';
 import { RegularOrderProfit } from '../embedded/profit.model';
 import { Vat } from '../embedded/vat.model';
 import { CouponDetails, LoyaltyPoint, MarketingCut } from '../embedded/marketing-cut.model';
+import { RegularOrderPricing } from './order-pricing.model';
 
 export class RegularOrderFinance extends OrderFinance {
+	@prop({ type: () => RegularOrderPricing })
+	public pricing?: RegularOrderPricing;
+	
 	@prop({ type: () => RegularOrderProfit })
 	public companyProfit?: RegularOrderProfit;
 
