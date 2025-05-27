@@ -1,10 +1,11 @@
 import { prop } from '@typegoose/typegoose';
-import { OrderFinance } from '../order-finance.model';
-import { OrderType } from '../../../../utilities/enum';
+import { OrderFinance } from './order-finance.model';
 import { CourierOrderProfit } from '../embedded/profit.model';
+import { OrderPricing } from './order-pricing.model';
 
 export class CourierOrderFinance extends OrderFinance {
-	public orderType = OrderType.COURIER as const;
+	@prop({ type: () => OrderPricing })
+	public pricing?: OrderPricing;
 
 	@prop({ type: () => CourierOrderProfit })
 	public companyProfit?: CourierOrderProfit;

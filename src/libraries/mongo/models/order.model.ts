@@ -3,6 +3,7 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { OrderType } from '../../../utilities/enum';
 import { OrderCancel } from './embedded/order-cancel.model';
 import { User } from './user.model';
+import { Rider } from './rider.model';
 
 @modelOptions({
 	schemaOptions: {
@@ -16,7 +17,6 @@ import { User } from './user.model';
 @index({ createdAt: -1 })
 @index({ orderStatus: 1, createdAt: -1 })
 @index({ user: 1, createdAt: -1 })
-@index({ shop: 1, orderStatus: 1 })
 @index({ rider: 1, orderStatus: 1 })
 export class Order extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
@@ -28,6 +28,12 @@ export class Order extends TimeStamps {
 	@prop({ required: true, ref: () => User })
 	public user: Ref<User>;
 
+	@prop({ ref: () => Rider, index: true })
+	public rider?: Ref<Rider>;
+
+	@prop({ type: Number })
+	public deliveredTimeInMinutes: number;
+	
 	@prop({ type: String })
 	public instruction?: string;
 

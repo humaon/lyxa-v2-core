@@ -1,27 +1,14 @@
-import { prop, Ref } from '@typegoose/typegoose';
-import { OrderFinance } from '../order-finance.model';
-import { ItemType, OrderType } from '../../../../utilities/enum';
+import { prop } from '@typegoose/typegoose';
+import { OrderFinance } from './order-finance.model';
 import { RegularOrderProfit } from '../embedded/profit.model';
 import { Vat } from '../embedded/vat.model';
 import { CouponDetails, LoyaltyPoint, MarketingCut } from '../embedded/marketing-cut.model';
-import { Parent } from '../parent.model';
-import { Shop } from '../shop.model';
+import { RegularOrderPricing } from './order-pricing.model';
 
 export class RegularOrderFinance extends OrderFinance {
-	public orderType = OrderType.REGULAR as const;
-
-	@prop({ required: true, ref: () => Parent, index: true })
-	public parent!: Ref<Parent>;
-
-	@prop({ required: true, ref: () => Shop, index: true })
-	public shop!: Ref<Shop>;
-
-	@prop({ required: true, type: String, enum: ItemType, index: true })
-	public itemType!: ItemType;
-
-	@prop({ type: Boolean, default: false })
-	public isShopDelivery?: boolean;
-
+	@prop({ type: () => RegularOrderPricing })
+	public pricing?: RegularOrderPricing;
+	
 	@prop({ type: () => RegularOrderProfit })
 	public companyProfit?: RegularOrderProfit;
 

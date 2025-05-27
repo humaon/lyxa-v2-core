@@ -82,9 +82,6 @@ import { Order } from './order.model';
 import { RegularOrder } from './providers/regular-order.model';
 import { CourierOrder } from './providers/courier-order.model';
 import { OrderDelivery } from './order-delivery.model';
-import { OrderFinance } from './order-finance.model';
-import { RegularOrderFinance } from './providers/regular-order-finance.model';
-import { CourierOrderFinance } from './providers/courier-order-finance.model';
 import { FinanceSettlement } from './finance-settlement.model';
 import { DefaultChat } from './default-chat.model';
 import { TermsAndConditions } from './terms-and-conditions.model';
@@ -276,15 +273,6 @@ export * from './providers/courier-order.model';
 
 export const OrderDeliveryModel: ReturnModelType<typeof OrderDelivery> = getModelForClass(OrderDelivery);
 export * from './order-delivery.model';
-
-export const OrderFinanceModel: ReturnModelType<typeof OrderFinance> = getModelForClass(OrderFinance);
-export const RegularOrderFinanceModel: ReturnModelType<typeof RegularOrderFinance> =
-	getDiscriminatorModelForClass(OrderFinanceModel, RegularOrderFinance, OrderType.REGULAR);
-export const CourierOrderFinanceModel: ReturnModelType<typeof CourierOrderFinance> =
-	getDiscriminatorModelForClass(OrderFinanceModel, CourierOrderFinance, OrderType.COURIER);
-export * from './order-finance.model';
-export * from './providers/regular-order-finance.model';
-export * from './providers/courier-order-finance.model';
 
 export const ParentModel: ReturnModelType<typeof Parent> = getModelForClass(Parent);
 export * from './parent.model';
