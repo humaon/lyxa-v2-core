@@ -105,7 +105,7 @@ export class Shop extends TimeStamps {
 	public zone!: Ref<Zone>;
 
 	@prop({ type: String })
-	public logo?: string;
+	public logo?: string; 
 
 	@prop({ type: String })
 	public banner?: string;
