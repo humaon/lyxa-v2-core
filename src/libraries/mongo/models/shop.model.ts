@@ -10,6 +10,7 @@ import { Tag } from './tag.model';
 import { Zone } from './zone.model';
 import { DeliveryInfo } from './embedded/delivery-info.model';
 import { ShopModel } from '.';
+import slugify from 'slugify';
 
 @modelOptions({
 	schemaOptions: { collection: 'shops' },
@@ -43,11 +44,35 @@ import { ShopModel } from '.';
 			return next(error as Error);
 		}
 	}
+	try {
+		if (this.isNew) {
+			const baseSlug = slugify(this.name, { lower: true, strict: true });
+			let slug = baseSlug;
+			let count = 0;
+			while (await ShopModel.exists({ slug })) {
+				count++;
+				slug = `${baseSlug}-${count}`;
+			}
+			this.slug = slug;
+		}
+		next();
+	} catch (error) {
+		next(error as Error);
+	}
 	next();
 })
 export class Shop extends TimeStamps {
-	@prop({ required: true, unique: true, type: String })
-	public slug!: string;
+	@prop({ required: true, type: String })
+	public name!: string;
+
+	@prop({ required: true, type: String })
+	public ownerName!: string;
+
+	@prop({ required: true, type: String })
+	public email!: string;
+
+	@prop({ unique: true, type: String })
+	public slug?: string;
 
 	@prop({ required: true, ref: () => Parent })
 	public parent: Ref<Parent>;
@@ -55,17 +80,14 @@ export class Shop extends TimeStamps {
 	@prop({ required: true, type: String, enum: ItemType })
 	public itemType!: ItemType;
 
-	@prop({ required: true, type: String })
-	public name!: string;
+	@prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
+	public status!: Status;
 
 	@prop({ required: true, ref: () => Brand })
 	public brand: Ref<Brand>;
 
-	@prop({ required: true, type: String })
-	public ownerName!: string;
-
-	@prop({ required: true, type: String })
-	public email!: string;
+	@prop({ type: Number, default: 1, min: 1, max: 4 })
+	public priceRange?: number;
 
 	@prop({ required: true, type: String })
 	public phoneNumber!: string;
@@ -91,15 +113,6 @@ export class Shop extends TimeStamps {
 	@prop({ type: ShopDocument })
 	public document?: ShopDocument;
 
-	@prop({ required: true, type: Boolean })
-	public isBeirutAuthentic!: boolean;
-
-	@prop({ required: true, type: Boolean })
-	public isVisibleToUser!: boolean;
-
-	@prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
-	public status!: Status;
-
 	@prop({
 		type: String,
 		enum: ShopOnlineStatus,
@@ -107,24 +120,20 @@ export class Shop extends TimeStamps {
 	})
 	public onlineStatus?: ShopOnlineStatus;
 
-	// Setting
-	@prop({ type: Boolean, default: false })
-	public allowSpecialInstructions?: boolean;
-
-	@prop({ type: Boolean, default: false })
-	public isRiderNoteVisible?: boolean;
-
-	@prop({ type: String })
-	public riderNote?: string;
-
-	@prop({ type: Number, default: 1, min: 1, max: 4 })
-	public priceRange?: number;
+	@prop({ type: WorkHourSetting })
+	public workHourSetting?: WorkHourSetting;
 
 	@prop({ type: () => [String], default: [] })
 	public dietaries?: string[];
 
 	@prop({ ref: () => Tag, default: [] })
 	public tags?: Ref<Tag>[];
+
+	@prop({ required: true, type: Boolean })
+	public isBeirutAuthentic!: boolean;
+
+	@prop({ required: true, type: Boolean })
+	public isVisibleToUser!: boolean;
 
 	@prop({ type: Boolean, default: false })
 	public isShopDelivery?: boolean;
@@ -138,17 +147,30 @@ export class Shop extends TimeStamps {
 	@prop({ type: Number, default: Infinity })
 	public orderCapacity?: number;
 
+	@prop({ type: () => [StartEndTime], default: [] })
+	public shopActiveTimingsOfCurrentDate?: StartEndTime[];
+
+	@prop({ type: DeliveryInfo })
+	public deliveryInfo?: DeliveryInfo;
+
+	@prop({ type: Number })
+	public sortingOrder?: number;
+
+	// Setting
+	@prop({ type: Boolean, default: false })
+	public allowSpecialInstructions?: boolean;
+
+	@prop({ type: Boolean, default: false })
+	public isRiderNoteVisible?: boolean;
+
+	@prop({ type: String })
+	public riderNote?: string;
+
 	@prop({ type: Number, default: 10 })
 	public defaultPreparationTime?: number;
 
 	@prop({ type: Number, default: null })
 	exchangeRate?: number;
-
-	@prop({ type: WorkHourSetting })
-	public workHourSetting?: WorkHourSetting;
-
-	@prop({ type: () => [StartEndTime], default: [] })
-	public shopActiveTimingsOfCurrentDate?: StartEndTime[];
 
 	@prop({ required: false, type: () => Boolean })
 	public isFavouriteCategoryVisible?: boolean;
@@ -161,10 +183,4 @@ export class Shop extends TimeStamps {
 
 	@prop({ required: false, type: () => String })
 	public bestSellerCategoryTitle?: string;
-
-	@prop({ type: DeliveryInfo })
-	public deliveryInfo?: DeliveryInfo;
-
-	@prop({ type: Number })
-	public sortingOrder?: number;
 }
