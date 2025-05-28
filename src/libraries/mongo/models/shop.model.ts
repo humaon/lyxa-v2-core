@@ -1,6 +1,6 @@
 import { modelOptions, prop, Ref, Severity, Index, pre } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
+import { ItemType, ShopOnlineStatus, Status, UserAppSectionItemType } from '../../../utilities/enum';
 import { Brand } from './brand.model';
 import { ShopDocument } from './embedded/shop-document.model';
 import { Parent } from './parent.model';
@@ -78,7 +78,7 @@ export class Shop extends TimeStamps {
 	public parent: Ref<Parent>;
 
 	@prop({ required: true, type: String, enum: ItemType })
-	public itemType!: ItemType;
+	public itemType!: UserAppSectionItemType;
 
 	@prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
 	public status!: Status;
