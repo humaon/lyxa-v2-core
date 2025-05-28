@@ -18,6 +18,7 @@ import { Rider } from './rider.model';
 @index({ orderStatus: 1, createdAt: -1 })
 @index({ user: 1, createdAt: -1 })
 @index({ rider: 1, orderStatus: 1 })
+@index({ 'deliveryAddress.location': '2dsphere' })
 export class Order extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public orderId: string;
@@ -33,7 +34,7 @@ export class Order extends TimeStamps {
 
 	@prop({ type: Number })
 	public deliveredTimeInMinutes: number;
-	
+
 	@prop({ type: String })
 	public instruction?: string;
 

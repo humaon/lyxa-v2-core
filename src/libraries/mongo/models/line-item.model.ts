@@ -9,6 +9,7 @@ import { User } from './user.model';
 import { Shop } from './shop.model';
 import { Parent } from './parent.model';
 import { Category } from './category.model';
+import { Marketing } from './marketing.model';
 
 /**
  * LineItem model - Represents individual items in a cart
@@ -47,6 +48,9 @@ export class LineItem extends TimeStamps {
 
 	@prop({ required: true, ref: () => Product })
 	public product!: Ref<Product>;
+
+	@prop({ ref: () => Marketing, default: [] })
+	public marketings?: Ref<Marketing>;
 
 	@prop({ min: 1, default: 1 })
 	public quantity?: number;
