@@ -9,6 +9,7 @@ import {
 	refreshTokens,
 	handleTokenRenewal,
 } from '../../auth';
+import { UserModel } from '../../mongo/models';
 
 interface AuthOptions {
 	entityTypes: AuthEntityType[];
@@ -47,6 +48,12 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 
 		let entity = await verifyAccessToken(entityTypes, accessToken);
 
+		if (entity?.type == 'USER') {
+			const user = await UserModel.findOne({ _id: entity.id });
+			if (!user) {
+				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'User not found' });
+			}
+		}
 		if (entity) {
 			ctx.entity = entity;
 			ctx.tokenType = TokenType.ACCESS;
