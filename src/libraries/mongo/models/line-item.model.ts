@@ -3,9 +3,12 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Cart } from './cart.model';
 import { Product } from './product.model';
 import { PriceBreakdown } from './embedded/price-breakdown.model';
-import { PriceOption } from '../../../utilities/enum';
+import { ItemType, PriceOption } from '../../../utilities/enum';
 import { LineItemAttribute } from './embedded/line-item-attribute.model';
 import { User } from './user.model';
+import { Shop } from './shop.model';
+import { Parent } from './parent.model';
+import { Category } from './category.model';
 
 /**
  * LineItem model - Represents individual items in a cart
@@ -29,6 +32,18 @@ export class LineItem extends TimeStamps {
 
 	@prop({ required: true, ref: () => User })
 	public user!: Ref<User>;
+
+	@prop({ required: true, ref: () => Shop })
+	public shop!: Ref<Shop>;
+
+	@prop({ required: true, ref: () => Parent })
+	public parent: Ref<Parent>;
+
+	@prop({ required: true, type: String, enum: ItemType })
+	public itemType!: ItemType;
+
+	@prop({ required: true, ref: () => Category })
+	public category!: Ref<Category>;
 
 	@prop({ required: true, ref: () => Product })
 	public product!: Ref<Product>;
