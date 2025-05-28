@@ -1,6 +1,6 @@
 import { Index, modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { ItemType, Status } from '../../../utilities/enum';
+import { ItemType, Status, UserAppSectionItemType } from '../../../utilities/enum';
 import { Shop } from './shop.model';
 import { Tag } from './tag.model';
 import { ListContainerModel } from '.';
@@ -54,8 +54,8 @@ export class ListContainer extends TimeStamps {
 	@prop({ ref: () => Shop, default: [] })
 	public shops?: Ref<Shop>[];
 
-	@prop({ type: String, enum: ItemType })
-	public itemType?: ItemType;
+	@prop({ type: String, enum: UserAppSectionItemType })
+	public itemType?: UserAppSectionItemType;
 
 	@prop({ enum: Status, default: Status.ACTIVE })
 	public status?: Status;
