@@ -9,4 +9,7 @@ export class Currency {
 
 	@prop({ type: String })
 	public code?: string;
+
+	@prop({ type: Number, default: 0.01 })
+	public roundTo?: number;
 }
