@@ -1,4 +1,4 @@
-import { modelOptions, prop, Ref } from '@typegoose/typegoose';
+import { Index, modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { MarketingStatus, MarketingType } from '../../../utilities/enum';
 import { Duration } from './shared/duration.model';
@@ -13,6 +13,7 @@ import { Shop } from './shop.model';
 		id: false,
 	},
 })
+@Index({ shop: 1, status: 1, duration: 1, deletedAt: 1 })
 export class Marketing extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
