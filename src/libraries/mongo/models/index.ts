@@ -1,3 +1,5 @@
+import { RiderPayout } from './providers/rider-payout.model';
+import { ShopPayout } from './providers/shop-payout.model';
 import { getDiscriminatorModelForClass, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
 import { Admin } from './admin.model';
 import { AdminAccessControl } from './admin-access-control.model';
@@ -49,6 +51,7 @@ import {
 	CouponType,
 	MarketingType,
 	OrderType,
+	PayoutType,
 } from '../../../utilities/enum';
 import { CustomCoupon } from './providers/custom-coupon.model';
 import { DiscountMarketing } from './providers/discount-marketing.model';
@@ -87,6 +90,7 @@ import { DefaultChat } from './default-chat.model';
 import { TermsAndConditions } from './terms-and-conditions.model';
 import { CancellationReason } from './cancellation-reason.model';
 import { SupportReason } from './support-reason.model';
+import { Payout } from './payout.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -276,6 +280,21 @@ export * from './order-delivery.model';
 
 export const ParentModel: ReturnModelType<typeof Parent> = getModelForClass(Parent);
 export * from './parent.model';
+
+export const PayoutModel: ReturnModelType<typeof Payout> = getModelForClass(Payout);
+export const ShopPayoutModel: ReturnModelType<typeof ShopPayout> = getDiscriminatorModelForClass(
+	PayoutModel,
+	ShopPayout,
+	PayoutType.SHOP
+);
+export const RiderPayoutModel: ReturnModelType<typeof RiderPayout> = getDiscriminatorModelForClass(
+	PayoutModel,
+	RiderPayout,
+	PayoutType.RIDER
+);
+export * from './payout.model';
+export * from './providers/shop-payout.model';
+export * from './providers/rider-payout.model';
 
 export const ProductMarketingModel: ReturnModelType<typeof ProductMarketing> =
 	getModelForClass(ProductMarketing);
