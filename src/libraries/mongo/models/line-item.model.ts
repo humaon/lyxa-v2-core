@@ -51,7 +51,7 @@ export class LineItem extends TimeStamps {
 	public product!: Ref<Product>;
 
 	@prop({ ref: () => Marketing, default: [] })
-	public marketings?: Ref<Marketing>;
+	public marketings?: Ref<Marketing>[];
 
 	@prop({ min: 1, default: 1 })
 	public quantity?: number;
