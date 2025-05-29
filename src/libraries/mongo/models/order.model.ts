@@ -34,6 +34,7 @@ import { Rider } from './rider.model';
 	'statusTimeline.timestamp': 1,
 	deletedAt: 1,
 })
+@Index({ parent: 1, orderType: 1, status: 1, 'finance.processedAt': 1, deletedAt: 1 })
 export class Order extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public orderId: string;
