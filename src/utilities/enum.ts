@@ -547,3 +547,10 @@ export enum PayoutStatus {
 	UNPAID = 'unpaid',
 	REVOKED = 'revoked',
 }
+
+export enum LogUser {
+	ALL = 'all',
+	USER = 'user',
+	SHOP = 'shop',
+	RIDER = 'rider'
+}
