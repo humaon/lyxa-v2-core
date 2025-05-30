@@ -1,6 +1,7 @@
 import { Schema, Query, Model } from 'mongoose';
 import { getModelForClass, ReturnModelType, mongoose } from '@typegoose/typegoose';
 import { AnyParamConstructor } from '@typegoose/typegoose/lib/types';
+import { GetByIdInputDTO } from '../../../utilities/validation';
 
 /**
  * Interface for models with soft delete capabilities
@@ -181,6 +182,22 @@ export class SoftDelete {
 
 		schema.statics.findDeleted = function (filter = {}) {
 			return this.find({ ...filter, deletedAt: { $ne: null } });
+		};
+
+		schema.statics.findRecordById = async function (data: GetByIdInputDTO) {
+			const { _id, select, populate } = data;
+
+			let result = this.findById(_id);
+
+			if (select) {
+				result = result.select(select) as any;
+			}
+
+			if (populate) {
+				result = result.populate(populate);
+			}
+
+			return await result.exec();
 		};
 	}
 }

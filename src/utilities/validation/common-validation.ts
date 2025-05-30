@@ -271,3 +271,13 @@ export type DeleteDTO = DTO<typeof DeleteSchema>;
  * Schema validation for Id
  */
 export const IdSchema = ZodValidation.objectId();
+
+/**
+ * Schema validation get by id
+ */
+export const GetByIdInputSchema = z.object({
+	_id: ZodValidation.objectId('_id'),
+	select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
+	populate: z.union([populateSchema, z.array(populateSchema)]).optional(),
+});
+export type GetByIdInputDTO = DTO<typeof GetByIdInputSchema>;
