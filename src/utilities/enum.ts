@@ -493,9 +493,7 @@ export enum SettlementType {
 	SETTLE_FEATURED_AMOUNT = 'settle_featured_amount',
 	SETTLE_SUBSCRIPTION_AMOUNT = 'settle_subscription_amount',
 	SETTLE_PAYOUT = 'settle_payout',
-	ORDER_REFUND_BY_SHOP = 'order_refund_by_shop',
-	ORDER_REFUND_BY_COMPANY = 'order_refund_by_company',
-	ORDER_REFUND_TO_USER = 'order_refund_to_user',
+	ORDER_REFUND = 'order_refund',
 	TOP_UP = 'top_up',
 }
 
