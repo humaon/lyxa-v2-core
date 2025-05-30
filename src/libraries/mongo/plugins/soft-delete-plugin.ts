@@ -17,6 +17,7 @@ export interface SoftDeleteModel<T> extends Model<T> {
 	restoreMany(filter?: object): Promise<any>;
 	findWithDeleted(filter?: object): any;
 	findDeleted(filter?: object): any;
+	findRecordById(data: GetByIdInputDTO): Promise<any>;
 }
 
 /**
