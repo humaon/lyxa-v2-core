@@ -4,8 +4,8 @@ import { CourierOrderProfit } from '../embedded/profit.model';
 import { OrderPricing } from './order-pricing.model';
 
 export class CourierOrderFinance extends OrderFinance {
-	@prop({ type: () => OrderPricing })
-	public pricing?: OrderPricing;
+	@prop({ required: true, type: () => OrderPricing })
+	public pricing: OrderPricing;
 
 	@prop({ type: () => CourierOrderProfit })
 	public companyProfit?: CourierOrderProfit;
