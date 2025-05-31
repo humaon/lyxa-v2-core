@@ -1,6 +1,6 @@
 import { Index, modelOptions, pre, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { ItemType, Status } from '../../../utilities/enum';
+import { ItemType, Status, UserAppSectionItemType } from '../../../utilities/enum';
 import { FilterContainerModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'filterContainers' } })
@@ -41,7 +41,7 @@ export class FilterContainer extends TimeStamps {
 	public deals!: string[]; // e.g., "5", "10", "20", "30", "double_menu"
 
 	@prop({ type: String, enum: ItemType })
-	public itemType?: ItemType;
+	public itemType?: UserAppSectionItemType;
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;

@@ -1,9 +1,9 @@
 import { Zone } from '../zone.model';
-import {GeoLocation} from "./geo-location.model";
-import {index, prop, Ref} from '@typegoose/typegoose';
+import { GeoLocation } from './geo-location.model';
+import { index, prop, Ref } from '@typegoose/typegoose';
 
 @index({ location: '2dsphere' })
-export class Address {
+export class BaseAddress {
 	@prop({ required: true, type: String })
 	public address!: string;
 
@@ -27,12 +27,14 @@ export class Address {
 
 	@prop({ required: true, type: Number })
 	public longitude!: number;
+}
 
+export class Address extends BaseAddress {
 	@prop({ ref: () => Zone })
 	public zone?: Ref<Zone>;
 }
 
-export class UserAddress extends Address {
+export class UserAddress extends BaseAddress {
 	@prop({ required: true, type: String })
 	public addressLabel!: string;
 

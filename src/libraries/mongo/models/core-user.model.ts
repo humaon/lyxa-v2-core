@@ -1,4 +1,4 @@
-import { modelOptions, prop, ReturnModelType } from '@typegoose/typegoose';
+import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Status } from '../../../utilities/enum';
 
@@ -36,12 +36,4 @@ export class CoreUser extends TimeStamps {
 
 	@prop({ type: Number, default: 0 })
 	public RewardPoints?: number;
-
-	public static async updateRewardPoints(
-		this: ReturnModelType<typeof CoreUser>,
-		userId: string,
-		amount: number
-	) {
-		return this.findByIdAndUpdate(userId, { $inc: { RewardPoints: amount } }, { new: true });
-	}
 }

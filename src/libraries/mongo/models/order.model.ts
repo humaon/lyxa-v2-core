@@ -1,4 +1,4 @@
-import { prop, Ref, modelOptions, index, Severity } from '@typegoose/typegoose';
+import { prop, Ref, modelOptions, Severity, Index } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { OrderType } from '../../../utilities/enum';
 import { OrderCancel } from './embedded/order-cancel.model';
@@ -14,10 +14,27 @@ import { Rider } from './rider.model';
 	},
 	options: { allowMixed: Severity.ALLOW },
 })
-@index({ createdAt: -1 })
-@index({ orderStatus: 1, createdAt: -1 })
-@index({ user: 1, createdAt: -1 })
-@index({ rider: 1, orderStatus: 1 })
+@Index({ 'deliveryAddress.location': '2dsphere' })
+@Index({
+	shop: 1,
+	orderType: 1,
+	status: 1,
+	'statusTimeline.status': 1,
+	'statusTimeline.timestamp': 1,
+	deletedAt: 1,
+})
+@Index({ shop: 1, orderType: 1, status: 1, 'finance.processedAt': 1, deletedAt: 1 })
+@Index({ shop: 1, orderType: 1, status: 1, 'deliveryAddress.location': 1, deletedAt: 1 })
+@Index({ shop: 1, orderType: 1, status: 1, deletedAt: 1 })
+@Index({
+	parent: 1,
+	orderType: 1,
+	status: 1,
+	'statusTimeline.status': 1,
+	'statusTimeline.timestamp': 1,
+	deletedAt: 1,
+})
+@Index({ parent: 1, orderType: 1, status: 1, 'finance.processedAt': 1, deletedAt: 1 })
 export class Order extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public orderId: string;
@@ -33,7 +50,7 @@ export class Order extends TimeStamps {
 
 	@prop({ type: Number })
 	public deliveredTimeInMinutes: number;
-	
+
 	@prop({ type: String })
 	public instruction?: string;
 

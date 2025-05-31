@@ -2,13 +2,13 @@ import { prop } from '@typegoose/typegoose';
 
 export class OrderPricing {
 	@prop({ type: Number, default: 0 })
-	subtotal?: number;
+	subtotal: number;
 
 	@prop({ type: Number, default: 0 })
 	secondarySubtotal?: number;
 
 	@prop({ type: Number, default: 0 })
-	deliveryFee?: number;
+	deliveryFee: number;
 
 	@prop({ type: Number, default: 0 })
 	secondaryDeliveryFee?: number;
@@ -20,7 +20,7 @@ export class OrderPricing {
 	secondaryRiderTips?: number;
 
 	@prop({ type: Number, default: 0 })
-	total?: number;
+	total: number;
 
 	@prop({ type: Number, default: 0 })
 	secondaryTotal?: number;

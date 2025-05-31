@@ -1,6 +1,6 @@
 {
 	"name": "@lyxa.ai/core",
-	"version": "1.0.69",
+	"version": "1.0.78",
 	"description": "The Core system of the Lyxa services.",
 	"author": "elie <42282499+Internalizable@users.noreply.github.com>",
 	"license": "MIT",
@@ -26,6 +26,7 @@
 		"@types/twilio": "^3.19.3",
 		"amqplib": "^0.10.5",
 		"bcryptjs": "^3.0.2",
+		"dayjs": "^1.11.13",
 		"firebase": "^11.1.0",
 		"firebase-admin": "^13.0.1",
 		"ioredis": "^5.4.1",

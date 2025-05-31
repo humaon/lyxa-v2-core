@@ -1,6 +1,6 @@
 import { modelOptions, prop, Ref, Severity, Index, pre } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
+import { ItemType, ShopOnlineStatus, Status, UserAppSectionItemType } from '../../../utilities/enum';
 import { Brand } from './brand.model';
 import { ShopDocument } from './embedded/shop-document.model';
 import { Parent } from './parent.model';
@@ -17,7 +17,7 @@ import slugify from 'slugify';
 	options: { allowMixed: Severity.ALLOW },
 })
 @Index({ name: 1, itemType: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
-@Index({ itemType: 1, deletedAt: 1 })
+@Index({ parent: 1, status: 1, isVisibleToUser: 1, deletedAt: 1 })
 @pre<Shop>('save', async function (next) {
 	// Only set sortingOrder if it's a new document or sortingOrder is not set
 	if (this.isNew || typeof this.sortingOrder === 'undefined') {
@@ -78,7 +78,7 @@ export class Shop extends TimeStamps {
 	public parent: Ref<Parent>;
 
 	@prop({ required: true, type: String, enum: ItemType })
-	public itemType!: ItemType;
+	public itemType!: UserAppSectionItemType;
 
 	@prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
 	public status!: Status;
@@ -105,7 +105,7 @@ export class Shop extends TimeStamps {
 	public zone!: Ref<Zone>;
 
 	@prop({ type: String })
-	public logo?: string; 
+	public logo?: string;
 
 	@prop({ type: String })
 	public banner?: string;
