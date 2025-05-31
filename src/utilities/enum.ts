@@ -437,6 +437,11 @@ export enum CourierOrderStatus {
 	CANCELLED = 'cancelled',
 }
 
+export enum CourierOrderPaymentFrom {
+	SENDER = 'sender',
+	RECEIVER = 'receiver'
+}
+
 export enum DeliveryStatus {
 	PENDING = 'pending',
 	ACCEPTED_BY_RIDER = 'accepted_by_rider',
