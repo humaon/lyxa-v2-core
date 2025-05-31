@@ -36,7 +36,7 @@ export class User extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public walletBalance?: number;
 
-	@prop({ type: () => [String], ref: () => Coupon })
+	@prop({ ref: () => Coupon })
 	public coupons?: Ref<Coupon>[];
 
 	@prop({ type: String })
