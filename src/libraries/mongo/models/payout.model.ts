@@ -1,44 +1,37 @@
 import { Index, modelOptions, pre, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { PayoutStatus, PayoutType } from '../../../utilities/enum';
+import { CounterType, PayoutStatus, PayoutType } from '../../../utilities/enum';
 import { Duration } from './shared/duration.model';
 import dayjs from 'dayjs';
-import { PayoutModel } from '.';
+import { CounterModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'payouts', discriminatorKey: 'payoutType' } })
+@Index({ createdAt: -1, invoiceNumber: -1, deletedAt: 1 })
+@Index({ shop: 1, deletedAt: 1 })
+@Index({ rider: 1, deletedAt: 1 })
+@Index({ payoutType: 1, deletedAt: 1 })
+@Index({ invoiceNumber: 1 }, { unique: true })
 @pre<Payout>('save', async function (next) {
 	if (this.invoiceNumber) return next(); // Skip if already has invoice number
 
 	const now = dayjs();
 	const year = now.format('YY'); // last two digits
 	const month = now.format('MM');
+	const key = `${month}${year}`;
 
-	const startOfYear = now.startOf('year').toDate();
-	const endOfYear = now.endOf('year').toDate();
+	const counter = await CounterModel.findOneAndUpdate(
+		{ counterType: CounterType.PAYOUT },
+		{ $inc: { value: 1 } },
+		{ new: true, upsert: true }
+	);
 
-	// Find last invoice in current year
-	const lastPayout = await PayoutModel.findOne({
-		createdAt: { $gte: startOfYear, $lte: endOfYear },
-		invoiceNumber: { $regex: `^${month}${year}` },
-	})
-		.sort({ invoiceNumber: -1 })
-		.select('invoiceNumber')
-		.lean();
-
-	let sequence = 1;
-	if (lastPayout && lastPayout.invoiceNumber) {
-		const lastSeq = parseInt(lastPayout.invoiceNumber.slice(4), 10);
-		sequence = lastSeq + 1;
-	}
-
-	const invoiceNumber = `${month}${year}${sequence.toString().padStart(4, '0')}`;
-	this.invoiceNumber = invoiceNumber;
+	const sequence = counter.value;
+	this.invoiceNumber = `${key}${sequence.toString().padStart(4, '0')}`;
 
 	next();
 })
-@Index({ createdAt: 1, invoiceNumber: -1, deletedAt: 1 })
 export class Payout extends TimeStamps {
-	@prop({ type: String, index: true, unique: true })
+	@prop({ type: String })
 	public invoiceNumber!: string;
 
 	@prop({ type: String, enum: PayoutType, default: PayoutType.SHOP })
