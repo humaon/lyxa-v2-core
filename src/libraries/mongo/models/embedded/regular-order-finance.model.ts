@@ -6,8 +6,8 @@ import { CouponDetails, LoyaltyPoint, MarketingCut } from '../embedded/marketing
 import { RegularOrderPricing } from './order-pricing.model';
 
 export class RegularOrderFinance extends OrderFinance {
-	@prop({ type: () => RegularOrderPricing })
-	public pricing?: RegularOrderPricing;
+	@prop({ required: true, type: () => RegularOrderPricing })
+	public pricing: RegularOrderPricing;
 	
 	@prop({ type: () => RegularOrderProfit })
 	public companyProfit?: RegularOrderProfit;

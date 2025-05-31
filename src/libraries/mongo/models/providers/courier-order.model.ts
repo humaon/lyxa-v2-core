@@ -37,6 +37,9 @@ export class CourierOrder extends Order {
 	@prop({ type: () => [CourierOrderStatusTimeline], default: [] })
 	public statusTimeline: CourierOrderStatusTimeline[];
 
+	@prop({ type: String })
+	public description: string;
+
 	@prop({ required: true, type: String, enum: CourierServiceType })
 	public courierType!: CourierServiceType;
 

@@ -40,6 +40,18 @@ export class FinanceSettlement extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public secondaryAmount?: number;
 
+	@prop({ type: Number, default: 0 })
+	public amountFromItems?: number;
+
+	@prop({ type: Number, default: 0 })
+	public secondaryAmountFromItems?: number;
+
+	@prop({ type: Number, default: 0 })
+	public amountFromDelivery?: number;
+
+	@prop({ type: Number, default: 0 })
+	public secondaryAmountFromDelivery?: number;
+
 	@prop({ type: String })
 	public paymentIntentId?: string;
 
