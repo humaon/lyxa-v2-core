@@ -1,7 +1,10 @@
 import { Service, Inject, Container } from 'typedi';
-import { RedisService } from '../../redis'; // Adjust the path to your RedisService
-import { SettingModel } from '../../mongo/models'; // Adjust this import to your Setting model
+import { RedisService } from '../../redis';
+import { SettingModel } from '../../mongo/models';
 
+const redisURL =
+	'redis://default:8RCVCiwXRMo6isHgJanL1pE86cRt29YP@redis-12296.fcrce173.eu-west-1-1.ec2.redns.redis-cloud.com:12296';
+Container.set(RedisService, new RedisService(redisURL));
 const getSettingsKey = (): string => {
 	const tenant = process.env.tenant || 'lb';
 	const environment = process.env.environment || 'dev';

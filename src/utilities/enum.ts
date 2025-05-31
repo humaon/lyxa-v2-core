@@ -267,6 +267,7 @@ export enum CounterType {
 	ORDER = 'order',
 	CRM_NUMBER = 'crm_number',
 	shop = 'shop',
+	PAYOUT = 'payout',
 }
 
 export enum FaqAccountType {
