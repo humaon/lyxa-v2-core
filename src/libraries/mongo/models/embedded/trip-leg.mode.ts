@@ -1,7 +1,7 @@
 import { Ref, prop, mongoose } from '@typegoose/typegoose';
 import { Order } from '../order.model';
 import { Rider } from '../rider.model';
-import { FaqAccountType, ItemType, DeliveryStatus } from '../../../../utilities/enum';
+import { FaqAccountType, DeliveryStatus, UserAppSectionItemType } from '../../../../utilities/enum';
 import { User } from '../user.model';
 import { Shop } from '../shop.model';
 import { IDistance, IDuration } from '../../../map/interfaces/IMapService';
@@ -40,9 +40,9 @@ export class TripLeg {
 
 	@prop({
 		type: String,
-		enum: ItemType,
+		enum: UserAppSectionItemType,
 	})
-	shopType?: ItemType;
+	shopType?: UserAppSectionItemType;
 
 	@prop({
 		type: String,

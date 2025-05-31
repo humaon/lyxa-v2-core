@@ -267,6 +267,7 @@ export enum CounterType {
 	ORDER = 'order',
 	CRM_NUMBER = 'crm_number',
 	shop = 'shop',
+	PAYOUT = 'payout',
 }
 
 export enum FaqAccountType {
@@ -437,6 +438,11 @@ export enum CourierOrderStatus {
 	CANCELLED = 'cancelled',
 }
 
+export enum CourierOrderPaymentFrom {
+	SENDER = 'sender',
+	RECEIVER = 'receiver'
+}
+
 export enum DeliveryStatus {
 	PENDING = 'pending',
 	ACCEPTED_BY_RIDER = 'accepted_by_rider',
@@ -493,9 +499,7 @@ export enum SettlementType {
 	SETTLE_FEATURED_AMOUNT = 'settle_featured_amount',
 	SETTLE_SUBSCRIPTION_AMOUNT = 'settle_subscription_amount',
 	SETTLE_PAYOUT = 'settle_payout',
-	ORDER_REFUND_BY_SHOP = 'order_refund_by_shop',
-	ORDER_REFUND_BY_COMPANY = 'order_refund_by_company',
-	ORDER_REFUND_TO_USER = 'order_refund_to_user',
+	ORDER_REFUND = 'order_refund',
 	TOP_UP = 'top_up',
 }
 
@@ -546,4 +550,11 @@ export enum PayoutStatus {
 	PAID = 'paid',
 	UNPAID = 'unpaid',
 	REVOKED = 'revoked',
+}
+
+export enum LogUser {
+	ALL = 'all',
+	USER = 'user',
+	SHOP = 'shop',
+	RIDER = 'rider'
 }
