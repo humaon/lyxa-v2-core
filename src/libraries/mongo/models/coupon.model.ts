@@ -1,4 +1,4 @@
-import { modelOptions, prop } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CouponType } from '../../../utilities/enum';
 
@@ -14,4 +14,10 @@ export class Coupon extends TimeStamps {
 
 	@prop({ type: Number, default: null })
 	public orderLimitPerUser?: number | null;
+
+	@prop({ ref: () => Coupon })
+	public previousVersions?: Ref<Coupon>[];
+
+	@prop({ ref: () => Coupon })
+	public updatedVersion?: Ref<Coupon>;
 }
