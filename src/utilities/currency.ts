@@ -1,4 +1,5 @@
-import { cachedSettingsService } from '../libraries/cache/settings';
+import { getLibraries } from '..';
+
 import { Setting } from '../libraries/mongo/models';
 import { PaidCurrency } from './enum';
 
@@ -6,8 +7,9 @@ const DEFAULT_ROUNDING_FACTOR = 0.01;
 const DEFAULT_EXCHANGE_RATE = 1;
 
 const getRoundingFactor = async (currency: PaidCurrency): Promise<number> => {
-	const settings = (await cachedSettingsService.getSettings()) as Setting;
-	const currencySetting = settings.currencySetting;
+	const settingsService = getLibraries().getCachedSettingsService();
+	const setting = (await getLibraries().getCachedSettingsService().getSettings()) as Setting;
+	const currencySetting = setting.currencySetting;
 	let roundingFactor: number | undefined;
 	if (currencySetting) {
 		switch (currency) {
@@ -26,7 +28,7 @@ const getRoundingFactor = async (currency: PaidCurrency): Promise<number> => {
 };
 
 const getExchangeRate = async (): Promise<number> => {
-	const settings = (await cachedSettingsService.getSettings()) as Setting;
+	const settings = (await getLibraries().getCachedSettingsService().getSettings()) as Setting;
 	const currencySetting = settings.currencySetting;
 	return currencySetting?.exchangeRate || DEFAULT_EXCHANGE_RATE;
 };
