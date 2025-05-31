@@ -6,7 +6,10 @@ import dayjs from 'dayjs';
 import { CounterModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'payouts', discriminatorKey: 'payoutType' } })
-@Index({ createdAt: 1, invoiceNumber: -1, deletedAt: 1 })
+@Index({ createdAt: -1, invoiceNumber: -1, deletedAt: 1 })
+@Index({ shop: 1, deletedAt: 1 })
+@Index({ rider: 1, deletedAt: 1 })
+@Index({ payoutType: 1, deletedAt: 1 })
 @Index({ invoiceNumber: 1 }, { unique: true })
 @pre<Payout>('save', async function (next) {
 	if (this.invoiceNumber) return next(); // Skip if already has invoice number
