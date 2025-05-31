@@ -88,8 +88,8 @@ import { OrderDelivery } from './order-delivery.model';
 import { FinanceSettlement } from './finance-settlement.model';
 import { DefaultChat } from './default-chat.model';
 import { TermsAndConditions } from './terms-and-conditions.model';
-import { CancellationReason } from './cancellation-reason.model';
 import { SupportReason } from './support-reason.model';
+import { CancellationReason } from './cancellation-reason.model';
 import { Payout } from './payout.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -377,9 +377,8 @@ export * from './terms-and-conditions.model';
 export const SupportReasonModel: ReturnModelType<typeof SupportReason> = getModelForClass(SupportReason);
 export * from './support-reason.model';
 
-export const CancellationReasonModel: ReturnModelType<typeof CancellationReason> =
-	getModelForClass(CancellationReason);
-export * from './cancellation-reason.model';
+export const CancellationReasonModel: ReturnModelType<typeof CancellationReason> = getModelForClass(CancellationReason)
+export * from './cancellation-reason.model'
 
 export * from './embedded/trip-leg.mode';
 export * from './embedded/rider-assignment-model';
