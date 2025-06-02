@@ -155,6 +155,7 @@ export class ZodValidation {
 			maxMessage?: string;
 			requiredMessage?: string;
 			regex?: { pattern: RegExp; message: string }; // Add regex option
+			isTrimmed?: boolean;
 		}
 	) {
 		let schema = z.string({
@@ -178,6 +179,14 @@ export class ZodValidation {
 		// Check for regex pattern and add regex validation
 		if (options?.regex) {
 			schema = schema.regex(options.regex.pattern, options.regex.message);
+		}
+
+		if (options?.isTrimmed) {
+			return schema
+				.transform(val => val?.trim())
+				.refine(val => val?.length && val?.length > 0, {
+					message: options?.requiredMessage || `${field} is required`,
+				});
 		}
 
 		return schema;
