@@ -32,7 +32,7 @@ export class CourierOrder extends Order {
 	public orderType = OrderType.COURIER as const;
 
 	@prop({ type: String, enum: CourierOrderStatus, default: CourierOrderStatus.PLACED })
-	public status?: CourierOrderStatus;
+	public status: CourierOrderStatus;
 
 	@prop({ type: () => [CourierOrderStatusTimeline], default: [] })
 	public statusTimeline: CourierOrderStatusTimeline[];

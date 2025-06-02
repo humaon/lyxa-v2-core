@@ -13,7 +13,7 @@ export class RegularOrder extends Order {
 	public orderType = OrderType.REGULAR as const;
 
 	@prop({ type: String, enum: RegularOrderStatus, default: RegularOrderStatus.PLACED })
-	public status?: string;
+	public status: string;
 
 	@prop({ type: () => [RegularOrderStatusTimeline], default: [] })
 	public statusTimeline: RegularOrderStatusTimeline[];
