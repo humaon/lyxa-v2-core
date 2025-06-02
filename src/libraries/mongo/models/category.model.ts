@@ -8,7 +8,7 @@ import { ItemType, Status } from '../../../utilities/enum';
 	{ unique: true, partialFilterExpression: { parentCategory: null, deletedAt: null } }
 )
 export class Category extends TimeStamps {
-	@prop({ required: true, type: String })
+	@prop({ required: true, type: String, trim: true })
 	public name!: string;
 
 	@prop({ type: String })
@@ -23,6 +23,6 @@ export class Category extends TimeStamps {
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;
 
-	@prop({ type: String })
+	@prop({ type: String, maxlength: 250 })
 	public note?: string;
 }
