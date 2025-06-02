@@ -46,7 +46,7 @@ export class ShopCategory extends TimeStamps {
 	@prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
 	public status!: Status;
 
-	@prop({ type: String })
+	@prop({ type: String, maxlength: 250 })
 	public note?: string;
 
 	@prop({ type: Number })
