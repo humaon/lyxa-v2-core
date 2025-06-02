@@ -103,6 +103,7 @@ export const AddressSchema = z.object({
 	longitude: ZodValidation.number('Longitude', { min: -180, max: 180 }),
 	zone: ZodValidation.objectId('Zone').optional(),
 });
+export type AddressDTO = DTO<typeof AddressSchema>;
 
 /**
  * Common user address validation schema that can be reused across models.
@@ -123,6 +124,7 @@ export const UserAddressSchema = AddressSchema.extend({
 	deliveryOption: ZodValidation.string('Delivery Option').optional(),
 	instructions: ZodValidation.string('Instructions').optional(),
 });
+export type UserAddressDTO = DTO<typeof UserAddressSchema>;
 
 /**
  * Common courier address validation schema that can be reused across models.
@@ -140,6 +142,7 @@ export const CourierAddressSchema = UserAddressSchema.extend({
 	name: ZodValidation.string('Name'),
 	phoneNumber: ZodValidation.string('Phone Number'),
 });
+export type CourierAddressDTO = DTO<typeof CourierAddressSchema>;
 
 /**
  * Common duration validation schema that can be reused across models.
