@@ -1,4 +1,4 @@
-import { prop, Ref, index, modelOptions, Severity } from '@typegoose/typegoose';
+import { prop, Ref, index, modelOptions, Severity, mongoose } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Cart } from './cart.model';
 import { Product } from './product.model';
@@ -70,4 +70,7 @@ export class LineItem extends TimeStamps {
 
 	@prop()
 	public specialInstructions?: string;
+
+	@prop({ type: mongoose.Schema.Types.Mixed })
+	public calculationSnap?: Record<string, unknown>;
 }

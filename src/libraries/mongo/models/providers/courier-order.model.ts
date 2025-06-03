@@ -54,4 +54,7 @@ export class CourierOrder extends Order {
 
 	@prop({ required: true, type: CourierOrderFinance })
 	public finance: CourierOrderFinance;
+
+	@prop({ type: CourierOrderFinance })
+	public adjustedFinance?: CourierOrderFinance;
 }

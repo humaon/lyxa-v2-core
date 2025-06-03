@@ -4,7 +4,6 @@ import { Admin } from '../admin.model';
 import { LineItem } from '../line-item.model';
 
 export class OrderCancel {
-
 	@prop({
 		type: [String],
 		enum: LogUser,
@@ -31,28 +30,28 @@ export class OrderCancel {
 	cancelReason?: string;
 
 	@prop({ type: Number, required: true, default: 0 })
-	costAmountByShopForItems!: number;
+	endorseLossByShopForItems!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	secondaryCostAmountByShopForItems!: number;
+	secondaryEndorseLossByShopForItems!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	costAmountByShopForDelivery!: number;
+	endorseLossByShopForDelivery!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	secondaryCostAmountByShopForDelivery!: number;
+	secondaryEndorseLossByShopForDelivery!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	costAmountByCompanyForItems!: number;
+	endorseLossByCompanyForItems!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	secondaryCostAmountByCompanyForItems!: number;
+	secondaryEndorseLossByCompanyForItems!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	costAmountByCompanyForDelivery!: number;
+	endorseLossByCompanyForDelivery!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	secondaryCostAmountByCompanyForDelivery!: number;
+	secondaryEndorseLossByCompanyForDelivery!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
 	totalAmount!: number;
