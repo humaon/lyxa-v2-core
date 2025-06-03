@@ -1,6 +1,7 @@
 import { messaging } from 'firebase-admin';
 import { getLibraries } from '../..';
 import { Service } from 'typedi';
+import { App } from 'firebase-admin/app';
 
 export interface FCMNotificationPayload {
 	title: string;
@@ -12,8 +13,9 @@ export interface FCMNotificationPayload {
 export class FCMService {
 	private messaging!: messaging.Messaging;
 
-	constructor() {
-		this.messaging = messaging(getLibraries().getFirebaseService().superApp);
+	constructor(app?: App) {
+		const firebaseApp = app ?? getLibraries().getFirebaseService().superApp;
+		this.messaging = messaging(firebaseApp);
 	}
 
 	/**
