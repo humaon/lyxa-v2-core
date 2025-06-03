@@ -183,4 +183,7 @@ export class Shop extends TimeStamps {
 
 	@prop({ required: false, type: () => String })
 	public bestSellerCategoryTitle?: string;
+
+	@prop({ required: true, type: () => Boolean })
+	public orderCapacityEnabled!: boolean
 }
