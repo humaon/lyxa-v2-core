@@ -1,6 +1,6 @@
 import { modelOptions, prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { RewardEnum } from '../../../utilities/enum';
+import { RewardedToTypeEnum, Status } from '../../../utilities/enum';
 
 @modelOptions({ schemaOptions: { collection: 'rewards' } })
 export class Reward extends TimeStamps {
@@ -15,24 +15,24 @@ export class Reward extends TimeStamps {
 
     @prop({ required: true, type: Number })
     public prize_amount!: number;
- 
+
     @prop({ required: true, type: Number })
     public target!: number;
 
     @prop({ required: true, type: Date })
     public reward_month!: Date;
 
-    @prop({ required: true })
+    @prop({ type: Object })
     public duration?: {
         from: Date;
         to: Date;
     };
 
-    @prop({ required: true })
-    public type!: RewardEnum;
+    @prop({ required: true, type: String, enum: RewardedToTypeEnum })
+    public type!: RewardedToTypeEnum;
 
-    @prop({ required: true, type: Boolean, default: true })
-    public status!: boolean;
+    @prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
+    public status!: Status
 
     @prop({ type: String })
     public description?: string;

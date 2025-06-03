@@ -563,7 +563,7 @@ export enum LogUser {
 	RIDER = 'rider'
 }
 
-export enum RewardEnum {
+export enum RewardedToTypeEnum {
 	BUSINESS_DEVELOPMENT_EXECUTIVE = 'business_development_executive',
 	RIDER =  'rider'
 }
