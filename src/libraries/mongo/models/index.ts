@@ -91,6 +91,7 @@ import { TermsAndConditions } from './terms-and-conditions.model';
 import { SupportReason } from './support-reason.model';
 import { CancellationReason } from './cancellation-reason.model';
 import { Payout } from './payout.model';
+import { Reward } from './reward.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -382,3 +383,6 @@ export * from './cancellation-reason.model'
 
 export * from './embedded/trip-leg.mode';
 export * from './embedded/rider-assignment-model';
+
+export const RewardModel: ReturnModelType<typeof Reward> = getModelForClass(Reward)
+export * from './reward.model'

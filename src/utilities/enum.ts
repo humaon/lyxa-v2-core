@@ -558,3 +558,8 @@ export enum LogUser {
 	SHOP = 'shop',
 	RIDER = 'rider'
 }
+
+export enum RewardEnum {
+	BUSINESS_DEVELOPMENT_EXECUTIVE = 'business_development_executive',
+	RIDER =  'rider'
+}
