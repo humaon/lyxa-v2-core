@@ -13,8 +13,8 @@ export class BaseAddress {
 	@prop({ required: true, type: String })
 	public city!: string;
 
-	@prop({ required: true, type: String })
-	public state!: string;
+	@prop({ type: String })
+	public state?: string;
 
 	@prop({ required: true, type: String })
 	public country!: string;

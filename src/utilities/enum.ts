@@ -20,6 +20,10 @@ export enum ItemType {
 	HEALTHY_CORNER = 'healthy_corner',
 }
 
+export enum GlobalItemType {
+	GROCERY = ItemType.GROCERY,
+}
+
 export enum WeekDay {
 	Sunday = 0,
 	Monday = 1,
@@ -440,7 +444,7 @@ export enum CourierOrderStatus {
 
 export enum CourierOrderPaymentFrom {
 	SENDER = 'sender',
-	RECEIVER = 'receiver'
+	RECEIVER = 'receiver',
 }
 
 export enum DeliveryStatus {
