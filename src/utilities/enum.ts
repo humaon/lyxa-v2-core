@@ -560,5 +560,10 @@ export enum LogUser {
 	ALL = 'all',
 	USER = 'user',
 	SHOP = 'shop',
-	RIDER = 'rider',
+	RIDER = 'rider'
+}
+
+export enum RewardedToTypeEnum {
+	BUSINESS_DEVELOPMENT_EXECUTIVE = 'business_development_executive',
+	RIDER =  'rider'
 }
