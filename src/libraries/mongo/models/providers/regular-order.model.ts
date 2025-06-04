@@ -8,7 +8,7 @@ import { Address, UserAddress } from '../shared/address.model';
 import { RegularOrderStatusTimeline } from '../embedded/status-timeline.model';
 import { OrderRefund } from '../embedded/order-refund.model';
 import { RegularOrderFinance } from '../embedded/regular-order-finance.model';
-import { EndorseLoss, RegularOrderCancel } from '../embedded/order-cancel.model';
+import { EndorseLoss } from '../embedded/order-cancel.model';
 
 export class RegularOrder extends Order {
 	public orderType = OrderType.REGULAR as const;

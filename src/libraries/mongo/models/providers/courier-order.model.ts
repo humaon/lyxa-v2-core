@@ -4,7 +4,6 @@ import { CourierOrderStatus, CourierServiceType, OrderType } from '../../../../u
 import { CourierAddress } from '../shared/address.model';
 import { CourierOrderStatusTimeline } from '../embedded/status-timeline.model';
 import { CourierOrderFinance } from '../embedded/courier-order-finance.model';
-import { OrderCancel } from '../embedded/order-cancel.model';
 
 class CourierItem {
 	@prop({ required: true })
