@@ -57,6 +57,6 @@ export class RegularOrder extends Order {
 	@prop({ required: true, type: RegularOrderFinance })
 	public finance: RegularOrderFinance;
 
-	@prop({ required: true, type: RegularOrderFinance })
-	public adjustedFinance: RegularOrderFinance;
+	@prop({ type: RegularOrderFinance })
+	public adjustedFinance?: RegularOrderFinance;
 }
