@@ -22,7 +22,7 @@ export class OrderCancel {
 	cancelReason?: string;
 }
 
-export class EndorseLoss extends OrderCancel {
+export class EndorseLoss {
 	@prop({ ref: () => LineItem, default: [] })
 	selectedLineItems?: Ref<LineItem>[];
 

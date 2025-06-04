@@ -55,8 +55,11 @@ export class RegularOrder extends Order {
 	@prop({ type: OrderRefund })
 	public refundInformation?: OrderRefund;
 
+	@prop({ type: Boolean, default: false })
+	public isEndorseLossApplied?: boolean;
+
 	@prop({ type: () => EndorseLoss })
-	public endorseLoss?: EndorseLoss;
+	public endorseLossInformation?: EndorseLoss;
 
 	@prop({ required: true, type: RegularOrderFinance })
 	public finance: RegularOrderFinance;
