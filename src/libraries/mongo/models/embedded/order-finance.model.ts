@@ -20,7 +20,4 @@ export class OrderFinance extends TimeStamps {
 
 	@prop({ type: () => CashSettlement })
 	public cashSettlement?: CashSettlement;
-
-	@prop({ type: Date })
-	public processedAt?: Date;
 }
