@@ -60,9 +60,6 @@ export class Order extends TimeStamps {
 	@prop({ type: Date })
 	public scheduledFor?: Date;
 
-	@prop({ type: () => OrderCancel })
-	public orderCancel?: OrderCancel;
-
 	@prop({ type: Boolean, default: false })
 	public isLateOrder?: boolean;
 

@@ -3,6 +3,7 @@ import { LogUser, OrderCancelBy } from '../../../../utilities/enum';
 import { Admin } from '../admin.model';
 import { LineItem } from '../line-item.model';
 
+
 export class OrderCancel {
 	@prop({
 		type: [String],
@@ -10,15 +11,6 @@ export class OrderCancel {
 		default: [],
 	})
 	logusers!: LogUser[];
-
-	@prop({ type: Boolean, default: false })
-	isEndorseLossApplicable: Boolean;
-
-	@prop({ ref: () => LineItem, default: [] })
-	selectedLineItems?: Ref<LineItem>[];
-
-	@prop({ type: Boolean, default: false })
-	deliveryFeeIncludedInEndorsement?: Boolean;
 
 	@prop({ type: String, enum: OrderCancelBy })
 	canceledBy: string;
@@ -28,6 +20,17 @@ export class OrderCancel {
 
 	@prop({ type: String })
 	cancelReason?: string;
+}
+
+export class RegularOrderCancel extends OrderCancel {
+	@prop({ type: Boolean, default: false })
+	isEndorseLossApplicable: Boolean;
+
+	@prop({ ref: () => LineItem, default: [] })
+	selectedLineItems?: Ref<LineItem>[];
+
+	@prop({ type: Boolean, default: false })
+	deliveryFeeIncludedInEndorsement?: Boolean;
 
 	@prop({ type: Number, required: true, default: 0 })
 	endorseLossByShopForItems!: number;
