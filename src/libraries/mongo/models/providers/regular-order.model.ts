@@ -8,6 +8,7 @@ import { Address, UserAddress } from '../shared/address.model';
 import { RegularOrderStatusTimeline } from '../embedded/status-timeline.model';
 import { OrderRefund } from '../embedded/order-refund.model';
 import { RegularOrderFinance } from '../embedded/regular-order-finance.model';
+import { EndorseLoss } from '../embedded/order-cancel.model';
 
 export class RegularOrder extends Order {
 	public orderType = OrderType.REGULAR as const;
@@ -54,9 +55,15 @@ export class RegularOrder extends Order {
 	@prop({ type: OrderRefund })
 	public refundInformation?: OrderRefund;
 
+	@prop({ type: Boolean, default: false })
+	public isEndorseLossApplied?: boolean;
+
+	@prop({ type: () => EndorseLoss })
+	public endorseLossInformation?: EndorseLoss;
+
 	@prop({ required: true, type: RegularOrderFinance })
 	public finance: RegularOrderFinance;
 
-	@prop({ required: true, type: RegularOrderFinance })
-	public adjustedFinance: RegularOrderFinance;
+	@prop({ type: RegularOrderFinance })
+	public adjustedFinance?: RegularOrderFinance;
 }
