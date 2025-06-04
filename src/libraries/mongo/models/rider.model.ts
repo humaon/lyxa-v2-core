@@ -116,7 +116,7 @@ export class Rider extends TimeStamps {
 	public reviews?: Ref<RiderReview>[];
 
 	@prop({ type: Number, default: 0 })
-	public rating?: number;
+	public avgRating?: number;
 
 	@prop({ type: String, enum: ShiftType, default: ShiftType.DAY })
 	public shift?: ShiftType;
