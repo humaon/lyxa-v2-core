@@ -22,10 +22,7 @@ export class OrderCancel {
 	cancelReason?: string;
 }
 
-export class RegularOrderCancel extends OrderCancel {
-	@prop({ type: Boolean, default: false })
-	isEndorseLossApplicable: Boolean;
-
+export class EndorseLoss extends OrderCancel {
 	@prop({ ref: () => LineItem, default: [] })
 	selectedLineItems?: Ref<LineItem>[];
 

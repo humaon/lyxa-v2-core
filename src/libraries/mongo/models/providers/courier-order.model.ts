@@ -58,7 +58,4 @@ export class CourierOrder extends Order {
 
 	@prop({ type: CourierOrderFinance })
 	public adjustedFinance?: CourierOrderFinance;
-
-	@prop({ type: () => OrderCancel })
-	public orderCancel?: OrderCancel;
 }
