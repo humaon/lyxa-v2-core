@@ -14,6 +14,7 @@ import { initEventBus, subscribeToEvent } from './libraries/event';
 import { SubscriptionRegistry } from './libraries/event/registry/SubscriptionRegistry';
 import { MapService, GoogleMapsService } from './libraries/map';
 import { CachedSettingsService } from './libraries/cache/settings';
+import { FCMService } from './libraries/firebase/fcmService';
 
 export { ConfigurationOptions } from './libraries/configuration';
 export { EnvironmentConfigurationType } from './libraries/configuration/types/EnvironmentConfigurationType';
@@ -93,6 +94,10 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 
 	const settingsServiceInstance = new CachedSettingsService(redisInstance);
 	Container.set(CachedSettingsService, settingsServiceInstance);
+
+	// Setup fcm service
+	const fcmServiceInstance = new FCMService();
+	Container.set(FCMService, fcmServiceInstance);
 
 	console.log('Initialized everything');
 

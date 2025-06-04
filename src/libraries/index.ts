@@ -10,6 +10,7 @@ import { FirebaseService } from './firebase';
 import { TokenRepository } from './auth/repository';
 import { MapService } from './map';
 import { CachedSettingsService } from './cache/settings';
+import { FCMService } from './firebase/fcmService';
 
 @Service()
 export class LibraryManager {
@@ -48,5 +49,8 @@ export class LibraryManager {
 	}
 	public getCachedSettingsService(): CachedSettingsService {
 		return Container.get(CachedSettingsService);
+	}
+	public getFCMService(): FCMService {
+		return Container.get(FCMService);
 	}
 }
