@@ -15,5 +15,5 @@ export class PunchMarketingHistory extends TimeStamps {
 	public completedOrders?: number;
 
 	@prop({ type: Date })
-	public expiredAt?: Date;
+	public expiryDate?: Date;
 }
