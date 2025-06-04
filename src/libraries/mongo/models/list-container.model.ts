@@ -62,4 +62,7 @@ export class ListContainer extends TimeStamps {
 
 	@prop({ type: Number })
 	public sortingOrder?: number;
+
+	@prop({type: Boolean,default: true})
+	public isVisible!: boolean
 }
