@@ -23,8 +23,8 @@ export class OrderCancel {
 }
 
 export class EndorseLoss {
-	@prop({ ref: () => LineItem, default: [] })
-	selectedLineItems?: Ref<LineItem>[];
+	@prop({ required: true, ref: () => LineItem, default: [] })
+	selectedLineItems: Ref<LineItem>[];
 
 	@prop({ type: Boolean, default: false })
 	deliveryFeeIncludedInEndorsement?: Boolean;
