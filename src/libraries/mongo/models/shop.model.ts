@@ -189,4 +189,10 @@ export class Shop extends TimeStamps {
 
 	@prop({ default: 0, type: () => Number})
 	public avgRating?: number;
+
+	@prop({default: 0,type: ()=> Number})
+	public ordersCount?: number
+
+	@prop({default: 0,type: ()=> Number})
+	public customersCount?: number
 }
