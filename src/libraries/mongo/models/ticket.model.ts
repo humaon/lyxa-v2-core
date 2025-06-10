@@ -29,10 +29,8 @@ import { TicketType, TicketStatus, MessageSender } from '../../../utilities/enum
 @modelOptions({
 	schemaOptions: {
 		collection: 'tickets',
-		timestamps: true,
 	},
 })
-@index({ ticketId: 1 }, { unique: true })
 @index({ assignedAgent: 1, status: 1 })
 @index({ type: 1, status: 1 })
 @index({ user: 1, type: 1, status: 1 })
