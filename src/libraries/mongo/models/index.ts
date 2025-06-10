@@ -92,6 +92,7 @@ import { SupportReason } from './support-reason.model';
 import { CancellationReason } from './cancellation-reason.model';
 import { Payout } from './payout.model';
 import { Reward } from './reward.model';
+import { Ticket } from './ticket.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -386,3 +387,6 @@ export * from './embedded/rider-assignment-model';
 
 export const RewardModel: ReturnModelType<typeof Reward> = getModelForClass(Reward)
 export * from './reward.model'
+
+export const TicketModel: ReturnModelType<typeof Ticket> = getModelForClass(Ticket);
+export * from './ticket.model';
