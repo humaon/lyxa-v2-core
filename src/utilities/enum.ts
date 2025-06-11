@@ -560,10 +560,27 @@ export enum LogUser {
 	ALL = 'all',
 	USER = 'user',
 	SHOP = 'shop',
-	RIDER = 'rider'
+	RIDER = 'rider',
 }
 
 export enum RewardedToTypeEnum {
 	BUSINESS_DEVELOPMENT_EXECUTIVE = 'business_development_executive',
-	RIDER =  'rider'
+	RIDER = 'rider',
+}
+
+export enum TicketType {
+	ORDER = 'order',
+	ACCOUNT = 'account',
+}
+
+export enum TicketStatus {
+	PENDING = 'pending',
+	ONGOING = 'ongoing',
+	RESOLVED = 'resolved',
+}
+
+export enum MessageSender {
+	User = 'User',
+	Admin = 'Admin',
+	Shop = 'Shop',
 }
