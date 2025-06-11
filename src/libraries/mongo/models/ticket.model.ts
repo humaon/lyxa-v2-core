@@ -42,12 +42,6 @@ export class Ticket extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public ticketId!: string;
 
-	@prop({ required: true, type: String })
-	public subject!: string;
-
-	@prop({ required: true, type: String })
-	public description!: string;
-
 	@prop({ required: true, type: String, enum: TicketType })
 	public type!: TicketType;
 
@@ -81,15 +75,6 @@ export class Ticket extends TimeStamps {
 	@prop({ type: () => [TicketMessage], default: [] })
 	public messages?: TicketMessage[];
 
-	@prop({ type: String })
-	public lastMessage?: string;
-
-	@prop({ type: Date })
-	public lastMessageAt?: Date;
-
-	@prop({ type: String, enum: MessageSender })
-	public lastMessageBy?: MessageSender;
-
 	@prop({ type: Date })
 	public resolvedAt?: Date;
 
@@ -99,17 +84,8 @@ export class Ticket extends TimeStamps {
 	@prop({ type: Number, min: 1, max: 5 })
 	public customerRating?: number;
 
-	@prop({ type: String })
-	public customerFeedback?: string;
-
 	@prop({ type: Number, default: 0 })
 	public totalMessages?: number;
-
-	@prop({ type: Number, default: 0 })
-	public agentMessages?: number;
-
-	@prop({ type: Number, default: 0 })
-	public userMessages?: number;
 
 	@prop({ type: Number })
 	public agentScore?: number;

@@ -20,4 +20,6 @@ export class TicketMessage {
 	@prop({ ref: () => Shop })
 	public senderShop?: Ref<Shop>;
 
+	@prop({ required: true, type: Date, default: Date.now })
+	public sentAt!: Date;
 }
