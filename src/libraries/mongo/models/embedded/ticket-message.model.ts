@@ -9,16 +9,10 @@ export class TicketMessage {
 	public content!: string;
 
 	@prop({ required: true, type: String, enum: MessageSender })
-	public sender!: MessageSender;
+	public senderType!: MessageSender;
 
-	@prop({ ref: () => User })
-	public senderUser?: Ref<User>;
-
-	@prop({ ref: () => Admin })
-	public senderAgent?: Ref<Admin>;
-
-	@prop({ ref: () => Shop })
-	public senderShop?: Ref<Shop>;
+	@prop({ refPath: 'senderType' })
+	public sender?: Ref<User | Admin | Shop>;
 
 	@prop({ required: true, type: Date, default: Date.now })
 	public sentAt!: Date;

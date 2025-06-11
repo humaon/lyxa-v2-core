@@ -580,7 +580,7 @@ export enum TicketStatus {
 }
 
 export enum MessageSender {
-	USER = 'user',
-	SHOP = 'shop',
-	AGENT = 'agent',
+	User = 'User',
+	Admin = 'Admin',
+	Shop = 'Shop',
 }
