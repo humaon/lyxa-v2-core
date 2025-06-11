@@ -17,13 +17,13 @@ export class AgentPerformance extends TimeStamps {
 	public totalTicketsOngoing: number = 0;
 
 	@prop({ type: Number, default: 0, min: 0 })
-	public totalTicketsClosed: number = 0;
+	public totalTicketsResolved: number = 0;
 
 	@prop({ type: Number, default: 0, min: 0 })
 	public totalTicketsAccepted: number = 0;
 
 	@prop({ type: Number, default: 0, min: 0 })
-	public totalTicketsClosedTime: number = 0;
+	public totalTicketsResolvedTime: number = 0;
 
 	@prop({ type: Number, default: 0, min: 0 })
 	public totalTicketsAcceptedTime: number = 0;
