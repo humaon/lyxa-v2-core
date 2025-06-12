@@ -42,6 +42,9 @@ export class Ticket extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public ticketId!: string;
 
+	@prop({ required: true, type: String })
+	private subject: string;
+
 	@prop({ required: true, type: String, enum: TicketType })
 	public type!: TicketType;
 
