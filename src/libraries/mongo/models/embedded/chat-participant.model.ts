@@ -4,7 +4,7 @@ import { Admin } from '../admin.model';
 import { Shop } from '../shop.model';
 import { Rider } from '../rider.model';
 
-export class Participant {
+export class ChatParticipant {
 	@prop({ required: true, refPath: 'type' })
 	ref!: Ref<User | Admin | Shop | Rider>;
 

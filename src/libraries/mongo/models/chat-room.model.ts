@@ -2,7 +2,7 @@ import { prop, Ref, modelOptions, index } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Ticket } from './ticket.model';
 import { Order } from './order.model';
-import { Participant } from './embedded/participant.model';
+import { ChatParticipant } from './embedded/chat-participant.model';
 import { ChatroomType } from '../../../utilities/enum';
 
 @modelOptions({
@@ -24,8 +24,8 @@ export class Chatroom extends TimeStamps {
 	@prop({ enum: ChatroomType, required: true })
 	type!: ChatroomType;
 
-	@prop({ type: () => [Participant], required: true })
-	participants!: Participant[];
+	@prop({ type: () => [ChatParticipant], required: true })
+	participants!: ChatParticipant[];
 
 	@prop({ ref: () => Ticket })
 	ticket?: Ref<Ticket>;

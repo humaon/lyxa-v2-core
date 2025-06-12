@@ -405,4 +405,4 @@ export * from './agent-performance.model';
 export const ChatroomModel: ReturnModelType<typeof Chatroom> = getModelForClass(Chatroom);
 export * from './chat-room.model';
 
-export * from './embedded/participant.model';
+export * from './embedded/chat-participant.model';
