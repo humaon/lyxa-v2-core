@@ -1,11 +1,11 @@
-import { prop, Ref, index, modelOptions, pre } from '@typegoose/typegoose';
+import { prop, Ref, index, modelOptions, pre, post } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { User } from './user.model';
 import { Shop } from './shop.model';
 import { Order } from './order.model';
 import { Admin } from './admin.model';
-import { TicketMessage } from './embedded/ticket-message.model';
-import { TicketType, TicketStatus, MessageSender } from '../../../utilities/enum';
+import { TicketType, TicketStatus } from '../../../utilities/enum';
+import { Chatroom } from './chat-room.model';
 
 @pre<Ticket>('save', async function (next) {
 	if (this.isNew && !this.ticketId) {
@@ -29,21 +29,18 @@ import { TicketType, TicketStatus, MessageSender } from '../../../utilities/enum
 @modelOptions({
 	schemaOptions: {
 		collection: 'tickets',
+		timestamps: true,
 	},
 })
 @index({ assignedAgent: 1, status: 1 })
-@index({ type: 1, status: 1 })
-@index({ user: 1, type: 1, status: 1 })
-@index({ shop: 1, type: 1, status: 1 })
-@index({ order: 1 })
+@index({ type: 1, status: 1, priority: 1 })
+@index({ client: 1, clientType: 1, status: 1 })
 @index({ createdAt: -1 })
-@index({ status: 1, createdAt: -1 })
+@index({ ticketId: 1 }, { unique: true })
+@index({ chatroom: 1 })
 export class Ticket extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public ticketId!: string;
-
-	@prop({ required: true, type: String })
-	private subject: string;
 
 	@prop({ required: true, type: String, enum: TicketType })
 	public type!: TicketType;
@@ -51,11 +48,17 @@ export class Ticket extends TimeStamps {
 	@prop({ required: true, type: String, enum: TicketStatus, default: TicketStatus.PENDING })
 	public status!: TicketStatus;
 
-	@prop({ ref: () => User })
-	public user?: Ref<User>;
+	@prop({ refPath: 'clientType', required: true })
+	public client!: Ref<User | Shop>;
 
-	@prop({ ref: () => Shop })
-	public shop?: Ref<Shop>;
+	@prop({ required: true, type: String, enum: ['User', 'Shop'] })
+	public clientType!: string;
+
+	@prop({ type: String, required: true })
+	public subject!: string;
+
+	@prop({ type: String })
+	public description?: string;
 
 	@prop({ ref: () => Order })
 	public order?: Ref<Order>;
@@ -69,17 +72,14 @@ export class Ticket extends TimeStamps {
 	@prop({ type: Number, default: 0 })
 	public assignmentAttempts?: number;
 
-	@prop({ type: () => [String], ref: () => Admin, default: [] })
-	public rejectedByAgents?: Ref<Admin>[];
-
-	@prop({ type: () => [String], ref: () => Admin, default: [] })
-	public sentToAgents?: Ref<Admin>[]; // TODO: review with team
-
-	@prop({ type: () => [TicketMessage], default: [] })
-	public messages?: TicketMessage[];
+	@prop({ ref: () => Chatroom, required: true })
+	public chatroom!: Ref<Chatroom>;
 
 	@prop({ type: Date })
 	public resolvedAt?: Date;
+
+	@prop({ type: Date })
+	public closedAt?: Date;
 
 	@prop({ type: Number })
 	public resolutionTimeMinutes?: number;
@@ -87,9 +87,12 @@ export class Ticket extends TimeStamps {
 	@prop({ type: Number, min: 1, max: 5 })
 	public customerRating?: number;
 
-	@prop({ type: Number, default: 0 })
-	public totalMessages?: number;
+	@prop({ type: String })
+	public customerFeedback?: string;
 
 	@prop({ type: Number })
 	public agentScore?: number;
+
+	@prop({ type: [String], default: [] })
+	public tags?: string[];
 }

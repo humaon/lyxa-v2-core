@@ -272,6 +272,7 @@ export enum CounterType {
 	CRM_NUMBER = 'crm_number',
 	shop = 'shop',
 	PAYOUT = 'payout',
+	TICKET = 'ticket',
 }
 
 export enum FaqAccountType {
@@ -583,4 +584,11 @@ export enum MessageSender {
 	User = 'User',
 	Admin = 'Admin',
 	Shop = 'Shop',
+	Rider = 'Rider',
+}
+
+export enum ChatroomType {
+	TICKET = 'TICKET',
+	DIRECT = 'DIRECT',
+	ORDER_CHAT = 'ORDER_CHAT',
 }

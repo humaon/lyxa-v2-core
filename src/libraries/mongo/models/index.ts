@@ -93,7 +93,9 @@ import { CancellationReason } from './cancellation-reason.model';
 import { Payout } from './payout.model';
 import { Reward } from './reward.model';
 import { Ticket } from './ticket.model';
+import { Message } from './message.model';
 import { AgentPerformance } from './agent-performance.model';
+import { Chatroom } from './chat-room.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -392,8 +394,15 @@ export * from './reward.model';
 
 export const TicketModel: ReturnModelType<typeof Ticket> = getModelForClass(Ticket);
 export * from './ticket.model';
-export * from './embedded/ticket-message.model';
+
+export const MessageModel: ReturnModelType<typeof Message> = getModelForClass(Message);
+export * from './message.model';
 
 export const AgentPerformanceModel: ReturnModelType<typeof AgentPerformance> =
 	getModelForClass(AgentPerformance);
 export * from './agent-performance.model';
+
+export const ChatroomModel: ReturnModelType<typeof Chatroom> = getModelForClass(Chatroom);
+export * from './chat-room.model';
+
+export * from './embedded/chat-participant.model';
