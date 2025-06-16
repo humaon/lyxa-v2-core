@@ -1,13 +1,13 @@
 import { modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { CoreUser } from './core-user.model';
 import { PunchMarketing } from './providers/punch-marketing.model';
 import { Shop } from './shop.model';
+import { User } from './user.model';
 
 @modelOptions({ schemaOptions: { collection: 'punchMarketingHistories' } })
 export class PunchMarketingHistory extends TimeStamps {
-	@prop({ required: true, ref: () => CoreUser })
-	public user!: Ref<CoreUser>;
+	@prop({ required: true, ref: () => User })
+	public user!: Ref<User>;
 
 	@prop({ required: true, ref: () => PunchMarketing })
 	public marketing!: Ref<PunchMarketing>;
