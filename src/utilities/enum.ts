@@ -463,12 +463,6 @@ export enum OrderFinanceStatus {
 	CANCELLED = 'cancelled',
 }
 
-export enum OrderCancelBy {
-	USER = 'user',
-	ADMIN = 'admin',
-	SHOP = 'shop',
-}
-
 export enum CourierServiceType {
 	DELIVERY_ONLY = 'delivery_only',
 	PURCHASE_AND_DELIVER = 'purchase_and_deliver',

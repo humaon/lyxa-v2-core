@@ -1,5 +1,5 @@
 import { prop, Ref } from '@typegoose/typegoose';
-import { LogUser, OrderCancelBy } from '../../../../utilities/enum';
+import { LogUser } from '../../../../utilities/enum';
 import { Admin } from '../admin.model';
 import { LineItem } from '../line-item.model';
 
@@ -11,9 +11,6 @@ export class OrderCancel {
 		default: [],
 	})
 	logusers!: LogUser[];
-
-	@prop({ type: String, enum: OrderCancelBy })
-	canceledBy: string;
 
 	@prop({ ref: () => Admin })
 	admin?: Ref<Admin>;
