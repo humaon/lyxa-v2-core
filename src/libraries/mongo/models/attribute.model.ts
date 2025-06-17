@@ -15,7 +15,7 @@ export class Attribute extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isMultiSelect?: boolean;
 
-	@prop({ type: Number, min: 0, default: 0 }) // Infinity means, it is disable
+	@prop({ type: Number, min: 0, default: 0 }) // 0 means, it is disable
 	public maxSelectableItems?: number;
 
 	@prop({ type: Boolean, default: false })
