@@ -92,6 +92,10 @@ import { SupportReason } from './support-reason.model';
 import { CancellationReason } from './cancellation-reason.model';
 import { Payout } from './payout.model';
 import { Reward } from './reward.model';
+import { Ticket } from './ticket.model';
+import { Message } from './message.model';
+import { AgentPerformance } from './agent-performance.model';
+import { Chatroom } from './chat-room.model';
 
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
@@ -378,11 +382,27 @@ export * from './terms-and-conditions.model';
 export const SupportReasonModel: ReturnModelType<typeof SupportReason> = getModelForClass(SupportReason);
 export * from './support-reason.model';
 
-export const CancellationReasonModel: ReturnModelType<typeof CancellationReason> = getModelForClass(CancellationReason)
-export * from './cancellation-reason.model'
+export const CancellationReasonModel: ReturnModelType<typeof CancellationReason> =
+	getModelForClass(CancellationReason);
+export * from './cancellation-reason.model';
 
 export * from './embedded/trip-leg.mode';
 export * from './embedded/rider-assignment-model';
 
-export const RewardModel: ReturnModelType<typeof Reward> = getModelForClass(Reward)
-export * from './reward.model'
+export const RewardModel: ReturnModelType<typeof Reward> = getModelForClass(Reward);
+export * from './reward.model';
+
+export const TicketModel: ReturnModelType<typeof Ticket> = getModelForClass(Ticket);
+export * from './ticket.model';
+
+export const MessageModel: ReturnModelType<typeof Message> = getModelForClass(Message);
+export * from './message.model';
+
+export const AgentPerformanceModel: ReturnModelType<typeof AgentPerformance> =
+	getModelForClass(AgentPerformance);
+export * from './agent-performance.model';
+
+export const ChatroomModel: ReturnModelType<typeof Chatroom> = getModelForClass(Chatroom);
+export * from './chat-room.model';
+
+export * from './embedded/chat-participant.model';

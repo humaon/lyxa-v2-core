@@ -69,6 +69,6 @@ export class Order extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isUrgentOrder?: boolean;
 
-	@prop({ type: Date })
+	@prop({ type: Date, default: new Date() })
 	public processedAt?: Date;
 }

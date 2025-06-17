@@ -187,11 +187,6 @@ export enum PriceOption {
 	PRICE_PER_PORTION = 'price_per_portion',
 }
 
-export enum AttributeItemSelectionType {
-	SINGLE = 'single',
-	MULTIPLE = 'multiple',
-}
-
 export enum ProductDietaryType {
 	GLUTEN_FREE = 'gluten_free',
 	LOW_CAL = 'low_cal',
@@ -272,6 +267,7 @@ export enum CounterType {
 	CRM_NUMBER = 'crm_number',
 	shop = 'shop',
 	PAYOUT = 'payout',
+	TICKET = 'ticket',
 }
 
 export enum FaqAccountType {
@@ -462,12 +458,6 @@ export enum OrderFinanceStatus {
 	CANCELLED = 'cancelled',
 }
 
-export enum OrderCancelBy {
-	USER = 'user',
-	ADMIN = 'admin',
-	SHOP = 'shop',
-}
-
 export enum CourierServiceType {
 	DELIVERY_ONLY = 'delivery_only',
 	PURCHASE_AND_DELIVER = 'purchase_and_deliver',
@@ -560,10 +550,34 @@ export enum LogUser {
 	ALL = 'all',
 	USER = 'user',
 	SHOP = 'shop',
-	RIDER = 'rider'
+	RIDER = 'rider',
 }
 
 export enum RewardedToTypeEnum {
 	BUSINESS_DEVELOPMENT_EXECUTIVE = 'business_development_executive',
-	RIDER =  'rider'
+	RIDER = 'rider',
+}
+
+export enum TicketType {
+	ORDER = 'order',
+	ACCOUNT = 'account',
+}
+
+export enum TicketStatus {
+	PENDING = 'pending',
+	ONGOING = 'ongoing',
+	RESOLVED = 'resolved',
+}
+
+export enum MessageSender {
+	User = 'User',
+	Admin = 'Admin',
+	Shop = 'Shop',
+	Rider = 'Rider',
+}
+
+export enum ChatroomType {
+	TICKET = 'TICKET',
+	DIRECT = 'DIRECT',
+	ORDER_CHAT = 'ORDER_CHAT',
 }
