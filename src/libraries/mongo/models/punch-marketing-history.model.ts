@@ -3,7 +3,6 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { PunchMarketing } from './providers/punch-marketing.model';
 import { Shop } from './shop.model';
 import { User } from './user.model';
-import { ValueType } from '../../../utilities/enum';
 
 @modelOptions({ schemaOptions: { collection: 'punchMarketingHistories' } })
 export class PunchMarketingHistory extends TimeStamps {
