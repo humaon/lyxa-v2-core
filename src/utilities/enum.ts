@@ -187,11 +187,6 @@ export enum PriceOption {
 	PRICE_PER_PORTION = 'price_per_portion',
 }
 
-export enum AttributeItemSelectionType {
-	SINGLE = 'single',
-	MULTIPLE = 'multiple',
-}
-
 export enum ProductDietaryType {
 	GLUTEN_FREE = 'gluten_free',
 	LOW_CAL = 'low_cal',
