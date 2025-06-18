@@ -284,3 +284,14 @@ export const GetByIdInputSchema = z.object({
 	populate: z.union([populateSchema, z.array(populateSchema)]).optional(),
 });
 export type GetByIdInputDTO = DTO<typeof GetByIdInputSchema>;
+
+
+export const ShareableLinkSchema = z.object({
+	success: ZodValidation.boolean(),
+	message: ZodValidation.string(),
+	data: z.object({
+		link: ZodValidation.url()
+	}).optional()
+})
+
+export type ShareableLinkDTO = DTO<typeof ShareableLinkSchema>
