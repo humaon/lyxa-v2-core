@@ -10,7 +10,7 @@ export class OrderCancel {
 		enum: LogUser,
 		default: [],
 	})
-	logusers!: LogUser[];
+	logUsers!: LogUser[];
 
 	@prop({ ref: () => Admin })
 	admin?: Ref<Admin>;
@@ -19,9 +19,17 @@ export class OrderCancel {
 	cancelReason?: string;
 }
 
-export class EndorseLoss {
+class selectedLineItem {
 	@prop({ required: true, ref: () => LineItem, default: [] })
-	selectedLineItems: Ref<LineItem>[];
+	_id: Ref<LineItem>;
+
+	@prop()
+	quantity: number
+}
+
+export class EndorseLoss {
+	@prop({ required: true, type: () => selectedLineItem })
+	selectedLineItems: selectedLineItem[];
 
 	@prop({ type: Boolean, default: false })
 	deliveryFeeIncludedInEndorsement?: Boolean;
