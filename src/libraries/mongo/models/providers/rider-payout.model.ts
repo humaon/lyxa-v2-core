@@ -14,16 +14,16 @@ export class RiderPayoutBreakdown {
 	riderTips: number;
 
 	@prop({ type: Number, default: 0 })
-	riderAddCredit: number;
+	addCreditToRider: number;
 
 	@prop({ type: Number, default: 0 })
-	riderRemoveCredit: number;
+	removeCreditFromRider: number;
 
 	@prop({ type: Number, default: 0 })
 	riderWeeklyReward: number;
 
 	@prop({ type: Number, default: 0 })
-	totalPayouts: number;
+	riderPayout: number;
 }
 
 export class RiderPayout extends Payout {
