@@ -291,4 +291,4 @@ const ShareableLinkSchema = z.object({
 });
 
 export const ShareableLinkResponseSchema = createResponseSchema(ShareableLinkSchema);
-export type ShareableLinkDTO = DTO<typeof ShareableLinkResponseSchema>;
+export type ShareableLinkDTO = DTO<typeof ShareableLinkSchema>;
