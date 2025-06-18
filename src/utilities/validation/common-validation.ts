@@ -286,12 +286,9 @@ export const GetByIdInputSchema = z.object({
 export type GetByIdInputDTO = DTO<typeof GetByIdInputSchema>;
 
 
-export const ShareableLinkSchema = z.object({
-	success: ZodValidation.boolean(),
-	message: ZodValidation.string(),
-	data: z.object({
-		link: ZodValidation.url()
-	}).optional()
-})
+const ShareableLinkSchema = z.object({
+	link: ZodValidation.url()
+});
 
-export type ShareableLinkDTO = DTO<typeof ShareableLinkSchema>
+export const ShareableLinkResponseSchema = createResponseSchema(ShareableLinkSchema);
+export type ShareableLinkDTO = DTO<typeof ShareableLinkResponseSchema>;
