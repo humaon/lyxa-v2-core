@@ -3,6 +3,7 @@ import { CoreAuthIdentity } from '../core-auth-identity.model';
 import { OTPFields } from '../embedded/otp-fields.model';
 import bcrypt from 'bcryptjs';
 import { Query } from 'mongoose';
+import { ResetPasswordFields } from '../embedded/rest-password.model';
 
 async function hashPassword(password: string): Promise<string> {
 	const salt = await bcrypt.genSalt(10);
@@ -31,4 +32,7 @@ export class CoreEmailAuthIdentity extends CoreAuthIdentity {
 
 	@prop({ type: OTPFields })
 	public otps?: OTPFields[];
+
+	@prop({ _id: false })
+	public resetPassword?: ResetPasswordFields;
 }
