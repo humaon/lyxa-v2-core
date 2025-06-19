@@ -7,7 +7,6 @@ import { prop, Ref, modelOptions, index } from '@typegoose/typegoose';
 		collection: 'agent-performance',
 	},
 })
-@index({ admin: 1 }, { unique: true })
 @index({ totalScore: -1 })
 export class AgentPerformance extends TimeStamps {
 	@prop({ ref: () => Admin, required: true, unique: true })

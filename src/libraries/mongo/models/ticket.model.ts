@@ -36,7 +36,6 @@ import { Chatroom } from './chat-room.model';
 @index({ type: 1, status: 1, priority: 1 })
 @index({ client: 1, clientType: 1, status: 1 })
 @index({ createdAt: -1 })
-@index({ ticketId: 1 }, { unique: true })
 @index({ chatroom: 1 })
 export class Ticket extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
