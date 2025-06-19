@@ -52,7 +52,7 @@ export class Product extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
 
-	@prop({ required: true, type: String, maxlength: 100 })
+	@prop({ required: true, type: String, trim: true, maxlength: 100 })
 	public name!: string;
 
 	@prop({ type: String, default: '0000000', maxlength: 50 })
