@@ -52,10 +52,10 @@ export class Product extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
 
-	@prop({ required: true, type: String, maxlength: 50 })
+	@prop({ required: true, type: String, maxlength: 100 })
 	public name!: string;
 
-	@prop({ type: String, default: '0000000' })
+	@prop({ type: String, default: '0000000', maxlength: 50 })
 	public barcode?: string;
 
 	@prop({ required: true, ref: () => ShopCategory })
@@ -106,7 +106,7 @@ export class Product extends TimeStamps {
 	@prop({ type: [String], enum: ProductDietaryType, default: [] })
 	public dietaryTypes?: ProductDietaryType[];
 
-	@prop({ type: Number, max: 999999999 })
+	@prop({ type: Number, min: -9999, max: 9999 })
 	public storedTemperature?: number;
 
 	@prop({ type: Boolean, default: false })
@@ -118,10 +118,19 @@ export class Product extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isDrinkIncluded?: boolean;
 
-	@prop({ type: Number, default: Infinity, min: 0, max: 999999999 })
+	@prop({ type: Boolean, default: false })
+	public isLargeItem?: boolean;
+
+	@prop({ type: Boolean, default: false })
+	public isPreOrderEnabled?: boolean;
+
+	@prop({ type: Number, min: 0 })
+	public numberOfPreparingHours?: number;
+
+	@prop({ type: Number, default: 0, min: 0, max: 999999999 }) // 0 means, it is disable
 	public orderQuantityLimit?: number;
 
-	@prop({ type: String })
+	@prop({ type: String, maxlength: 250 })
 	public note?: string;
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
