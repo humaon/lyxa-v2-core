@@ -123,16 +123,45 @@ export function createGlobalModel<T extends AnyParamConstructor<any>>(
 				return modelReadyPromise.then.bind(modelReadyPromise);
 			}
 
-			return async function (...args: any[]) {
-				if (!actualModel) {
-					actualModel = await modelReadyPromise;
-				}
+			// Handle Symbol properties and other non-string properties
+			if (typeof prop === 'symbol' || typeof prop === 'number') {
+				return async function (...args: any[]) {
+					if (!actualModel) {
+						actualModel = await modelReadyPromise;
+					}
+					return (actualModel as any)[prop];
+				};
+			}
 
-				const propValue = (actualModel as any)[prop];
-				if (typeof propValue === 'function') {
-					return propValue.apply(actualModel, args);
-				}
-				return propValue;
+			// For method calls, we need to preserve the context and chaining
+			return function (this: any, ...args: any[]) {
+				// Return a promise that resolves to the method call result
+				return (async () => {
+					if (!actualModel) {
+						actualModel = await modelReadyPromise;
+					}
+
+					const propValue = (actualModel as any)[prop];
+					if (typeof propValue === 'function') {
+						const result = propValue.apply(actualModel, args);
+
+						// If the result is a Mongoose Query or similar chainable object,
+						// we need to wrap it in a proxy to handle further chaining
+						if (result && typeof result === 'object' && typeof result.then !== 'function') {
+							// Check if it's a Mongoose Query-like object (has common query methods)
+							const queryMethods = ['sort', 'limit', 'skip', 'populate', 'select', 'lean', 'exec'];
+							const isQueryLike = queryMethods.some(method => typeof result[method] === 'function');
+
+							if (isQueryLike) {
+								// Return the query object directly - no need to proxy it
+								return result;
+							}
+						}
+
+						return result;
+					}
+					return propValue;
+				})();
 			};
 		},
 	});
@@ -223,16 +252,41 @@ function createProxyForPromise<T extends object>(promise: Promise<T>): T {
 				return promise.then.bind(promise);
 			}
 
-			return async function (...args: any[]) {
-				if (!resolvedValue) {
-					resolvedValue = await promise;
-				}
+			// Handle Symbol properties and other non-string properties
+			if (typeof prop === 'symbol' || typeof prop === 'number') {
+				return async function (...args: any[]) {
+					if (!resolvedValue) {
+						resolvedValue = await promise;
+					}
+					return (resolvedValue as any)[prop];
+				};
+			}
 
-				const propValue = (resolvedValue as any)[prop];
-				if (typeof propValue === 'function') {
-					return propValue.apply(resolvedValue, args);
-				}
-				return propValue;
+			return function (this: any, ...args: any[]) {
+				return (async () => {
+					if (!resolvedValue) {
+						resolvedValue = await promise;
+					}
+
+					const propValue = (resolvedValue as any)[prop];
+					if (typeof propValue === 'function') {
+						const result = propValue.apply(resolvedValue, args);
+
+						// If the result is a Mongoose Query or similar chainable object,
+						// return it directly to preserve chaining
+						if (result && typeof result === 'object' && typeof result.then !== 'function') {
+							const queryMethods = ['sort', 'limit', 'skip', 'populate', 'select', 'lean', 'exec'];
+							const isQueryLike = queryMethods.some(method => typeof result[method] === 'function');
+
+							if (isQueryLike) {
+								return result;
+							}
+						}
+
+						return result;
+					}
+					return propValue;
+				})();
 			};
 		},
 	});

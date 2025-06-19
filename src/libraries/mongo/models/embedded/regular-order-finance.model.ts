@@ -32,10 +32,4 @@ export class RegularOrderFinance extends OrderFinance {
 
 	@prop({ type: () => MarketingCut })
 	public freeDelivery?: MarketingCut;
-
-	@prop({ type: () => MarketingCut })
-	public replacementOrder?: MarketingCut;
-
-	@prop({ type: () => MarketingCut })
-	public endorseLoss?: MarketingCut;
 }

@@ -63,13 +63,13 @@ export class ShopPayoutBreakdown {
 	vat: number;
 
 	@prop({ type: Number, default: 0 })
-	shopPayouts: number;
+	shopPayout: number;
 
 	@prop({ type: Number, default: 0 })
 	shopSelfCashInHand: number;
 
 	@prop({ type: Number, default: 0 })
-	totalPayouts: number;
+	totalPayout: number;
 }
 
 export class ShopPayout extends Payout {

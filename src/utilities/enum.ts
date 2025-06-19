@@ -553,6 +553,17 @@ export enum LogUser {
 	RIDER = 'rider',
 }
 
+export enum ReplacementReason {
+	MISSING = 'missing_item',
+	WRONG = 'wrong_item',
+	OTHER = 'other'
+}
+
+export enum ReplacementType {
+	SHOP_CUSTOMER = 'shop_customer',
+	SHOP_CUSTOMER_SHOP = 'shop_customer_shop'
+}
+
 export enum RewardedToTypeEnum {
 	BUSINESS_DEVELOPMENT_EXECUTIVE = 'business_development_executive',
 	RIDER = 'rider',

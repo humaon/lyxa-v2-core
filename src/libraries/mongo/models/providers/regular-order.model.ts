@@ -9,6 +9,7 @@ import { RegularOrderStatusTimeline } from '../embedded/status-timeline.model';
 import { OrderRefund } from '../embedded/order-refund.model';
 import { RegularOrderFinance } from '../embedded/regular-order-finance.model';
 import { EndorseLoss } from '../embedded/order-cancel.model';
+import { ReplacementOrder } from '../embedded/replacement-order.model';
 
 export class RegularOrder extends Order {
 	public orderType = OrderType.REGULAR as const;
@@ -48,6 +49,9 @@ export class RegularOrder extends Order {
 
 	@prop({ ref: () => Order })
 	public originalOrderForReplacement?: Ref<Order>;
+
+	@prop({ type: () => ReplacementOrder })
+	public replacementOrderInformation?: ReplacementOrder;
 
 	@prop({ type: Boolean, default: false })
 	public isRefunded?: boolean;
