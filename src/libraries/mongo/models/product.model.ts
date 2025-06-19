@@ -109,7 +109,7 @@ export class Product extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isStockEnabled?: boolean;
 
-	@prop({ type: Number })
+	@prop({ type: Number }) // isStockEnabled: true and stockQuantity < 1 means out of stock
 	public stockQuantity?: number;
 
 	@prop({ type: Boolean, default: false })

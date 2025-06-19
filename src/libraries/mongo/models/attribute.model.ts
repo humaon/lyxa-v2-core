@@ -15,13 +15,13 @@ export class Attribute extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isMultiSelect?: boolean;
 
-	@prop({ type: Number, min: 0, default: 0 }) // 0 means, it is disable
+	@prop({ type: Number, min: 0, max: 999999999, default: 0 }) // 0 means, it is disable
 	public maxSelectableItems?: number;
 
 	@prop({ type: Boolean, default: false })
 	public isRequired?: boolean;
 
-	@prop({ type: Number, min: 0, default: 0 }) // 0 means, it is disable
+	@prop({ type: Number, min: 0, max: 999999999, default: 0 }) // 0 means, it is disable
 	public minRequiredItems?: number;
 
 	@prop({ required: true, type: [AttributeItem] })
