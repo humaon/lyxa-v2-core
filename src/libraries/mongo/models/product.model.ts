@@ -48,7 +48,7 @@ export class Product extends TimeStamps {
 	@prop({ required: true, type: String, trim: true, maxlength: 100 })
 	public name!: string;
 
-	@prop({ type: String, maxlength: 50 })
+	@prop({ type: String, trim: true, maxlength: 50 })
 	public barcode?: string;
 
 	@prop({ required: true, ref: () => ShopCategory })
