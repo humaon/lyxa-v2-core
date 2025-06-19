@@ -24,6 +24,12 @@ export class PunchMarketingHistory extends TimeStamps {
 	@prop({ type: Date, default: null })
 	public completedAt?: Date;
 
+	@prop({ type: Date, default: null })
+	public couponExpiryDate: Date;
+
 	@prop({ type: Boolean, default: false })
 	public discountApplied!: boolean;
+
+	@prop({ required: true, type: PunchMarketing })
+	public marketingSnapshot!: PunchMarketing;
 }
