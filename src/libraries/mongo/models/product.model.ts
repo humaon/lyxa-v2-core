@@ -10,13 +10,6 @@ import { ProductModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'products' } })
 @Index({ name: 1, shop: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
-@Index(
-	{ barcode: 1, shop: 1 },
-	{
-		unique: true,
-		partialFilterExpression: { barcode: { $exists: true, $nin: [null, '0000000'] }, deletedAt: null },
-	}
-)
 @Index({ shop: 1, shopCategory: 1, deletedAt: 1 })
 @Index({ shop: 1, isStockEnabled: 1, stockQuantity: 1, deletedAt: 1 })
 @pre<Product>('save', async function (next) {
@@ -52,10 +45,10 @@ export class Product extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
 
-	@prop({ required: true, type: String, maxlength: 100 })
+	@prop({ required: true, type: String, trim: true, maxlength: 100 })
 	public name!: string;
 
-	@prop({ type: String, default: '0000000', maxlength: 50 })
+	@prop({ type: String, maxlength: 50 })
 	public barcode?: string;
 
 	@prop({ required: true, ref: () => ShopCategory })
@@ -64,7 +57,7 @@ export class Product extends TimeStamps {
 	@prop({ required: true, type: String, enum: ItemType })
 	public itemType!: ItemType;
 
-	@prop({ type: String, enum: ProductType, default: ProductType.OTHER })
+	@prop({ type: String, enum: ProductType })
 	public productType?: ProductType;
 
 	@prop({ type: String })
@@ -88,17 +81,14 @@ export class Product extends TimeStamps {
 	@prop({ ref: () => Product, default: [] })
 	public addons?: Ref<Product>[];
 
+	@prop({ type: Boolean, default: false })
+	public isNutritionEnabled?: boolean;
+
 	@prop({ type: Number, min: 0 })
 	public nutritionPackSize?: number;
 
 	@prop({ type: String })
 	public nutritionPackSizeUnit?: string;
-
-	@prop({ type: Number, min: 0 })
-	public nutritionServingSize?: number;
-
-	@prop({ type: Number, min: 0 })
-	public nutritionCalories?: number;
 
 	@prop({ type: [ProductNutrition], default: [] })
 	public nutritions?: ProductNutrition[];
@@ -112,7 +102,7 @@ export class Product extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isStockEnabled?: boolean;
 
-	@prop({ type: Number })
+	@prop({ type: Number, max: 999999999 }) // isStockEnabled: true and stockQuantity < 1 means out of stock
 	public stockQuantity?: number;
 
 	@prop({ type: Boolean, default: false })
@@ -127,7 +117,7 @@ export class Product extends TimeStamps {
 	@prop({ type: Number, min: 0 })
 	public numberOfPreparingHours?: number;
 
-	@prop({ type: Number, default: 0, min: 0, max: 999999999 }) // 0 means, it is disable
+	@prop({ type: Number, min: 0, max: 999999999 }) // 0 means, it is disable
 	public orderQuantityLimit?: number;
 
 	@prop({ type: String, maxlength: 250 })
