@@ -21,5 +21,5 @@ export class PunchMarketing extends Marketing {
 	public couponValue!: number;
 
 	@prop({ required: true, type: Number, min: 1 })
-	public couponDurationInDays?: number;
+	public couponDurationInDays!: number;
 }
