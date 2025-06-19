@@ -88,17 +88,14 @@ export class Product extends TimeStamps {
 	@prop({ ref: () => Product, default: [] })
 	public addons?: Ref<Product>[];
 
+	@prop({ type: Boolean, default: false })
+	public isNutritionEnabled?: boolean;
+
 	@prop({ type: Number, min: 0 })
 	public nutritionPackSize?: number;
 
 	@prop({ type: String })
 	public nutritionPackSizeUnit?: string;
-
-	@prop({ type: Number, min: 0 })
-	public nutritionServingSize?: number;
-
-	@prop({ type: Number, min: 0 })
-	public nutritionCalories?: number;
 
 	@prop({ type: [ProductNutrition], default: [] })
 	public nutritions?: ProductNutrition[];
