@@ -9,7 +9,7 @@ export class Attribute extends TimeStamps {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
 
-	@prop({ required: true, type: String })
+	@prop({ required: true, type: String, trim: true, maxlength: 20 })
 	public name!: string;
 
 	@prop({ type: Boolean, default: false })
