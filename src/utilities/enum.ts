@@ -115,6 +115,30 @@ export enum UpdatedField {
 	CUSTOMER_SUPPORT_PHONE_NUMBER = 'customer_support_phone_number',
 }
 
+export enum AdminLogsUpdatedFieldsType {
+	CHARGE_SETTINGS = 'charge_settings',
+	SERVICE_FEE_SETTINGS = 'service_fee_settings',
+	PAYOUT_SETTINGS = 'payout_settings',
+	COURIER_SETTINGS = 'courier_settings',
+	RIDER_SETTINGS = 'rider_settings',
+	BUSINESS_DEVELOPMENT_EXECUTIVE = 'business_development_executive',
+	PAY_LIMIT_FOR_USER = 'pay_limit_for_user',
+	VAT_PERCENTAGE = 'vat_percentage',
+	RIDER_SEARCH_RANGES = 'rider_search_ranges',
+	RIDER_BATCHES = 'rider_batches',
+	NEARBY_SHOP_DISTANCE = 'nearby_shop_distance',
+	NEAR_BY_SHOP_DISTANCE_IN_HOME_SCREEN = 'nearby_shop_distance_in_home_screen',
+	UNITS= 'units',
+	CURRENCY_SETTING = 'currency_setting',
+	PAYMENT_METHODS = 'payment_methods',
+	IS_GROUPED_ORDER_ENABLED = 'is_grouped_order_enabled',
+	CUSTOMER_SUPPORT = 'customer_support',
+	CUSTOMER_SUPPORT_BATCHES = 'customer_support_batches',
+	WORK_HOUR_SETTINGS = 'work_hour_settings',
+	PLUS_SETTING = 'plus_setting',
+	DELIVERY_CHARGES = 'delivery_charges'
+}
+
 export enum UserAppSectionType {
 	SHOW_ALL = 'show_all',
 	STORE_PUNCHES = 'store_punches',
