@@ -88,6 +88,33 @@ export enum GeoLocationType {
 	POINT = 'Point',
 }
 
+export enum UpdatedField {
+	MAX_TOTAL_EST_ITEMS_PRICE = 'max_total_est_items_price',
+	MAX_DISTANCE = 'max_distance',
+	DAILY_WORKING_HOURS = 'daily_working_hours',
+	BOB_CASH_SETTLEMENT_LIMIT = 'bob_cash_settlement_limit',
+	TIPS = 'tips',
+	EQUIPMENTS = 'equipments',
+	MONTHLY_SHOP_TARGET = 'monthly_shop_target',
+	MONTHLY_REWARD_PRIZE = 'monthly_reward_prize',
+	BASE_CURRENCY = 'base_currency',
+	SECONDARY_CURRENCY = 'secondary_currency',
+	IS_DUAL_CURRENCY_ENABLED = 'is_dual_currency_enabled',
+	EXCHANGE_RATE = 'exchange_rate',
+	ISSUANCE_DAY = 'issuance_day',
+	OVER_DUE_PERIODS = 'over_due_periods',
+	PAY_LIMIT_FOR_USER = 'pay_limit_for_user',
+	VAT_PERCENTAGE = 'vat_percentage',
+	RIDER_SEARCH_RANGES = 'rider_search_ranges',
+	NEAR_BY_SHOP_DISTANCE = 'near_by_shop_distance',
+	NEAR_BY_SHOP_DISTANCE_IN_HOME_SCREEN = 'near_by_shop_distance_in_home_screen',
+	UNITS = 'units',
+	CURRENCY_SETTING = 'currency_setting',
+	PAYMENT_METHODS = 'payment_methods',
+	IS_GROUND_ORDER_ENABLED = 'is_ground_order_enabled',
+	CUSTOMER_SUPPORT_PHONE_NUMBER = 'customer_support_phone_number',
+}
+
 export enum AdminLogsUpdatedFieldsType {
 	CHARGE_SETTINGS = 'charge_settings',
 	SERVICE_FEE_SETTINGS = 'service_fee_settings',
