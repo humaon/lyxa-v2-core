@@ -175,7 +175,8 @@ export enum AdminLogsUpdatedFieldsType {
 
 	CHANGE_IN_SETTINGS_OPENING_HOURS = 'change_in_settings_opening_hours',
 
-	CHANGE_IN_DEFAULT_CHAT_MESSAGES = 'change_in_default_chat_messages',
+	CHANGE_IN_DEFAULT_CHAT_MESSAGE = 'change_in_default_chat_messages',
+	DELETE_DEFAULT_CHAT_MESSAGE = 'delete_default_chat_message',
 
 	CHANGE_IN_LYXA_PLUS_CONFIGURATION = 'change_in_lyxa_plux_configuration'
 }
