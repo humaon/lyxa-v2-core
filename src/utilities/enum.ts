@@ -136,7 +136,44 @@ export enum AdminLogsUpdatedFieldsType {
 	CUSTOMER_SUPPORT_BATCHES = 'customer_support_batches',
 	WORK_HOUR_SETTINGS = 'work_hour_settings',
 	PLUS_SETTING = 'plus_setting',
-	DELIVERY_CHARGES = 'delivery_charges'
+	DELIVERY_CHARGES = 'delivery_charges',
+
+	SHOP_ACTIVATED = 'shop_activated',
+	SHOP_DEACTIVATED = 'shop_deactivated',
+	SHOP_DELETED = 'shop_deleted',
+
+	SHOW_SHOP_IN_USER_APP = 'show_shop_in_user_app',
+	HIDE_SHOP_IN_USER_APP = 'hide_shop_in_user_app',
+	
+	PARENT_ACTIVATED = 'parent_activated',
+	PARENT_DEACTIVATED = 'parent_deactivated',
+	PARENT_DELETED = 'parent_deleted',
+
+	RIDER_ACTIVATED = 'rider_activated',
+	RIDER_DEACTIVATED = 'rider_deactivated',
+	RIDER_DELETED = 'rider_deleted',
+
+	ACTIVATED_MARKETING_PROMOTIONS = 'activated_marketing_promotions',
+	EDITED_MARKETING_PROMOTIONS = 'edited_marketing_promotions',
+	PAUSED_MARKETING_PROMOTIONS = 'paused_marketing_promotions',
+	DELETED_MARKETING_PROMOTIONS = 'deleted_marketing_promotions',
+
+	ACTIVATED_ZONE = 'activated_zone',
+	DEACTIVATED_ZONE = 'deactivated_zone',
+
+	CHANGE_IN_MARKETING_SETTINGS = 'change_in_marketing_settings',
+	CHANGE_IN_PRIVACY_POLICY = 'change_in_privacy_policy',
+	CHANGE_IN_TERMS_AND_CONDITIONS = 'change_in_terms_and_conditions',
+
+	CHANGE_IN_SUPPORT_REASON = 'change_in_support_reason',
+	CHANGE_IN_CANCELLATION_REASON = 'change_in_cancellation_reason',
+
+	CHANGE_IN_SETTINGS_OPENING_HOURS = 'change_in_settings_opening_hours',
+
+	CHANGE_IN_DEFAULT_CHAT_MESSAGES = 'change_in_default_chat_messages',
+
+	CHANGE_IN_LYXA_PLUS_CONFIGURATION = 'change_in_lyxa_plux_configuration'
+
 }
 
 export enum UserAppSectionType {

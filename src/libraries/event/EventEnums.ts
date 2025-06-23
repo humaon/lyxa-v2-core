@@ -1,4 +1,3 @@
-export enum AdminLogsEventEnums {
-    APP_SETTINGS_CHANGE_EVENT = 'app_settings_change_event',
-    BRAND_CHANGE_EVENT = 'brand_changes_event',    
+export enum PublishEventEnums {
+    ADMIN_ACTIVITY_LOGS_EVENT = 'admin_activity_logs_event'
 }
