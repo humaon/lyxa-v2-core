@@ -171,7 +171,9 @@ export enum AdminLogsUpdatedFieldsType {
 	CHANGE_IN_LYXA_PLUS_TERMS_AND_CONDITIONS = 'lyxa_plux_terms_and_conditions',
 
 	CHANGE_IN_SUPPORT_REASON = 'change_in_support_reason',
+	DELETE_SUPPORT_REASON = 'delete_support_reason',
 	CHANGE_IN_CANCELLATION_REASON = 'change_in_cancellation_reason',
+	DELETE_CANCELLATION_REASON = 'delete_cancellation_reason',
 
 	CHANGE_IN_SETTINGS_OPENING_HOURS = 'change_in_settings_opening_hours',
 
