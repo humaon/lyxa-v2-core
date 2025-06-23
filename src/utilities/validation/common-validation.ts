@@ -1,4 +1,4 @@
-import { z, ZodSchema } from 'zod';
+import { z } from 'zod';
 import { DTO, ZodValidation } from './global-validation';
 import { GeoLocationType, HolidayWorkStatus, WeekDay, WorkStatus } from '../enum';
 
@@ -31,18 +31,21 @@ const MongoOperatorsSchema = z.object({
 
 const sortSchema = z.record(z.string(), z.union([z.literal(1), z.literal(-1)]));
 
-const populateSchema = z.object({
-	path: z.string(), // required
-	select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
-	match: z.record(z.string(), z.any()).optional(),
-	options: z
-		.object({
-			sort: sortSchema.optional(),
-			limit: z.number().optional(),
-			skip: z.number().optional(),
-		})
-		.optional(),
-});
+const populateSchema: z.ZodType<any> = z.lazy(() =>
+	z.object({
+		path: z.string(), // required
+		select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
+		match: z.record(z.string(), z.any()).optional(),
+		options: z
+			.object({
+				sort: sortSchema.optional(),
+				limit: z.number().optional(),
+				skip: z.number().optional(),
+			})
+			.optional(),
+		populate: z.union([populateSchema, z.array(populateSchema)]).optional(),
+	})
+);
 
 /**
  * Define the filter schema using MongoQuerySchema
@@ -285,9 +288,8 @@ export const GetByIdInputSchema = z.object({
 });
 export type GetByIdInputDTO = DTO<typeof GetByIdInputSchema>;
 
-
 const ShareableLinkSchema = z.object({
-	link: ZodValidation.url()
+	link: ZodValidation.url(),
 });
 
 export const ShareableLinkResponseSchema = createResponseSchema(ShareableLinkSchema);
