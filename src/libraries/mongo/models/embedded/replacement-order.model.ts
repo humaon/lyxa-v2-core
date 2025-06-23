@@ -22,10 +22,10 @@ export class ReplacementOrder {
 	secondaryDeliveryFee!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	replacementByShopForItems!: number;
+	replacementByShopForDelivery!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	secondaryReplacementByShopForItems!: number;
+	secondaryReplacementByShopForDelivery!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
 	replacementByCompanyForItems!: number;
@@ -37,7 +37,7 @@ export class ReplacementOrder {
 	replacementByCompanyForDelivery!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
-	secondaryReplacementCompanyForDelivery!: number;
+	secondaryReplacementByCompanyForDelivery!: number;
 
 	@prop({ type: Number, required: true, default: 0 })
 	totalAmount!: number;
