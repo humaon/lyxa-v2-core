@@ -137,6 +137,7 @@ export enum AdminLogsUpdatedFieldsType {
 	WORK_HOUR_SETTINGS = 'work_hour_settings',
 	PLUS_SETTING = 'plus_setting',
 	DELIVERY_CHARGES = 'delivery_charges',
+	SETTINGS_DELETED = 'settings_deleted',
 
 	SHOP_ACTIVATED = 'shop_activated',
 	SHOP_DEACTIVATED = 'shop_deactivated',
@@ -162,8 +163,12 @@ export enum AdminLogsUpdatedFieldsType {
 	DEACTIVATED_ZONE = 'deactivated_zone',
 
 	CHANGE_IN_MARKETING_SETTINGS = 'change_in_marketing_settings',
+
 	CHANGE_IN_PRIVACY_POLICY = 'change_in_privacy_policy',
-	CHANGE_IN_TERMS_AND_CONDITIONS = 'change_in_terms_and_conditions',
+	CHANGE_IN_USER_TERMS_AND_CONDITIONS = 'change_in_user_terms_and_conditions',
+	CHANGE_IN_SHOP_TERMS_AND_CONDITIONS = 'change_in_shop_terms_and_conditions',
+	CHANGE_IN_RIDER_TERMS_AND_CONDITIONS = 'change_in_rider_terms_and_conditions',
+	CHANGE_IN_LYXA_PLUS_TERMS_AND_CONDITIONS = 'lyxa_plux_terms_and_conditions',
 
 	CHANGE_IN_SUPPORT_REASON = 'change_in_support_reason',
 	CHANGE_IN_CANCELLATION_REASON = 'change_in_cancellation_reason',
@@ -173,7 +178,6 @@ export enum AdminLogsUpdatedFieldsType {
 	CHANGE_IN_DEFAULT_CHAT_MESSAGES = 'change_in_default_chat_messages',
 
 	CHANGE_IN_LYXA_PLUS_CONFIGURATION = 'change_in_lyxa_plux_configuration'
-
 }
 
 export enum UserAppSectionType {
