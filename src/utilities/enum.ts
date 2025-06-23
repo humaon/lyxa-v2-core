@@ -491,6 +491,8 @@ export enum RegularOrderStatus {
 	PLACED = 'placed',
 	ACCEPTED_BY_RIDER = 'accepted_by_rider',
 	PREPARING = 'preparing',
+	ACCEPTED_BY_SHOP = 'accepted_by_shop',
+	REJECTED_BY_SHOP = 'rejected_by_shop',
 	READY_FOR_PICKUP = 'ready_to_pickup',
 	ON_THE_WAY = 'on_the_way',
 	DELIVERED = 'delivered',

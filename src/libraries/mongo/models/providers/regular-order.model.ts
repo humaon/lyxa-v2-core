@@ -41,6 +41,9 @@ export class RegularOrder extends Order {
 	@prop({ type: Boolean, default: false })
 	public isShopDelivery?: boolean;
 
+	@prop({type: Boolean,default: false})
+	public isShopReject?: boolean
+
 	@prop({ type: Number, default: 0 })
 	public preparingTimeInMinutes?: number;
 
