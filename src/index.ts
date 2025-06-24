@@ -18,7 +18,7 @@ import { FCMService } from './libraries/firebase/fcmService';
 
 export { ConfigurationOptions } from './libraries/configuration';
 export { EnvironmentConfigurationType } from './libraries/configuration/types/EnvironmentConfigurationType';
-export { initGlobalConnection, createGlobalModel, createGlobalDiscriminatorModel } from './libraries/mongo';
+export { initGlobalConnection } from './libraries/mongo';
 
 export async function bootstrapCore(options?: ConfigurationOptions) {
 	try {

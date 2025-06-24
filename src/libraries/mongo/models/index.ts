@@ -33,7 +33,6 @@ import { ReferralSetting } from './referral-setting.model';
 import { RequestArea } from './request-area.model';
 import { RiderReview } from './rider-review.model';
 import { Role } from './role.model';
-import { createGlobalDiscriminatorModel, createGlobalModel } from '../../mongo';
 import { Setting } from './setting.model';
 import { ShopAccessControl } from './shop-access-control.model';
 import { ShopCategory } from './shop-category.model';
@@ -96,7 +95,9 @@ import { Ticket } from './ticket.model';
 import { Message } from './message.model';
 import { AgentPerformance } from './agent-performance.model';
 import { Chatroom } from './chat-room.model';
+import {initializeRefreshTokenModel} from "../../auth";
 
+// Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
 export * from './activity-log.model';
 
@@ -123,12 +124,114 @@ export * from './bob-finance.model';
 export const BrandModel: ReturnModelType<typeof Brand> = getModelForClass(Brand);
 export * from './brand.model';
 
-export const CardModel: ReturnModelType<typeof Card> = createGlobalModel(Card);
-export const AreebaCardModel: ReturnModelType<typeof AreebaCard> = createGlobalDiscriminatorModel(
-	CardModel,
-	AreebaCard,
-	CardType.AREEBA
-);
+// Global models - will be set after initGlobalConnection()
+let actualCardModel: ReturnModelType<typeof Card> | null = null;
+let actualCoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> | null = null;
+let actualCoreUserModel: ReturnModelType<typeof CoreUser> | null = null;
+let actualRoleModel: ReturnModelType<typeof Role> | null = null;
+
+// Global discriminator models - will be set after initGlobalConnection()
+let actualAreebaCardModel: ReturnModelType<typeof AreebaCard> | null = null;
+let actualCoreEmailAuthIdentityModel: ReturnModelType<typeof CoreEmailAuthIdentity> | null = null;
+let actualCorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> | null = null;
+let actualCoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> | null = null;
+let actualCoreAppleAuthIdentityModel: ReturnModelType<typeof CoreAppleAuthIdentity> | null = null;
+
+// Export getter functions for global models
+export function getCardModel(): ReturnModelType<typeof Card> {
+	if (!actualCardModel) throw new Error('Card model not initialized yet. Call initGlobalConnection() first.');
+	return actualCardModel;
+}
+
+export function getAreebaCardModel(): ReturnModelType<typeof AreebaCard> {
+	if (!actualAreebaCardModel) throw new Error('AreebaCard model not initialized yet. Call initGlobalConnection() first.');
+	return actualAreebaCardModel;
+}
+
+export function getCoreAuthIdentityModel(): ReturnModelType<typeof CoreAuthIdentity> {
+	if (!actualCoreAuthIdentityModel) throw new Error('CoreAuthIdentity model not initialized yet. Call initGlobalConnection() first.');
+	return actualCoreAuthIdentityModel;
+}
+
+export function getCoreEmailAuthIdentityModel(): ReturnModelType<typeof CoreEmailAuthIdentity> {
+	if (!actualCoreEmailAuthIdentityModel) throw new Error('CoreEmailAuthIdentity model not initialized yet. Call initGlobalConnection() first.');
+	return actualCoreEmailAuthIdentityModel;
+}
+
+export function getCorePhoneAuthIdentityModel(): ReturnModelType<typeof CorePhoneAuthIdentity> {
+	if (!actualCorePhoneAuthIdentityModel) throw new Error('CorePhoneAuthIdentity model not initialized yet. Call initGlobalConnection() first.');
+	return actualCorePhoneAuthIdentityModel;
+}
+
+export function getCoreGoogleAuthIdentityModel(): ReturnModelType<typeof CoreGoogleAuthIdentity> {
+	if (!actualCoreGoogleAuthIdentityModel) throw new Error('CoreGoogleAuthIdentity model not initialized yet. Call initGlobalConnection() first.');
+	return actualCoreGoogleAuthIdentityModel;
+}
+
+export function getCoreAppleAuthIdentityModel(): ReturnModelType<typeof CoreAppleAuthIdentity> {
+	if (!actualCoreAppleAuthIdentityModel) throw new Error('CoreAppleAuthIdentity model not initialized yet. Call initGlobalConnection() first.');
+	return actualCoreAppleAuthIdentityModel;
+}
+
+export function getCoreUserModel(): ReturnModelType<typeof CoreUser> {
+	if (!actualCoreUserModel) throw new Error('CoreUser model not initialized yet. Call initGlobalConnection() first.');
+	return actualCoreUserModel;
+}
+
+export function getRoleModel(): ReturnModelType<typeof Role> {
+	if (!actualRoleModel) throw new Error('Role model not initialized yet. Call initGlobalConnection() first.');
+	return actualRoleModel;
+}
+
+// Function to initialize all global models (called from initGlobalConnection)
+export function initializeGlobalModels(globalConnection: any) {
+	// Initialize base global models
+	actualCardModel = getModelForClass(Card, { existingConnection: globalConnection });
+	actualCoreAuthIdentityModel = getModelForClass(CoreAuthIdentity, { existingConnection: globalConnection });
+	actualCoreUserModel = getModelForClass(CoreUser, { existingConnection: globalConnection });
+	actualRoleModel = getModelForClass(Role, { existingConnection: globalConnection });
+
+	// Initialize discriminator models
+	actualAreebaCardModel = getDiscriminatorModelForClass(
+		actualCardModel,
+		AreebaCard,
+		CardType.AREEBA,
+		{ existingConnection: globalConnection }
+	);
+
+	actualCoreEmailAuthIdentityModel = getDiscriminatorModelForClass(
+		actualCoreAuthIdentityModel,
+		CoreEmailAuthIdentity,
+		CoreAuthIdentityType.EMAIL,
+		{ existingConnection: globalConnection }
+	);
+
+	actualCorePhoneAuthIdentityModel = getDiscriminatorModelForClass(
+		actualCoreAuthIdentityModel,
+		CorePhoneAuthIdentity,
+		CoreAuthIdentityType.PHONE,
+		{ existingConnection: globalConnection }
+	);
+
+	actualCoreGoogleAuthIdentityModel = getDiscriminatorModelForClass(
+		actualCoreAuthIdentityModel,
+		CoreGoogleAuthIdentity,
+		CoreAuthIdentityType.GOOGLE,
+		{ existingConnection: globalConnection }
+	);
+
+	actualCoreAppleAuthIdentityModel = getDiscriminatorModelForClass(
+		actualCoreAuthIdentityModel,
+		CoreAppleAuthIdentity,
+		CoreAuthIdentityType.APPLE,
+		{ existingConnection: globalConnection }
+	);
+
+	initializeRefreshTokenModel(globalConnection);
+
+	console.log('✅ All global models initialized');
+}
+
 export * from './card.model';
 export * from './providers/areeba-card.model';
 
@@ -142,24 +245,13 @@ export * from './cart-participant.model';
 export const CategoryModel: ReturnModelType<typeof Category> = getModelForClass(Category);
 export * from './category.model';
 
-export const CoreAuthIdentityModel: ReturnModelType<typeof CoreAuthIdentity> =
-	createGlobalModel(CoreAuthIdentity);
-export const CoreEmailAuthIdentityModel: ReturnModelType<typeof CoreEmailAuthIdentity> =
-	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreEmailAuthIdentity, CoreAuthIdentityType.EMAIL);
-export const CorePhoneAuthIdentityModel: ReturnModelType<typeof CorePhoneAuthIdentity> =
-	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CorePhoneAuthIdentity, CoreAuthIdentityType.PHONE);
-export const CoreGoogleAuthIdentityModel: ReturnModelType<typeof CoreGoogleAuthIdentity> =
-	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreGoogleAuthIdentity, CoreAuthIdentityType.GOOGLE);
-export const CoreAppleAuthIdentityModel: ReturnModelType<typeof CoreAppleAuthIdentity> =
-	createGlobalDiscriminatorModel(CoreAuthIdentityModel, CoreAppleAuthIdentity, CoreAuthIdentityType.APPLE);
 export * from './core-auth-identity.model';
 export * from './providers/core-apple-auth-identity.model';
 export * from './providers/core-email-auth-identity.model';
 export * from './providers/core-google-auth-identity.model';
 export * from './providers/core-phone-auth-identity.model';
-
-export const CoreUserModel: ReturnModelType<typeof CoreUser> = createGlobalModel(CoreUser);
 export * from './core-user.model';
+export * from './role.model';
 
 export const CounterModel: ReturnModelType<typeof Counter> = getModelForClass(Counter);
 export * from './counter.model';
@@ -333,9 +425,6 @@ export * from './rider-tracking.model';
 
 export const RiderModel: ReturnModelType<typeof Rider> = getModelForClass(Rider);
 export * from './rider.model';
-
-export const RoleModel: ReturnModelType<typeof Role> = createGlobalModel(Role);
-export * from './role.model';
 
 export const SettingModel: ReturnModelType<typeof Setting> = getModelForClass(Setting);
 export * from './setting.model';
