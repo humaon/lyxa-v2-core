@@ -61,7 +61,6 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 			ctx.tokenType = TokenType.ACCESS;
 			ctx.usedRefreshToken = false;
 			ctx.tokenRenewed = false;
-			ctx.req.headers = ctx.req.headers || {};
 
 			return next({ ctx });
 		}
