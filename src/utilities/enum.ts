@@ -155,6 +155,7 @@ export enum AdminLogsUpdatedFieldsType {
 	RIDER_DELETED = 'rider_deleted',
 
 	ACTIVATED_MARKETING_PROMOTIONS = 'activated_marketing_promotions',
+	CONTINUED_MARKETING_PROMOTIONS = 'continued_marketing_promotions',
 	EDITED_MARKETING_PROMOTIONS = 'edited_marketing_promotions',
 	PAUSED_MARKETING_PROMOTIONS = 'paused_marketing_promotions',
 	DELETED_MARKETING_PROMOTIONS = 'deleted_marketing_promotions',
@@ -162,7 +163,9 @@ export enum AdminLogsUpdatedFieldsType {
 	ACTIVATED_ZONE = 'activated_zone',
 	DEACTIVATED_ZONE = 'deactivated_zone',
 
+	CREATED_MARKETING_SETTINGS = 'created_marketing_settings',
 	CHANGE_IN_MARKETING_SETTINGS = 'change_in_marketing_settings',
+	DELETED_MARKETING_SETTINGS = 'deleted_marketing_settings',
 
 	CHANGE_IN_PRIVACY_POLICY = 'change_in_privacy_policy',
 	CHANGE_IN_USER_TERMS_AND_CONDITIONS = 'change_in_user_terms_and_conditions',
