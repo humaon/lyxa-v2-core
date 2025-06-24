@@ -51,7 +51,7 @@ export class User extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isNewUserCouponShowed?: boolean;
 
-	@prop({ type: String, ref: () => Coupon })
+	@prop({ ref: () => Coupon })
 	public referralCode?: Ref<Coupon>;
 
 	@prop({ type: String, ref: () => Subscription })
