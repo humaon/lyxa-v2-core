@@ -25,6 +25,7 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 	const { entityTypes, allowRefreshToken = true, autoRefresh = true } = options;
 
 	return publicProcedure.use(async ({ ctx, next }) => {
+		console.log('from core ', ctx);
 		const authHeader = ctx.req.headers['authorization'];
 		const refreshTokenHeader = ctx.req.headers['x-refresh-token'];
 
@@ -55,10 +56,13 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 			}
 		}
 		if (entity) {
+			console.log(entity);
 			ctx.entity = entity;
 			ctx.tokenType = TokenType.ACCESS;
 			ctx.usedRefreshToken = false;
 			ctx.tokenRenewed = false;
+			ctx.req.headers = ctx.req.headers || {};
+
 			return next({ ctx });
 		}
 
