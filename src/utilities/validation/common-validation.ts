@@ -288,6 +288,14 @@ export const GetByIdInputSchema = z.object({
 });
 export type GetByIdInputDTO = DTO<typeof GetByIdInputSchema>;
 
+export const GetOneQuerySchema = z.object({
+	query: MongoQuerySchema.optional(),
+	select: z.record(z.string(), z.union([z.literal(0), z.literal(1)])).optional(),
+	populate: z.union([populateSchema, z.array(populateSchema)]).optional(),
+})
+
+export type GetOneQueryDTO = DTO<typeof GetOneQuerySchema>;
+
 const ShareableLinkSchema = z.object({
 	link: ZodValidation.url(),
 });
