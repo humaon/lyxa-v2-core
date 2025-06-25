@@ -527,12 +527,6 @@ export enum DeliveryStatus {
 	CANCELLED = 'cancelled',
 }
 
-export enum OrderFinanceStatus {
-	PENDING = 'pending',
-	DELIVERED = 'delivered',
-	CANCELLED = 'cancelled',
-}
-
 export enum CourierServiceType {
 	DELIVERY_ONLY = 'delivery_only',
 	PURCHASE_AND_DELIVER = 'purchase_and_deliver',

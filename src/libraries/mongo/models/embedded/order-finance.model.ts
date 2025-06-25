@@ -13,7 +13,7 @@ export class OrderFinance extends TimeStamps {
 	public paymentMethod?: PaymentMethod;
 
 	@prop({ type: () => PaymentInformation })
-	paymentInformation?: PaymentInformation;
+	public paymentInformation?: PaymentInformation;
 
 	@prop({ type: () => RiderProfit })
 	public riderProfit?: RiderProfit;
