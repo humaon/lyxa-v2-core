@@ -7,7 +7,7 @@ let channel: amqp.Channel;
 const EXCHANGE_NAME = 'lyxa.events';
 
 export async function initEventBus(rabbitMqUrl?: string) {
-	const rabbitUrl = rabbitMqUrl ?? 'amqps://vgyuplrd:wto6vUYnb4zeBI5lntKT4gj7rT8n1vwg@dog.lmq.cloudamqp.com/vgyuplrd'
+	const rabbitUrl = rabbitMqUrl ?? 'amqps://adlvedna:oY_X4qH1AphtB83YNcf9DHMO3UVmX23s@dog.lmq.cloudamqp.com/adlvedna'
 	connection = await amqp.connect(rabbitUrl);
 	channel = await connection.createChannel();
 
