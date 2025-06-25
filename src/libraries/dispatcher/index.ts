@@ -38,6 +38,7 @@ export class MicroServiceDispatcher {
 					headers: async () => options?.headers ?? {},
 				}),
 			],
+			//special http request header that has a token
 		});
 	}
 }

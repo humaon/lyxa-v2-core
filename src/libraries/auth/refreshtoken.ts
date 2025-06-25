@@ -9,7 +9,7 @@ import {
 } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { getLibraries } from '../../index';
-import { AuthEntityType, RefreshTokenModel } from './index';
+import { AuthEntityType } from './index';
 
 @modelOptions({
 	schemaOptions: {

@@ -3,7 +3,7 @@ import { EntityContext } from '../trpc/context';
 import { randomBytes } from 'crypto';
 import { RefreshToken } from './refreshtoken';
 import { getLibraries } from '../../index';
-import { createGlobalModel } from '../mongo';
+import { getModelForClass, ReturnModelType } from '@typegoose/typegoose';
 
 export enum AuthEntityType {
 	USER = 'USER',
@@ -24,6 +24,27 @@ export interface RefreshTokenRecord {
 	expiresAt: Date;
 	isRevoked: boolean;
 	metadata?: Record<string, unknown>;
+}
+
+// Global model for RefreshToken - will be set after initGlobalConnection()
+let actualRefreshTokenModel: ReturnModelType<typeof RefreshToken> | null = null;
+
+/**
+ * Get the RefreshToken model (throws if not initialized)
+ */
+export function getRefreshTokenModel(): ReturnModelType<typeof RefreshToken> {
+	if (!actualRefreshTokenModel) {
+		throw new Error('RefreshToken model not initialized yet. Call initGlobalConnection() first.');
+	}
+	return actualRefreshTokenModel;
+}
+
+/**
+ * Initialize the RefreshToken model (called from initGlobalConnection)
+ */
+export function initializeRefreshTokenModel(globalConnection: any) {
+	actualRefreshTokenModel = getModelForClass(RefreshToken, { existingConnection: globalConnection });
+	console.log('✅ RefreshToken model initialized');
 }
 
 /**
@@ -361,5 +382,3 @@ export async function handleTokenRenewal(refreshToken: string): Promise<{
 		},
 	};
 }
-
-export const RefreshTokenModel = createGlobalModel(RefreshToken);
