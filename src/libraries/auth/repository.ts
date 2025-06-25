@@ -1,4 +1,4 @@
-import { AuthEntityType, RefreshTokenModel } from './index';
+import {AuthEntityType, getRefreshTokenModel} from './index';
 import { DocumentType } from '@typegoose/typegoose';
 import { RefreshToken } from './refreshtoken';
 import { Service } from 'typedi';
@@ -16,21 +16,21 @@ export class TokenRepository {
 		isRevoked?: boolean;
 		metadata?: Record<string, unknown>;
 	}): Promise<DocumentType<RefreshToken>> {
-		return RefreshTokenModel.create(token);
+		return getRefreshTokenModel().create(token);
 	}
 
 	/**
 	 * Find a refresh token by its value
 	 */
 	async findRefreshToken(token: string): Promise<DocumentType<RefreshToken> | null> {
-		return RefreshTokenModel.findValidToken(token);
+		return getRefreshTokenModel().findValidToken(token);
 	}
 
 	/**
 	 * Revoke a specific refresh token
 	 */
 	async revokeRefreshToken(token: string): Promise<boolean> {
-		const result = await RefreshTokenModel.updateOne({ token }, { isRevoked: true });
+		const result = await getRefreshTokenModel().updateOne({ token }, { isRevoked: true });
 
 		return result.modifiedCount > 0;
 	}
@@ -39,7 +39,7 @@ export class TokenRepository {
 	 * Revoke all refresh tokens for a specific entity
 	 */
 	async revokeAllRefreshTokensForEntity(entityId: string, entityType: AuthEntityType): Promise<boolean> {
-		const count = await RefreshTokenModel.revokeAllForEntity(entityId, entityType);
+		const count = await getRefreshTokenModel().revokeAllForEntity(entityId, entityType);
 		return count > 0;
 	}
 
@@ -50,7 +50,7 @@ export class TokenRepository {
 		entityId: string,
 		entityType: AuthEntityType
 	): Promise<DocumentType<RefreshToken>[]> {
-		return RefreshTokenModel.find({
+		return getRefreshTokenModel().find({
 			entityId,
 			entityType,
 			isRevoked: false,
@@ -63,6 +63,6 @@ export class TokenRepository {
 	 * Note: MongoDB TTL index will also handle this automatically for tokens with expiresAt
 	 */
 	async cleanupExpiredTokens(olderThan?: Date): Promise<number> {
-		return RefreshTokenModel.cleanupExpiredTokens(olderThan);
+		return getRefreshTokenModel().cleanupExpiredTokens(olderThan);
 	}
 }

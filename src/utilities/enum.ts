@@ -128,7 +128,7 @@ export enum AdminLogsUpdatedFieldsType {
 	RIDER_BATCHES = 'rider_batches',
 	NEARBY_SHOP_DISTANCE = 'nearby_shop_distance',
 	NEAR_BY_SHOP_DISTANCE_IN_HOME_SCREEN = 'nearby_shop_distance_in_home_screen',
-	UNITS= 'units',
+	UNITS = 'units',
 	CURRENCY_SETTING = 'currency_setting',
 	PAYMENT_METHODS = 'payment_methods',
 	IS_GROUPED_ORDER_ENABLED = 'is_grouped_order_enabled',
@@ -145,16 +145,19 @@ export enum AdminLogsUpdatedFieldsType {
 
 	SHOW_SHOP_IN_USER_APP = 'show_shop_in_user_app',
 	HIDE_SHOP_IN_USER_APP = 'hide_shop_in_user_app',
-	
+
 	PARENT_ACTIVATED = 'parent_activated',
 	PARENT_DEACTIVATED = 'parent_deactivated',
 	PARENT_DELETED = 'parent_deleted',
 
+	RIDER_CREATED = 'rider_created',
+	RIDER_UPDATED = 'rider_updated',
 	RIDER_ACTIVATED = 'rider_activated',
 	RIDER_DEACTIVATED = 'rider_deactivated',
 	RIDER_DELETED = 'rider_deleted',
 
 	ACTIVATED_MARKETING_PROMOTIONS = 'activated_marketing_promotions',
+	CONTINUED_MARKETING_PROMOTIONS = 'continued_marketing_promotions',
 	EDITED_MARKETING_PROMOTIONS = 'edited_marketing_promotions',
 	PAUSED_MARKETING_PROMOTIONS = 'paused_marketing_promotions',
 	DELETED_MARKETING_PROMOTIONS = 'deleted_marketing_promotions',
@@ -162,7 +165,9 @@ export enum AdminLogsUpdatedFieldsType {
 	ACTIVATED_ZONE = 'activated_zone',
 	DEACTIVATED_ZONE = 'deactivated_zone',
 
+	CREATED_MARKETING_SETTINGS = 'created_marketing_settings',
 	CHANGE_IN_MARKETING_SETTINGS = 'change_in_marketing_settings',
+	DELETED_MARKETING_SETTINGS = 'deleted_marketing_settings',
 
 	CHANGE_IN_PRIVACY_POLICY = 'change_in_privacy_policy',
 	CHANGE_IN_USER_TERMS_AND_CONDITIONS = 'change_in_user_terms_and_conditions',
@@ -180,7 +185,7 @@ export enum AdminLogsUpdatedFieldsType {
 	CHANGE_IN_DEFAULT_CHAT_MESSAGE = 'change_in_default_chat_messages',
 	DELETE_DEFAULT_CHAT_MESSAGE = 'delete_default_chat_message',
 
-	CHANGE_IN_LYXA_PLUS_CONFIGURATION = 'change_in_lyxa_plux_configuration'
+	CHANGE_IN_LYXA_PLUS_CONFIGURATION = 'change_in_lyxa_plux_configuration',
 }
 
 export enum UserAppSectionType {
@@ -522,12 +527,6 @@ export enum DeliveryStatus {
 	CANCELLED = 'cancelled',
 }
 
-export enum OrderFinanceStatus {
-	PENDING = 'pending',
-	DELIVERED = 'delivered',
-	CANCELLED = 'cancelled',
-}
-
 export enum CourierServiceType {
 	DELIVERY_ONLY = 'delivery_only',
 	PURCHASE_AND_DELIVER = 'purchase_and_deliver',
@@ -626,12 +625,12 @@ export enum LogUser {
 export enum ReplacementReason {
 	MISSING = 'missing_item',
 	WRONG = 'wrong_item',
-	OTHER = 'other'
+	OTHER = 'other',
 }
 
 export enum ReplacementType {
 	SHOP_CUSTOMER = 'shop_customer',
-	SHOP_CUSTOMER_SHOP = 'shop_customer_shop'
+	SHOP_CUSTOMER_SHOP = 'shop_customer_shop',
 }
 
 export enum RewardedToTypeEnum {

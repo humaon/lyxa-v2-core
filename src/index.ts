@@ -18,7 +18,7 @@ import { FCMService } from './libraries/firebase/fcmService';
 
 export { ConfigurationOptions } from './libraries/configuration';
 export { EnvironmentConfigurationType } from './libraries/configuration/types/EnvironmentConfigurationType';
-export { initGlobalConnection, createGlobalModel, createGlobalDiscriminatorModel } from './libraries/mongo';
+export { initGlobalConnection } from './libraries/mongo';
 
 export async function bootstrapCore(options?: ConfigurationOptions) {
 	try {
@@ -101,7 +101,7 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 
 	console.log('Initialized everything');
 
-	await initEventBus('amqps://vgyuplrd:wto6vUYnb4zeBI5lntKT4gj7rT8n1vwg@dog.lmq.cloudamqp.com/vgyuplrd');
+	await initEventBus('amqps://adlvedna:oY_X4qH1AphtB83YNcf9DHMO3UVmX23s@dog.lmq.cloudamqp.com/adlvedna');
 	const allSubscriptions = SubscriptionRegistry.getAllSubscriptions();
 
 	const instantiatedServices = new Map<Function, any>();
