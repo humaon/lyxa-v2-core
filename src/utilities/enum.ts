@@ -307,6 +307,11 @@ export enum ShopOnlineStatus {
 	BUSY = 'busy',
 }
 
+export enum OnlineStatus {
+	ONLINE = 'online',
+	OFFLINE = 'offline',
+}
+
 export enum ShopRole {
 	PARENT = 'parent',
 	PARENT_MANAGER = 'parent_manager',
