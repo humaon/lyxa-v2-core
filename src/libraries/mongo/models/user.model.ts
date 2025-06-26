@@ -6,7 +6,7 @@ import { Shop } from './shop.model';
 import { UserAddress } from './shared/address.model';
 import { Coupon } from './coupon.model';
 import { Subscription } from './subscription.model';
-import { Status } from '../../../utilities/enum';
+import { OnlineStatus, ShopOnlineStatus, Status } from '../../../utilities/enum';
 import { OTPFields } from './embedded/otp-fields.model';
 
 @index({ location: '2dsphere' })
@@ -68,6 +68,13 @@ export class User extends TimeStamps {
 
 	@prop({ type: Boolean, default: false })
 	public isPhoneVerified?: boolean;
+
+	@prop({
+		type: String,
+		enum: OnlineStatus,
+		default: OnlineStatus.OFFLINE,
+	})
+	public onlineStatus?: OnlineStatus;
 
 	public static async updateWallet(this: ReturnModelType<typeof User>, userId: string, amount: number) {
 		return this.findByIdAndUpdate(userId, { $inc: { walletBalance: amount } }, { new: true });
