@@ -627,6 +627,26 @@ export enum LogUser {
 	RIDER = 'rider',
 }
 
+export enum OrderCanceledBy {
+	USER = 'user',
+	SHOP = 'shop',
+	ADMIN = 'admin',
+}
+
+
+export enum LateOrderReason {
+  SHOP_PREPARATION_OVERDUE = 'shop_preparation_overdue',
+  PICKUP_OVERDUE = 'pickup_overdue',
+  DELIVERY_OVERDUE = 'delivery_overdue'
+}
+
+export enum UrgentOrderReason {
+	SHOP_INACTION = 'shop_inaction',
+	RIDER_INACTION = 'rider_inaction',
+	HIGH_VALUE_FIRST_ORDER = 'high_value_first_order',
+	ADJUSTED_ORDER_REQUEST_IGNORED = 'adjusted_order_request_ignored'
+}
+
 export enum ReplacementReason {
 	MISSING = 'missing_item',
 	WRONG = 'wrong_item',

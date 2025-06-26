@@ -1,6 +1,6 @@
 import { prop, Ref, modelOptions, Severity, Index } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { OrderType } from '../../../utilities/enum';
+import { LateOrderReason, OrderType, UrgentOrderReason } from '../../../utilities/enum';
 import { OrderCancel } from './embedded/order-cancel.model';
 import { User } from './user.model';
 import { Rider } from './rider.model';
@@ -66,8 +66,24 @@ export class Order extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isLateOrder?: boolean;
 
+	@prop({
+		type: [String],
+		enum: LateOrderReason,
+		default: [],
+	})
+	public lateOrderReasons?: LateOrderReason[];
+
+
 	@prop({ type: Boolean, default: false })
 	public isUrgentOrder?: boolean;
+
+	@prop({
+		type: [String],
+		enum: UrgentOrderReason,
+		default: [],
+	})
+	public urgentOrderReasons?: UrgentOrderReason[];
+
 
 	@prop({ type: Date, default: new Date() })
 	public processedAt?: Date;
