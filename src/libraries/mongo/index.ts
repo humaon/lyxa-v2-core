@@ -1,9 +1,5 @@
-import mongoose, { Connection, createConnection } from 'mongoose';
-import { applySoftDeletePlugin } from './plugins/soft-delete-plugin';
-import {initializeGlobalModels} from "./models";
-
-// Apply the soft delete plugin globally before any connections or models
-applySoftDeletePlugin();
+import { Connection, createConnection } from 'mongoose';
+import { initializeGlobalModels } from './models';
 
 // Track connection status
 let globalConnection: Connection | undefined;

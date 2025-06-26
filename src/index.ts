@@ -1,3 +1,7 @@
+// Apply the soft delete plugin globally before any connections or models
+import { applySoftDeletePlugin } from './libraries/mongo/plugins/soft-delete-plugin';
+applySoftDeletePlugin();
+
 import { LibraryManager } from './libraries';
 import { Container } from 'typedi';
 import mongoose from 'mongoose';
