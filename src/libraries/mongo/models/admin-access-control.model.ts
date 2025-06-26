@@ -1,7 +1,7 @@
 import { modelOptions, prop, pre, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import bcrypt from 'bcryptjs';
-import { AdminRole } from '../../../utilities/enum';
+import { AdminRole, ShopOnlineStatus } from '../../../utilities/enum';
 import { Admin } from './admin.model';
 import { Query } from 'mongoose';
 
@@ -17,14 +17,14 @@ async function hashPassword(password: string): Promise<string> {
 	next();
 })
 
-@pre<Query<any, AdminAccessControl>>('findOneAndUpdate', async function(next) {
+@pre<Query<any, AdminAccessControl>>('findOneAndUpdate', async function (next) {
 	const update = this.getUpdate() as Record<string, any>;
 	if (update?.password) {
-	  update.password = await hashPassword(update.password);
-	  this.setUpdate(update);
+		update.password = await hashPassword(update.password);
+		this.setUpdate(update);
 	}
 	next();
-  })
+})
 
 @modelOptions({ schemaOptions: { collection: 'adminAccessControls' } })
 export class AdminAccessControl extends TimeStamps {
@@ -39,4 +39,11 @@ export class AdminAccessControl extends TimeStamps {
 
 	@prop({ required: true, type: String, enum: AdminRole })
 	public role!: AdminRole;
+
+	@prop({
+		type: String,
+		enum: ShopOnlineStatus,
+		default: ShopOnlineStatus.OFFLINE,
+	})
+	public onlineStatus?: ShopOnlineStatus;
 }
