@@ -4,6 +4,7 @@ import { LateOrderReason, OrderType, UrgentOrderReason } from '../../../utilitie
 import { OrderCancel } from './embedded/order-cancel.model';
 import { User } from './user.model';
 import { Rider } from './rider.model';
+import { DeliveryFeeInformation } from './embedded/order-delivery-information.model';
 
 @modelOptions({
 	schemaOptions: {
@@ -47,6 +48,9 @@ export class Order extends TimeStamps {
 
 	@prop({ ref: () => Rider, index: true })
 	public rider?: Ref<Rider>;
+
+	@prop({ type: () => DeliveryFeeInformation })
+	public deliveryFeeInfromation?: DeliveryFeeInformation;
 
 	@prop({ type: Number })
 	public deliveredTimeInMinutes: number;
