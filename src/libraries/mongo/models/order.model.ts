@@ -50,7 +50,7 @@ export class Order extends TimeStamps {
 	public rider?: Ref<Rider>;
 
 	@prop({ type: () => DeliveryFeeInformation })
-	public deliveryFeeInfromation?: DeliveryFeeInformation;
+	public deliveryFeeInformation?: DeliveryFeeInformation;
 
 	@prop({ type: Number })
 	public deliveredTimeInMinutes: number;
