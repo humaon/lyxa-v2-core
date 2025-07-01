@@ -1,0 +1,18 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"outDir": "./dist/types",
+		"rootDir": "./src",
+		"lib": ["ES2022"]
+	},
+	"include": [
+		"src/utilities/validation/**/*",
+		"src/utilities/enum.ts"
+	],
+	"exclude": [
+		"dist",
+		"node_modules",
+		"**/*.test.ts",
+		"**/*.spec.ts"
+	]
+}
