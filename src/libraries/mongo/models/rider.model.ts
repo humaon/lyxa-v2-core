@@ -131,6 +131,9 @@ export class Rider extends TimeStamps {
 	@prop({ type: String, enum: ShiftType, default: ShiftType.DAY })
 	public shift?: ShiftType;
 
+	@prop({ type: Boolean, default: false })
+	public fullTimeEmployee: boolean;
+
 	@prop({ ref: () => Zone })
 	public zone?: Ref<Zone>;
 
