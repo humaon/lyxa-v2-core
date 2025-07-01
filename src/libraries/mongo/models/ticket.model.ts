@@ -4,7 +4,7 @@ import { User } from './user.model';
 import { Shop } from './shop.model';
 import { Order } from './order.model';
 import { Admin } from './admin.model';
-import { TicketType, TicketStatus } from '../../../utilities/enum';
+import { TicketType, TicketStatus, UserRef } from '../../../utilities/enum';
 import { Chatroom } from './chat-room.model';
 
 @pre<Ticket>('save', async function (next) {
@@ -50,14 +50,8 @@ export class Ticket extends TimeStamps {
 	@prop({ refPath: 'clientType', required: true })
 	public client!: Ref<User | Shop>;
 
-	@prop({ required: true, type: String, enum: ['User', 'Shop'] })
-	public clientType!: string;
-
-	@prop({ type: String, required: true })
-	public subject!: string;
-
-	@prop({ type: String })
-	public description?: string;
+	@prop({ required: true, type: String, enum: UserRef })
+	public clientType!: UserRef;
 
 	@prop({ ref: () => Order })
 	public order?: Ref<Order>;
@@ -86,12 +80,6 @@ export class Ticket extends TimeStamps {
 	@prop({ type: Number, min: 1, max: 5 })
 	public customerRating?: number;
 
-	@prop({ type: String })
-	public customerFeedback?: string;
-
 	@prop({ type: Number })
 	public agentScore?: number;
-
-	@prop({ type: [String], default: [] })
-	public tags?: string[];
 }
