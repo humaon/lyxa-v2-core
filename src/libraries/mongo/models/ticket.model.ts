@@ -7,25 +7,6 @@ import { Admin } from './admin.model';
 import { TicketType, TicketStatus, UserRef } from '../../../utilities/enum';
 import { Chatroom } from './chat-room.model';
 
-@pre<Ticket>('save', async function (next) {
-	if (this.isNew && !this.ticketId) {
-		const { CounterModel } = await import('.');
-
-		try {
-			const counter = await CounterModel.findOneAndUpdate(
-				{ counterType: 'ticket' },
-				{ $inc: { value: 1 } },
-				{ new: true, upsert: true }
-			);
-
-			const currentDate = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-			this.ticketId = `TKT-${currentDate}-${String(counter.value).padStart(4, '0')}`;
-		} catch (error) {
-			return next(error as Error);
-		}
-	}
-	next();
-})
 @modelOptions({
 	schemaOptions: {
 		collection: 'tickets',
