@@ -19,6 +19,7 @@ import { SubscriptionRegistry } from './libraries/event/registry/SubscriptionReg
 import { MapService, GoogleMapsService } from './libraries/map';
 import { CachedSettingsService } from './libraries/cache/settings';
 import { FCMService } from './libraries/firebase/fcmService';
+import { BullMQService } from './libraries/bullmq/bull-mq-service';
 
 export { ConfigurationOptions } from './libraries/configuration';
 export { EnvironmentConfigurationType } from './libraries/configuration/types/EnvironmentConfigurationType';
@@ -63,6 +64,11 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 	// Setup secret
 	const secretInstance = new SecretManagerService(configurationInstance, redisInstance);
 	Container.set(SecretManagerService, secretInstance);
+
+	// Setup BullMQ
+
+	const bullMQInstance = new BullMQService(redisInstance);
+	Container.set(BullMQService, bullMQInstance);
 
 	const mongoUrl = await getLibraries().getSecretsService().getKey('MONGO_URL');
 

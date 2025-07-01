@@ -26,6 +26,7 @@
 		"@types/twilio": "^3.19.3",
 		"amqplib": "^0.10.5",
 		"bcryptjs": "^3.0.2",
+		"bullmq": "^5.56.0",
 		"dayjs": "^1.11.13",
 		"firebase": "^11.1.0",
 		"firebase-admin": "^13.0.1",

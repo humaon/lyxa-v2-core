@@ -11,6 +11,7 @@ import { TokenRepository } from './auth/repository';
 import { MapService } from './map';
 import { CachedSettingsService } from './cache/settings';
 import { FCMService } from './firebase/fcmService';
+import { BullMQService } from './bullmq/bull-mq-service';
 
 @Service()
 export class LibraryManager {
@@ -52,5 +53,8 @@ export class LibraryManager {
 	}
 	public getFCMService(): FCMService {
 		return Container.get(FCMService);
+	}
+	public getBullMQService(): BullMQService {
+		return Container.get(BullMQService);
 	}
 }

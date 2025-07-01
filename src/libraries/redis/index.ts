@@ -6,7 +6,9 @@ export class RedisService {
 	private _redisClient!: Redis;
 
 	constructor(redisURL: string) {
-		this._redisClient = new Redis(redisURL);
+		this._redisClient = new Redis(redisURL, {
+			maxRetriesPerRequest: null,
+		});
 	}
 
 	get redisClient(): Redis {
