@@ -5,7 +5,15 @@ import { GeoLocation } from './shared/geo-location.model';
 import { RiderReview } from './rider-review.model';
 import { Zone } from './zone.model';
 import { Shop } from './shop.model';
-import { CreatedBy, Language, LiveStatus, RiderBagSize, RiderType, ShiftType, Status } from '../../../utilities/enum';
+import {
+	CreatedBy,
+	Language,
+	LiveStatus,
+	RiderBagSize,
+	RiderType,
+	ShiftType,
+	Status,
+} from '../../../utilities/enum';
 import { RiderEquipment } from './embedded/rider-equipment.model';
 import { Query } from 'mongoose';
 import { hashPassword } from '../../../utilities/common/password';
@@ -24,7 +32,6 @@ import { hashPassword } from '../../../utilities/common/password';
 	}
 	next();
 })
-
 @index({ location: '2dsphere' })
 @modelOptions({ schemaOptions: { collection: 'riders', timestamps: true } })
 export class Rider extends TimeStamps {
@@ -67,11 +74,14 @@ export class Rider extends TimeStamps {
 	@prop({ type: () => [String], default: [] })
 	public fcmToken?: string[];
 
-	@prop({ type: Date, default: Date.now })
+	@prop({ type: Date })
 	public lastLogin?: Date;
 
-	@prop({ type: Date, default: Date.now })
+	@prop({ type: Date })
 	public lastOnline?: Date;
+
+	@prop({ type: Date })
+	public lastActive?: Date;
 
 	@prop({ type: String })
 	public nationalIdDocument?: string;
