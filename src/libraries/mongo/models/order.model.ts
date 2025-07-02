@@ -53,6 +53,9 @@ export class Order extends TimeStamps {
 	public deliveryFeeInformation?: DeliveryFeeInformation;
 
 	@prop({ type: Number })
+	public estimatedDeliveredTimeInMinutes: number;
+
+	@prop({ type: Number })
 	public deliveredTimeInMinutes: number;
 
 	@prop({ type: String })
@@ -91,4 +94,7 @@ export class Order extends TimeStamps {
 
 	@prop({ type: Date, default: new Date() })
 	public processedAt?: Date;
+
+	@prop({ type: Boolean, default: false })
+    public isOrderReviewed?: boolean;
 }
