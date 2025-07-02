@@ -1,6 +1,6 @@
 import { prop, Ref } from '@typegoose/typegoose';
 import { Admin } from '../admin.model';
-import { LogUser } from '../../../../utilities/enum';
+import { LogUser, ReplacementReason } from '../../../../utilities/enum';
 import { LineItem } from '../line-item.model';
 
 export class OrderRefund {
@@ -14,11 +14,14 @@ export class OrderRefund {
 	@prop({ ref: () => Admin })
 	approvedBy: Ref<Admin>;
 
-	@prop({ type: Boolean, default: true })
+	@prop({ type: Boolean, default: false })
 	isFullRefund?: boolean;
 
+	@prop({ required: true, type: String, enum: ReplacementReason })
+	reason: ReplacementReason;
+
 	@prop({ type: String })
-	reason: string;
+	otherReason?: string;
 
 	@prop({ ref: () => LineItem, default: [] })
 	selectedLineItems?: Ref<LineItem>[];
