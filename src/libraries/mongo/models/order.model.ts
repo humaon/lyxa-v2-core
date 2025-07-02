@@ -80,7 +80,6 @@ export class Order extends TimeStamps {
 	})
 	public lateOrderReasons?: LateOrderReason[];
 
-
 	@prop({ type: Boolean, default: false })
 	public isUrgentOrder?: boolean;
 
@@ -90,7 +89,6 @@ export class Order extends TimeStamps {
 		default: [],
 	})
 	public urgentOrderReasons?: UrgentOrderReason[];
-
 
 	@prop({ type: Date, default: new Date() })
 	public processedAt?: Date;
