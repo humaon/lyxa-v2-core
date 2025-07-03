@@ -2,34 +2,76 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-console.log('🚀 Building Lyxa packages...');
+// Check command line arguments
+const args = process.argv.slice(2);
+const buildTypesOnly = args.includes('--types-only');
+const buildCoreOnly = args.includes('--core-only');
 
-// Clean previous builds
-console.log('🧹 Cleaning previous builds...');
-if (fs.existsSync('dist')) {
-  fs.rmSync('dist', { recursive: true, force: true });
+if (buildTypesOnly) {
+  console.log('🚀 Building Lyxa types package only...');
+} else if (buildCoreOnly) {
+  console.log('🚀 Building Lyxa core package only...');
+} else {
+  console.log('🚀 Building Lyxa packages...');
+}
+
+// Clean previous builds (only clean what we're building)
+if (buildTypesOnly) {
+  console.log('🧹 Cleaning types build...');
+  if (fs.existsSync('dist/types')) {
+    fs.rmSync('dist/types', { recursive: true, force: true });
+  }
+} else if (buildCoreOnly) {
+  console.log('🧹 Cleaning core build...');
+  if (fs.existsSync('dist/core')) {
+    fs.rmSync('dist/core', { recursive: true, force: true });
+  }
+} else {
+  console.log('🧹 Cleaning previous builds...');
+  if (fs.existsSync('dist')) {
+    fs.rmSync('dist', { recursive: true, force: true });
+  }
 }
 
 try {
-  // Build types first
-  console.log('📦 Building types package (@lyxa.ai/types)...');
-  execSync('tsc -p tsconfig.types.json', { stdio: 'inherit' });
-  createTypesPackageJson();
-  createTypesIndexFile();
+  if (buildTypesOnly || !buildCoreOnly) {
+    // Build types
+    console.log('📦 Compiling TypeScript for types package...');
+    execSync('tsc -p tsconfig.types.json', { stdio: 'inherit' });
+    console.log('✓ TypeScript compilation completed for types');
+    
+    createTypesPackageJson();
+    createTypesIndexFile();
+    console.log('✓ Types package created successfully');
+  }
 
-  // Build core package
-  console.log('📦 Building core package (@lyxa.ai/core)...');
-  execSync('tsc -p tsconfig.core.json', { stdio: 'inherit' });
-  createCorePackageJson();
+  if (buildCoreOnly || !buildTypesOnly) {
+    // Build core package
+    console.log('📦 Compiling TypeScript for core package...');
+    execSync('tsc -p tsconfig.json', { stdio: 'inherit' });
+    console.log('✓ TypeScript compilation completed for core');
+    
+    // createCorePackageJson();
+    console.log('✓ Core package created successfully');
+  }
 
-  console.log('✅ All packages built successfully!');
-  console.log('📁 Core package: ./dist/core/ -> @lyxa.ai/core');
-  console.log('📁 Types package: ./dist/types/ -> @lyxa.ai/types');
-  console.log('');
-  console.log('To publish:');
-  console.log('  npm run publish:types');
-  console.log('  npm run publish:core');
-  console.log('  npm run publish:all');
+  console.log('✅ Build completed successfully!');
+  
+  if (buildTypesOnly) {
+    console.log('📁 Types package: ./dist/types/ -> @lyxa.ai/types');
+    console.log('To publish: npm run publish:types');
+  } else if (buildCoreOnly) {
+    console.log('📁 Core package: ./dist/ -> @lyxa.ai/core');
+    console.log('To publish: npm run publish:core');
+  } else {
+    console.log('📁 Core package: ./dist/ -> @lyxa.ai/core');
+    console.log('📁 Types package: ./dist/types/ -> @lyxa.ai/types');
+    console.log('');
+    console.log('To publish:');
+    console.log('  npm run publish:types');
+    console.log('  npm run publish:core');
+    console.log('  npm run publish');
+  }
 } catch (error) {
   console.error('❌ Build failed:', error.message);
   process.exit(1);
@@ -127,10 +169,10 @@ function createTypesIndexFile() {
 // Exports all validation schemas and enums
 
 // Export validation schemas
-export * from './utilities/validation';
+export * from './utilities/validation/index.js';
 
 // Export enums
-export * from './utilities/enum';
+export * from './utilities/enum.js';
 `;
 
   fs.writeFileSync(
@@ -143,10 +185,10 @@ export * from './utilities/enum';
 // Exports all validation schemas and enums
 
 // Export validation schemas
-export * from './utilities/validation';
+export * from './utilities/validation/index.js';
 
 // Export enums  
-export * from './utilities/enum';
+export * from './utilities/enum.js';
 `;
 
   fs.writeFileSync(
@@ -155,79 +197,6 @@ export * from './utilities/enum';
   );
 
   console.log('✓ Created types index files');
-}
-
-function createCorePackageJson() {
-  const basePackage = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-  
-  // Create a clean core package without the build scripts that cause issues
-  const corePackage = {
-    name: basePackage.name, // Keep original name @lyxa.ai/core
-    version: basePackage.version,
-    description: basePackage.description,
-    author: basePackage.author,
-    license: basePackage.license,
-    main: 'index.js',
-    types: 'index.d.ts',
-    files: ['**/*'],
-    keywords: basePackage.keywords || ['lyxa', 'core', 'backend', 'typescript'],
-    dependencies: {
-      ...basePackage.dependencies,
-      '@lyxa.ai/types': `^${basePackage.version}`
-    },
-    publishConfig: {
-      access: 'public'
-    }
-    // Remove scripts that cause publishing issues
-  };
-
-  // Ensure the core directory exists
-  const coreDir = path.join('dist', 'core');
-  if (!fs.existsSync(coreDir)) {
-    fs.mkdirSync(coreDir, { recursive: true });
-  }
-
-  fs.writeFileSync(
-    path.join(coreDir, 'package.json'),
-    JSON.stringify(corePackage, null, 2)
-  );
-  
-  // Copy main README if it exists
-  if (fs.existsSync('README.md')) {
-    fs.copyFileSync('README.md', path.join(coreDir, 'README.md'));
-  } else {
-    // Create a basic README for core
-    const coreReadme = `# @lyxa.ai/core
-
-The Core system of the Lyxa services.
-
-## Installation
-
-\`\`\`bash
-npm install @lyxa.ai/core
-\`\`\`
-
-## Usage
-
-\`\`\`typescript
-import { /* your core functionality */ } from '@lyxa.ai/core';
-\`\`\`
-
-This package contains the full Lyxa core functionality for backend applications.
-It includes all libraries, utilities, and automatically includes @lyxa.ai/types.
-
-## Version
-
-Version: ${basePackage.version}
-`;
-
-    fs.writeFileSync(
-      path.join(coreDir, 'README.md'),
-      coreReadme
-    );
-  }
-
-  console.log(`✓ Created core package.json with ${Object.keys(corePackage.dependencies).length} dependencies`);
 }
 
 console.log('Build script completed successfully!');
