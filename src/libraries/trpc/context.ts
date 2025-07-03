@@ -1,7 +1,9 @@
 import { CreateHTTPContextOptions } from '@trpc/server/dist/adapters/standalone';
+import type { CreateWSSContextFnOptions } from '@trpc/server/adapters/ws';
 import { AuthEntityType } from '../auth';
 import jwt from 'jsonwebtoken';
 import { TokenType } from '../auth';
+import { request } from 'http';
 
 export interface EntityContext extends jwt.JwtPayload {
 	id: string;
@@ -20,6 +22,17 @@ export interface LyxaContextParams {
 export const createLyxaContext = async (
 	opts: CreateHTTPContextOptions
 ): Promise<CreateHTTPContextOptions & LyxaContextParams> => {
+	return {
+		...opts,
+		entity: undefined,
+		requestId: undefined,
+		tokenType: undefined,
+		usedRefreshToken: false,
+		tokenRenewed: false,
+	};
+};
+
+export const createLyxaWsContext = async (opts: CreateWSSContextFnOptions) => {
 	return {
 		...opts,
 		entity: undefined,
