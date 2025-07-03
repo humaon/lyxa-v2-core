@@ -8,6 +8,7 @@ import { randomBytes } from 'crypto';
 
 import { Coupon } from './coupon.model';
 import { User } from './user.model';
+import { LineItem } from './line-item.model';
 
 /**
  * Cart configuration model using Typegoose with automatic slug generation
@@ -87,4 +88,11 @@ export class Cart extends TimeStamps {
 
 	@prop({ ref: () => Coupon })
 	public coupon?: Ref<Coupon>;
+
+	@prop({
+		ref: () => LineItem,
+		foreignField: 'cart',
+		localField: '_id',
+	})
+	public lineItems: Ref<LineItem>[];
 }

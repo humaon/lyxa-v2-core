@@ -29,7 +29,7 @@ try {
   console.log('To publish:');
   console.log('  npm run publish:types');
   console.log('  npm run publish:core');
-  console.log('  npm run publish');
+  console.log('  npm run publish:all');
 } catch (error) {
   console.error('❌ Build failed:', error.message);
   process.exit(1);
@@ -47,7 +47,7 @@ function createTypesPackageJson() {
 
   // Only include dependencies that exist and are in our allowed list
   allowedDeps.forEach(dep => {
-    if (basePackage.dependencies[dep]) {
+    if (basePackage.dependencies && basePackage.dependencies[dep]) {
       typesDependencies[dep] = basePackage.dependencies[dep];
     }
   });
@@ -62,8 +62,6 @@ function createTypesPackageJson() {
     types: 'index.d.ts',
     files: ['**/*'],
     keywords: ['lyxa', 'types', 'validation', 'enums', 'typescript', 'frontend', 'backend'],
-    // Remove repository field to avoid git issues
-    // repository: basePackage.repository,
     dependencies: typesDependencies,
     publishConfig: {
       access: 'public'
@@ -162,8 +160,17 @@ export * from './utilities/enum';
 function createCorePackageJson() {
   const basePackage = JSON.parse(fs.readFileSync('package.json', 'utf8'));
   
+  // Create a clean core package without the build scripts that cause issues
   const corePackage = {
-    ...basePackage,
+    name: basePackage.name, // Keep original name @lyxa.ai/core
+    version: basePackage.version,
+    description: basePackage.description,
+    author: basePackage.author,
+    license: basePackage.license,
+    main: 'index.js',
+    types: 'index.d.ts',
+    files: ['**/*'],
+    keywords: basePackage.keywords || ['lyxa', 'core', 'backend', 'typescript'],
     dependencies: {
       ...basePackage.dependencies,
       '@lyxa.ai/types': `^${basePackage.version}`
@@ -171,7 +178,7 @@ function createCorePackageJson() {
     publishConfig: {
       access: 'public'
     }
-    // Keep repository field for core package as it represents the main package
+    // Remove scripts that cause publishing issues
   };
 
   // Ensure the core directory exists

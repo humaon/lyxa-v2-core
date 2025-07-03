@@ -1,6 +1,6 @@
 {
 	"name": "@lyxa.ai/core",
-	"version": "1.0.141",
+	"version": "1.0.145",
 	"description": "The Core system of the Lyxa services.",
 	"author": "elie <42282499+Internalizable@users.noreply.github.com>",
 	"license": "MIT",
@@ -11,13 +11,11 @@
 	"types": "dist/index.d.ts",
 	"scripts": {
 		"build": "node build.js",
-		"build:core": "tsc -p tsconfig.core.json",
-		"build:types": "tsc -p tsconfig.types.json",
 		"clean": "rimraf dist",
 		"prepare": "npm run build",
 		"start": "npx ts-node src/index.ts",
-		"publish:types": "npm run build:types && cd dist/types && npm publish",
-		"publish:core": "npm run build:core && cd dist/core && npm publish",
+		"publish:types": "npm run build && cd dist/types && npm publish",
+		"publish:core": "npm run build && cd dist/core && npm publish",
 		"publish": "npm run build && npm run publish:types && npm run publish:core"
 	},
 	"dependencies": {

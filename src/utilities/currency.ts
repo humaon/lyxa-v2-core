@@ -47,5 +47,5 @@ export const convertToSecondary = async (
 	roundTo?: number
 ): Promise<number> => {
 	exchangeRate = exchangeRate ?? (await getExchangeRate());
-	return roundCurrency(amount * (await getExchangeRate()), PaidCurrency.SECONDARY, roundTo);
+	return roundCurrency(amount * exchangeRate, PaidCurrency.SECONDARY, roundTo);
 };
