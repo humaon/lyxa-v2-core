@@ -48,11 +48,13 @@
 		"twilio": "^5.4.0",
 		"typedi": "^0.10.0",
 		"typescript": "^5.7.2",
+		"ws": "^8.18.3",
 		"zod": "^3.24.1"
 	},
 	"devDependencies": {
 		"@types/mapbox__polyline": "^1.0.5",
 		"@types/mime-types": "^2.1.4",
+		"@types/ws": "^8.18.1",
 		"prettier": "3.5.3"
 	}
 }
