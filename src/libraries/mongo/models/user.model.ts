@@ -9,7 +9,6 @@ import { Subscription } from './subscription.model';
 import { OnlineStatus, ShopOnlineStatus, Status } from '../../../utilities/enum';
 import { OTPFields } from './embedded/otp-fields.model';
 
-@index({ location: '2dsphere' })
 @modelOptions({ schemaOptions: { collection: 'users' } })
 export class User extends TimeStamps {
 	@prop({ required: true, ref: () => CoreUser })
