@@ -72,6 +72,9 @@ export class RegularOrder extends Order {
 	@prop({ type: RegularOrderFinance })
 	public adjustedFinance?: RegularOrderFinance;
 
+	@prop({ type: Number, required: true })
+	public earnedLoyaltyPoints!: number
+
 	  @prop({
 		ref: ()=> LineItem,
 		foreignField: 'cart',
