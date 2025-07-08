@@ -36,7 +36,7 @@ export class VendorAccessControl extends TimeStamps {
     public parent?: Ref<Parent>
 
     @prop({ ref: () => Vendor, default: []})
-    public vendor?: Ref<Vendor>[]
+    public vendors?: Ref<Vendor>[]
 
     @prop({ required: true, type: String, enum: VendorRole }) 
     public role!: VendorRole
