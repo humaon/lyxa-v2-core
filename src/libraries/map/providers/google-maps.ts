@@ -9,6 +9,7 @@ import {
 	IWaypointDistanceInfo,
 } from '../interfaces/IMapService';
 import * as polyline from '@mapbox/polyline';
+import { TRPCError } from '@trpc/server';
 
 export class GoogleMapsService implements IMapService {
 	private _apiKey: string | undefined;
@@ -31,16 +32,10 @@ export class GoogleMapsService implements IMapService {
 			return { distance, duration };
 		} catch (error) {
 			console.error(`Error in getDistanceInfo: ${error}`);
-			return {
-				distance: {
-					text: '',
-					value: 0,
-				},
-				duration: {
-					text: '',
-					value: 0,
-				},
-			};
+			throw new TRPCError({
+				code: 'INTERNAL_SERVER_ERROR',
+				message: 'Failed to fetch distance information from Google Maps API.',
+			});
 		}
 	}
 
@@ -91,36 +86,10 @@ export class GoogleMapsService implements IMapService {
 			return { distance, duration, legs, overviewPolyline };
 		} catch (error) {
 			console.error(`Error in getWaypointsDistanceInfo: ${error}`);
-			return {
-				distance: {
-					text: '',
-					value: 0,
-				},
-				duration: {
-					text: '',
-					value: 0,
-				},
-				legs: [
-					{
-						distance: {
-							text: '',
-							value: 0,
-						},
-						duration: {
-							text: '',
-							value: 0,
-						},
-						overviewPolyline: [
-							[0, 0],
-							[1, 1],
-						],
-					},
-				],
-				overviewPolyline: [
-					[0, 0],
-					[1, 1],
-				],
-			};
+			throw new TRPCError({
+				code: 'INTERNAL_SERVER_ERROR',
+				message: 'Failed to fetch waypoint distance information from Google Maps API.',
+			});
 		}
 	}
 }
