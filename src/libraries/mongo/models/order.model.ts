@@ -4,6 +4,7 @@ import { LateOrderReason, OrderType, UrgentOrderReason } from '../../../utilitie
 import { OrderCancel } from './embedded/order-cancel.model';
 import { User } from './user.model';
 import { Rider } from './rider.model';
+import { DeliveryFeeInformation } from './embedded/order-delivery-information.model';
 
 @modelOptions({
 	schemaOptions: {
@@ -48,6 +49,12 @@ export class Order extends TimeStamps {
 	@prop({ ref: () => Rider, index: true })
 	public rider?: Ref<Rider>;
 
+	@prop({ type: () => DeliveryFeeInformation })
+	public deliveryFeeInformation?: DeliveryFeeInformation;
+
+	@prop({ type: Number })
+	public estimatedDeliveredTimeInMinutes: number;
+
 	@prop({ type: Number })
 	public deliveredTimeInMinutes: number;
 
@@ -73,7 +80,6 @@ export class Order extends TimeStamps {
 	})
 	public lateOrderReasons?: LateOrderReason[];
 
-
 	@prop({ type: Boolean, default: false })
 	public isUrgentOrder?: boolean;
 
@@ -84,7 +90,9 @@ export class Order extends TimeStamps {
 	})
 	public urgentOrderReasons?: UrgentOrderReason[];
 
-
 	@prop({ type: Date, default: new Date() })
 	public processedAt?: Date;
+
+	@prop({ type: Boolean, default: false })
+    public isOrderReviewed?: boolean;
 }

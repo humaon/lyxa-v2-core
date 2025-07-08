@@ -3,7 +3,7 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { User } from './user.model';
 import { Admin } from './admin.model';
 import { Shop } from './shop.model';
-import { MessageSender } from '../../../utilities/enum';
+import { UserRef } from '../../../utilities/enum';
 import { Rider } from './rider.model';
 import { Chatroom } from './chat-room.model';
 
@@ -22,8 +22,8 @@ export class Message extends TimeStamps {
 	@prop({ required: true, type: String })
 	public content!: string;
 
-	@prop({ required: true, type: String, enum: MessageSender })
-	public senderType!: MessageSender;
+	@prop({ required: true, type: String, enum: UserRef })
+	public senderType!: UserRef;
 
 	@prop({ refPath: 'senderType' })
 	public sender!: Ref<User | Admin | Shop | Rider>;
@@ -33,10 +33,4 @@ export class Message extends TimeStamps {
 
 	@prop({ type: Date })
 	public readAt?: Date;
-
-	@prop({ type: String })
-	public attachmentUrl?: string;
-
-	@prop({ type: String, enum: ['TEXT', 'IMAGE', 'FILE'] })
-	public messageType?: string;
 }

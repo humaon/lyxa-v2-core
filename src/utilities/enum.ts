@@ -672,7 +672,7 @@ export enum TicketStatus {
 	RESOLVED = 'resolved',
 }
 
-export enum MessageSender {
+export enum UserRef {
 	User = 'User',
 	Admin = 'Admin',
 	Shop = 'Shop',
