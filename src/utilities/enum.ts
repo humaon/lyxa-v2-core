@@ -321,6 +321,15 @@ export enum ShopRole {
 	SHOP_ORDER_MANAGER = 'shop_order_manager',
 }
 
+export enum VendorRole {
+	PARENT = 'parent',
+	PARENT_MANAGER = 'parent_manager',
+	PARENT_ORDER_MANAGER = 'parent_order_manager',
+	VENDOR = 'vendor',
+	VENDOR_MANAGER = 'vendor_manager',
+	VENDOR_ORDER_MANAGER = 'vendor_order_manager',
+}
+
 export enum BannerClickType {
 	LINK = 'link',
 	SHOP = 'shop',
