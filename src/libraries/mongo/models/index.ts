@@ -96,6 +96,8 @@ import { Message } from './message.model';
 import { AgentPerformance } from './agent-performance.model';
 import { Chatroom } from './chat-room.model';
 import {initializeRefreshTokenModel} from "../../auth";
+import { ServiceParent } from './service-parent.model';
+import { Vendor } from './vendor.model';
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -495,3 +497,9 @@ export const ChatroomModel: ReturnModelType<typeof Chatroom> = getModelForClass(
 export * from './chat-room.model';
 
 export * from './embedded/chat-participant.model';
+
+export const ServiceParentModel: ReturnModelType<typeof ServiceParent> = getModelForClass(ServiceParent);
+export * from './service-parent.model';
+
+export const VendorModel: ReturnModelType<typeof Vendor> = getModelForClass(Vendor);
+export * from './vendor.model';
