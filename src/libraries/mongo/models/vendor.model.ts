@@ -21,7 +21,7 @@ import slugify from 'slugify';
 	if (this.isNew || typeof this.sortingOrder === 'undefined') {
 		try {
 			// Find the maximum sortingOrder for shops with the same itemType that aren't deleted
-			const maxSortingOrder = await ShopModel.aggregate<{ maxSortingOrder: number }>([
+			const maxSortingOrder = await VendorModel.aggregate<{ maxSortingOrder: number }>([
 				{
 					$group: {
 						_id: null,
