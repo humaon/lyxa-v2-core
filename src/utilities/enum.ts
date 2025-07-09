@@ -693,3 +693,9 @@ export enum ChatroomType {
 	DIRECT = 'DIRECT',
 	ORDER_CHAT = 'ORDER_CHAT',
 }
+
+export enum Service {
+	LAUNDRY = 'Laundry',
+	PEST_CONTROL = 'Pest Control',
+	SALON = 'Salon'
+}
