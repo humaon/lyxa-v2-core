@@ -1,5 +1,5 @@
-import { Service, Inject, Container } from 'typedi';
-import { ConnectionStore } from './connection.store';
+import { Service, Container } from 'typedi';
+import { ConnectionStore, connectionStore } from './connection.store';
 import { mongoose } from '@typegoose/typegoose';
 import { UserRef } from '../../utilities/enum';
 import { ConnectionInfo } from '../../utilities/connection.types';
@@ -10,8 +10,8 @@ export class SocketManager {
 	private readonly store: ConnectionStore;
 	private readonly instanceId = `instance-${process.pid}-${Date.now()}`;
 
-	constructor(@Inject(() => ConnectionStore) store: ConnectionStore) {
-		this.store = store;
+	constructor() {
+		this.store = connectionStore;
 	}
 
 	public subscribeUser(
