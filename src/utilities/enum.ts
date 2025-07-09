@@ -640,18 +640,17 @@ export enum OrderCanceledBy {
 	ADMIN = 'admin',
 }
 
-
 export enum LateOrderReason {
-  SHOP_PREPARATION_OVERDUE = 'shop_preparation_overdue',
-  PICKUP_OVERDUE = 'pickup_overdue',
-  DELIVERY_OVERDUE = 'delivery_overdue'
+	SHOP_PREPARATION_OVERDUE = 'shop_preparation_overdue',
+	PICKUP_OVERDUE = 'pickup_overdue',
+	DELIVERY_OVERDUE = 'delivery_overdue',
 }
 
 export enum UrgentOrderReason {
 	SHOP_INACTION = 'shop_inaction',
 	RIDER_INACTION = 'rider_inaction',
 	HIGH_VALUE_FIRST_ORDER = 'high_value_first_order',
-	ADJUSTED_ORDER_REQUEST_IGNORED = 'adjusted_order_request_ignored'
+	ADJUSTED_ORDER_REQUEST_IGNORED = 'adjusted_order_request_ignored',
 }
 
 export enum ReplacementReason {
@@ -677,21 +676,25 @@ export enum TicketType {
 
 export enum TicketStatus {
 	PENDING = 'pending',
-	ONGOING = 'ongoing',
 	RESOLVED = 'resolved',
+	ONGOING = 'ongoing',
 }
 
 export enum UserRef {
-	User = 'User',
-	Admin = 'Admin',
-	Shop = 'Shop',
-	Rider = 'Rider',
+	USER = 'User',
+	ADMIN = 'Admin',
+	SHOP = 'Shop',
+	RIDER = 'Rider',
 }
 
 export enum ChatroomType {
-	TICKET = 'TICKET',
-	DIRECT = 'DIRECT',
-	ORDER_CHAT = 'ORDER_CHAT',
+	TICKET = 'ticket',
+	DIRECT = 'direct',
+}
+
+export enum SocketEventType {
+	MESSAGE_RECEIVED = 'message.received',
+	TICKET_NOTIFICATION = 'ticket.notification',
 }
 
 export enum Service {
