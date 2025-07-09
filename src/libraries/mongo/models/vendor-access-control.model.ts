@@ -1,10 +1,10 @@
 import { index, modelOptions, pre, prop, Ref } from "@typegoose/typegoose";
 import { TimeStamps } from "@typegoose/typegoose/lib/defaultClasses";
-import { Parent } from "./parent.model";
 import { Vendor } from "./vendor.model";
 import { VendorRole } from "../../../utilities/enum";
 import { hashPassword } from "../../../utilities/common/password";
 import { Query } from "mongoose";
+import { ServiceParent } from "./service-parent.model";
 
 @pre<VendorAccessControl>('save', async function (next) {
     if (this.isModified('password')) {
@@ -32,8 +32,8 @@ export class VendorAccessControl extends TimeStamps {
     @prop({ required: true, type: String, minlength: 8 })
     public password!: string
 
-    @prop({ required: true, ref: () => Parent })
-    public parent?: Ref<Parent>
+    @prop({ required: true, ref: () => ServiceParent })
+    public parent?: Ref<ServiceParent>
 
     @prop({ ref: () => Vendor, default: []})
     public vendors?: Ref<Vendor>[]
