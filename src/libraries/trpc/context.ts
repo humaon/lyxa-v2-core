@@ -44,3 +44,4 @@ export const createLyxaWsContext = async (opts: CreateWSSContextFnOptions) => {
 };
 
 export type LyxaContext = Awaited<ReturnType<typeof createLyxaContext>>;
+export type LyxaWSContext = Awaited<ReturnType<typeof createLyxaWsContext>>;
