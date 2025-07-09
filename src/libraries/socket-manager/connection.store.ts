@@ -1,5 +1,7 @@
+import { Service, Container } from 'typedi';
 import { ConnectionInfo } from '../../utilities/connection.types';
 
+@Service()
 export class ConnectionStore {
 	private connections: Map<string, ConnectionInfo> = new Map();
 	private entityConnections: Map<string, string[]> = new Map();
@@ -48,3 +50,5 @@ export class ConnectionStore {
 		this.entityConnections.clear();
 	}
 }
+
+export const connectionStore = Container.get(ConnectionStore);
