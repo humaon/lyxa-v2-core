@@ -100,6 +100,7 @@ import { ServiceParent } from './service-parent.model';
 import { Vendor } from './vendor.model';
 import { VendorAccessControl } from './vendor-access-control.model';
 import { ServiceCategory } from './service-category.model';
+import { ServicePackage } from './service-package.model';
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -506,8 +507,13 @@ export * from './service-parent.model';
 export const VendorModel: ReturnModelType<typeof Vendor> = getModelForClass(Vendor);
 export * from './vendor.model';
 
+export const VendorAccessControlModel: ReturnModelType<typeof VendorAccessControl> = getModelForClass(VendorAccessControl);
+export * from './vendor-access-control.model';
+
 export const ServiceCategoryModel: ReturnModelType<typeof ServiceCategory> = getModelForClass(ServiceCategory);
 export * from './service-category.model'; 
 
-export const VendorAccessControlModel: ReturnModelType<typeof VendorAccessControl> = getModelForClass(VendorAccessControl);
-export * from './vendor-access-control.model';
+export const ServicePackageModel: ReturnModelType<typeof ServicePackage> = getModelForClass(ServicePackage);
+export * from './service-package.model'; 
+
+
