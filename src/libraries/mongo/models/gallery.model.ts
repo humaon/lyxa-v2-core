@@ -22,3 +22,21 @@ export class Gallery extends TimeStamps {
 	@prop({ type: [String], default: [] })
 	public brands?: string[];
 }
+
+// Apply this in mongodb atlas search index
+// {
+//   "mappings": {
+//     "dynamic": false,
+//     "fields": {
+//       "title": {
+//         "type": "string"
+//       },
+//       "tags": {
+//         "type": "string"
+//       },
+//       "brands": {
+//         "type": "string"
+//       }
+//     }
+//   }
+// }
