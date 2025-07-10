@@ -5,4 +5,4 @@ import timezone from 'dayjs/plugin/timezone';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-const LyxaTimezone = dayjs.tz.guess();
+export const LyxaTimezone = dayjs.tz.guess();
