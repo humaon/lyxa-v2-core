@@ -7,7 +7,7 @@ import { Address } from './shared/address.model';
 import { WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
 import { Zone } from './zone.model';
-import { VendorModel } from '.';
+import { ServiceParent, VendorModel } from '.';
 import slugify from 'slugify';
 
 @modelOptions({
@@ -66,8 +66,8 @@ export class Vendor extends TimeStamps {
 	@prop({ unique: true, type: String })
 	public slug?: string;
 
-	@prop({ required: true, ref: () => Parent })
-	public parent: Ref<Parent>;
+	@prop({ required: true, ref: () => ServiceParent })
+	public parent: Ref<ServiceParent>;
 
 	@prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
 	public status!: Status;
