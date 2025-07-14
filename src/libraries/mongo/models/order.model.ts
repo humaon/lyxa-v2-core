@@ -16,31 +16,17 @@ import { DeliveryFeeInformation } from './embedded/order-delivery-information.mo
 	options: { allowMixed: Severity.ALLOW },
 })
 @index({ 'deliveryAddress.location': '2dsphere' })
-@index({ user: 1 })
-@index({ processedAt: 1 })
-@index({ status: 1, processedAt: 1 })
-@index({ shop: 1, status: 1, processedAt: 1 })
-@index({ parent: 1, status: 1, processedAt: 1 })
-@index({ status: 1, processedAt: 1, orderType: 1, itemType: 1 })
-@index({ shop: 1, status: 1, isLateOrder: 1, lateOrderReasons: 1, processedAt: 1 })
-@index({ status: 1, isLateOrder: 1, lateOrderReasons: 1, processedAt: 1 })
-@index({ status: 1, isEndorseLossApplied: 1, processedAt: 1 })
-@index({ orderType: 1, status: 1, isEndorseLossApplied: 1, processedAt: 1 })
-@index({ shop: 1, status: 1, isReplacementOrder: 1, processedAt: 1 })
-@index({ orderType: 1, status: 1, isReplacementOrder: 1, processedAt: 1 })
-@index({ shop: 1, status: 1, marketings: 1, processedAt: 1 })
-@index({ rider: 1, status: 1, isEndorseLossApplied: 1, processedAt: 1 })
+@index({ user: 1, status: 1, processedAt: -1 })
+@index({ shop: 1, status: 1, processedAt: -1 })
+@index({ parent: 1, status: 1, processedAt: -1 })
+@index({ orderType: 1, status: 1, processedAt: -1 })
+@index({ status: 1, isLateOrder: 1, lateOrderReasons: 1, processedAt: -1 })
+@index({ status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ status: 1, isReplacementOrder: 1, processedAt: -1 })
 @index({
-	shop: 1,
-	status: 1,
 	'statusTimeline.status': 1,
 	'statusTimeline.timestamp': 1,
-})
-@index({
-	parent: 1,
 	status: 1,
-	'statusTimeline.status': 1,
-	'statusTimeline.timestamp': 1,
 })
 export class Order extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
