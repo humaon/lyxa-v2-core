@@ -20,14 +20,11 @@ import { DeliveryFeeInformation } from './embedded/order-delivery-information.mo
 @index({ shop: 1, status: 1, processedAt: -1 })
 @index({ parent: 1, status: 1, processedAt: -1 })
 @index({ orderType: 1, status: 1, processedAt: -1 })
-@index({ status: 1, isLateOrder: 1, lateOrderReasons: 1, processedAt: -1 })
-@index({ status: 1, isEndorseLossApplied: 1, processedAt: -1 })
-@index({ status: 1, isReplacementOrder: 1, processedAt: -1 })
-@index({
-	'statusTimeline.status': 1,
-	'statusTimeline.timestamp': 1,
-	status: 1,
-})
+@index({ orderType: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ itemType: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ shop: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ parent: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ rider: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
 export class Order extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public orderId: string;
