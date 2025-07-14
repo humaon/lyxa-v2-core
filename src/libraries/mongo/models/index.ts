@@ -101,6 +101,7 @@ import { Vendor } from './vendor.model';
 import { VendorAccessControl } from './vendor-access-control.model';
 import { ServiceCategory } from './service-category.model';
 import { ServicePackage } from './service-package.model';
+import { TeamMember } from './team-member.model';
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -515,3 +516,6 @@ export * from './service-category.model';
 
 export const ServicePackageModel: ReturnModelType<typeof ServicePackage> = getModelForClass(ServicePackage);
 export * from './service-package.model';
+
+export const TeamMemberModel: ReturnModelType<typeof TeamMember> = getModelForClass(TeamMember)
+export * from './team-member.model'
