@@ -1,4 +1,4 @@
-import { CreateHTTPContextOptions } from '@trpc/server/dist/adapters/standalone';
+import { CreateHTTPContextOptions } from '@trpc/server/adapters/standalone';
 import type { CreateWSSContextFnOptions } from '@trpc/server/adapters/ws';
 import { AuthEntityType } from '../auth';
 import jwt from 'jsonwebtoken';

@@ -1,6 +1,6 @@
 {
 	"name": "@lyxa.ai/core",
-	"version": "1.0.162",
+	"version": "1.0.162-test",
 	"description": "The Core system of the Lyxa services.",
 	"author": "elie <42282499+Internalizable@users.noreply.github.com>",
 	"license": "MIT",
@@ -20,8 +20,8 @@
 	"dependencies": {
 		"@google-cloud/secret-manager": "^5.6.0",
 		"@mapbox/polyline": "^1.2.1",
-		"@trpc/client": "^10.45.2",
-		"@trpc/server": "^10.45.2",
+		"@trpc/client": "^11.4.3",
+		"@trpc/server": "^11.4.3",
 		"@typegoose/typegoose": "^12.10.1",
 		"@types/amqplib": "^0.10.7",
 		"@types/node": "^22.10.2",

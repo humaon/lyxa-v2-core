@@ -1,5 +1,5 @@
 import { Service } from 'typedi';
-import { createTRPCProxyClient, httpBatchLink } from '@trpc/client';
+import { createTRPCClient, httpBatchLink } from '@trpc/client';
 import { AnyRouter } from '@trpc/server';
 import { SecretManagerService } from '../secrets';
 
@@ -16,6 +16,7 @@ export class MicroServiceDispatcher {
 		customURL?: string,
 		options?: {
 			headers?: Record<string, string>;
+			transformer?: any;
 		}
 	) {
 		const deploymentURL =
@@ -30,12 +31,12 @@ export class MicroServiceDispatcher {
 			throw new Error('The requested service does not have a configured secret URL');
 		}
 
-		// @ts-ignore
-		return createTRPCProxyClient<T>({
+		return createTRPCClient<T>({
 			links: [
 				httpBatchLink({
 					url: deploymentURL,
 					headers: async () => options?.headers ?? {},
+					transformer: options?.transformer,
 				}),
 			],
 			//special http request header that has a token
