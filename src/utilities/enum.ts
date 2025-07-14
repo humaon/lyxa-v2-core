@@ -702,3 +702,9 @@ export enum Service {
 	PEST_CONTROL = 'Pest Control',
 	SALON = 'Salon'
 }
+
+export enum TeamMemberStatus {
+	AVAILABLE = 'available',
+	BUSY = 'busy',
+	FULLY_BOOKED = 'fully_booked'
+}

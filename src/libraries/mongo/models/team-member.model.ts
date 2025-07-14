@@ -1,6 +1,8 @@
 import { prop, Ref, modelOptions } from '@typegoose/typegoose';
 import { Vendor } from './vendor.model';
 import { ServicePackage } from './service-package.model';
+import { TeamMemberStatus } from '../../../utilities/enum';
+
 
 @modelOptions({ schemaOptions: { collection: 'teamMembers', timestamps: true } })
 export class TeamMember {
@@ -31,6 +33,6 @@ export class TeamMember {
   @prop({ default: 0 })
   public averageRating?: number;
 
-  @prop({ default: 'available', enum: ['available', 'busy', 'fully_booked'] })
-  public status?: 'available' | 'busy' | 'fully_booked';
+  @prop({ enum: TeamMemberStatus, default: 'available', })
+  public status?: string
 }
