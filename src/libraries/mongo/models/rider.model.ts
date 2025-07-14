@@ -5,18 +5,18 @@ import { GeoLocation } from './shared/geo-location.model';
 import { RiderReview } from './rider-review.model';
 import { Zone } from './zone.model';
 import { Shop } from './shop.model';
-import {
-	CreatedBy,
-	Language,
-	LiveStatus,
-	RiderBagSize,
-	RiderType,
-	ShiftType,
-	Status,
-} from '../../../utilities/enum';
+import { CreatedBy, Language, LiveStatus, RiderBagSize, ShiftType, Status } from '../../../utilities/enum';
 import { RiderEquipment } from './embedded/rider-equipment.model';
 import { Query } from 'mongoose';
 import { hashPassword } from '../../../utilities/common/password';
+
+export class CashInHand {
+	@prop({ type: Number, default: 0 })
+	public amount?: number;
+
+	@prop({ type: Number, default: 0 })
+	public secondaryAmount?: number;
+}
 
 @pre<Rider>('save', async function (next) {
 	if (this.isModified('password')) {
@@ -48,9 +48,6 @@ export class Rider extends TimeStamps {
 	public password!: string;
 
 	@prop({ type: String })
-	public gender?: string;
-
-	@prop({ type: String })
 	public countryCode?: string;
 
 	@prop({ type: String, enum: Language, default: Language.EN })
@@ -59,7 +56,7 @@ export class Rider extends TimeStamps {
 	@prop({ type: String })
 	public number?: string;
 
-	@prop({ type: String, enum: Status, default: Status.INACTIVE })
+	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;
 
 	@prop({ type: Date })
@@ -137,9 +134,6 @@ export class Rider extends TimeStamps {
 	@prop({ ref: () => Zone })
 	public zone?: Ref<Zone>;
 
-	@prop({ type: String, enum: RiderType, default: RiderType.LYXA_RIDER })
-	public riderType?: RiderType;
-
 	@prop({ type: String, enum: RiderBagSize, default: RiderBagSize.REGULAR })
 	public bagSize?: RiderBagSize;
 
@@ -148,6 +142,15 @@ export class Rider extends TimeStamps {
 
 	@prop({ type: String })
 	public riderNationality?: string;
+
+	@prop({
+		type: CashInHand,
+		default: () => ({
+			amount: 0,
+			secondaryAmount: 0,
+		}),
+	})
+	public cashInHand?: CashInHand;
 
 	@prop({ type: Boolean, default: false })
 	public isCashSettlementLimitReached?: boolean;
