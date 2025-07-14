@@ -1,10 +1,11 @@
-import { modelOptions, prop, Ref, Index } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref, index } from '@typegoose/typegoose';
 import { BaseReview } from './base/base-review.model';
 import { Shop } from './shop.model';
 import { Parent } from './parent.model';
 
-@Index({ shop: 1 })
 @modelOptions({ schemaOptions: { collection: 'shopReviews' } })
+@index({ shop: 1, createdAt: 1 }, { partialFilterExpression: { deletedAt: null } })
+@index({ parent: 1, createdAt: 1 }, { partialFilterExpression: { deletedAt: null } })
 export class ShopReview extends BaseReview {
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;

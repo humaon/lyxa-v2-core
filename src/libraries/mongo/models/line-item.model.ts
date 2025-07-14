@@ -28,6 +28,7 @@ import { Marketing } from './marketing.model';
 @index({ cart: 1, user: 1 })
 @index({ product: 1 })
 @index({ shop: 1, deletedAt: 1 })
+@index({ shop: 1, createdAt: 1 })
 export class LineItem extends TimeStamps {
 	@prop({ required: true, ref: () => Cart })
 	public cart!: Ref<Cart>;

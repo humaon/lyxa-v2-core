@@ -1,4 +1,4 @@
-import { modelOptions, prop, Ref, Severity, Index, pre } from '@typegoose/typegoose';
+import { modelOptions, prop, Ref, Severity, index, pre } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ItemType, ShopOnlineStatus, Status } from '../../../utilities/enum';
 import { Brand } from './brand.model';
@@ -16,8 +16,9 @@ import slugify from 'slugify';
 	schemaOptions: { collection: 'shops' },
 	options: { allowMixed: Severity.ALLOW },
 })
-@Index({ name: 1, itemType: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
-@Index({ parent: 1, status: 1, isVisibleToUser: 1, deletedAt: 1 })
+@index({ name: 1, itemType: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
+@index({ parent: 1, status: 1, isVisibleToUser: 1 }, { partialFilterExpression: { deletedAt: null } })
+@index({ status: 1, createdAt: 1 }, { partialFilterExpression: { deletedAt: null } })
 @pre<Shop>('save', async function (next) {
 	// Only set sortingOrder if it's a new document or sortingOrder is not set
 	if (this.isNew || typeof this.sortingOrder === 'undefined') {
@@ -185,14 +186,14 @@ export class Shop extends TimeStamps {
 	public bestSellerCategoryTitle?: string;
 
 	@prop({ required: true, type: () => Boolean })
-	public orderCapacityEnabled!: boolean
+	public orderCapacityEnabled!: boolean;
 
-	@prop({ default: 0, type: () => Number})
+	@prop({ default: 0, type: () => Number })
 	public avgRating?: number;
 
-	@prop({default: 0,type: ()=> Number})
-	public ordersCount?: number
+	@prop({ default: 0, type: () => Number })
+	public ordersCount?: number;
 
-	@prop({default: 0,type: ()=> Number})
-	public customersCount?: number
+	@prop({ default: 0, type: () => Number })
+	public customersCount?: number;
 }

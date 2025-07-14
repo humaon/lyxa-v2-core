@@ -32,8 +32,9 @@ import { hashPassword } from '../../../utilities/common/password';
 	}
 	next();
 })
-@index({ location: '2dsphere' })
 @modelOptions({ schemaOptions: { collection: 'riders', timestamps: true } })
+@index({ location: '2dsphere' })
+@index({ status: 1, createdAt: 1, location: 1 }, { partialFilterExpression: { deletedAt: null } })
 export class Rider extends TimeStamps {
 	@prop({ type: String, required: true })
 	public name!: string;
