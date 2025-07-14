@@ -18,7 +18,7 @@ import slugify from 'slugify';
 })
 @index({ name: 1, itemType: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 @index({ parent: 1, status: 1, isVisibleToUser: 1 }, { partialFilterExpression: { deletedAt: null } })
-@index({ status: 1, createdAt: 1 }, { partialFilterExpression: { deletedAt: null } })
+@index({ status: 1, createdAt: -1 }, { partialFilterExpression: { deletedAt: null } })
 @pre<Shop>('save', async function (next) {
 	// Only set sortingOrder if it's a new document or sortingOrder is not set
 	if (this.isNew || typeof this.sortingOrder === 'undefined') {

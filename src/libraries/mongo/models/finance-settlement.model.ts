@@ -9,12 +9,8 @@ import { Admin } from './admin.model';
 import { Parent } from './parent.model';
 
 @modelOptions({ schemaOptions: { collection: 'financeSettlements' } })
-@index({ settlementType: 1, createdAt: 1 })
-@index({ accountType: 1, settlementType: 1, createdAt: 1 })
-@index({ accountType: 1, rider: 1, settlementType: 1, createdAt: 1 })
-@index({ accountType: 1, shop: 1, settlementType: 1, createdAt: 1 })
-@index({ settlementType: 1, parent: 1, shop: 1, createdAt: 1 })
-@index({ settlementType: 1, itemType: 1, createdAt: 1 })
+@index({ settlementType: 1, createdAt: -1 })
+@index({ accountType: 1, settlementType: 1, createdAt: -1 })
 export class FinanceSettlement extends TimeStamps {
 	@prop({ required: true, type: String, enum: AccountType })
 	public accountType!: AccountType;
