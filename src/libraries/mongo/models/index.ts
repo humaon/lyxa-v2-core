@@ -514,6 +514,4 @@ export const ServiceCategoryModel: ReturnModelType<typeof ServiceCategory> = get
 export * from './service-category.model'; 
 
 export const ServicePackageModel: ReturnModelType<typeof ServicePackage> = getModelForClass(ServicePackage);
-export * from './service-package.model'; 
-
-
+export * from './service-package.model';

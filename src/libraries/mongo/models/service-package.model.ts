@@ -1,6 +1,6 @@
 import { Index, modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { Service, Status } from '../../../utilities/enum';
+import { Status } from '../../../utilities/enum';
 import { Vendor } from './vendor.model';
 import { ServiceCategory } from './service-category.model';
 
@@ -19,10 +19,10 @@ export class ServicePackage extends TimeStamps {
     @prop({ required: true, ref: () => ServiceCategory })
     public category!: Ref<ServiceCategory>;
 
-    @prop({ required: true, type: Number, min: 0 })
+    @prop({ required: true, type: Number, min: 1 })
     public price!: number;
 
-    @prop({ required: true, type: Number, min: 0 })
+    @prop({ required: true, type: Number, min: 1 })
     public secondaryPrice!: number;
 
     @prop({ required: true, type: Number, min: 0 })
