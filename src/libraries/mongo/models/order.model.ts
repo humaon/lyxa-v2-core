@@ -1,4 +1,4 @@
-import { prop, Ref, modelOptions, Severity, Index } from '@typegoose/typegoose';
+import { prop, Ref, modelOptions, Severity, index } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { LateOrderReason, OrderType, UrgentOrderReason } from '../../../utilities/enum';
 import { OrderCancel } from './embedded/order-cancel.model';
@@ -15,27 +15,16 @@ import { DeliveryFeeInformation } from './embedded/order-delivery-information.mo
 	},
 	options: { allowMixed: Severity.ALLOW },
 })
-@Index({ 'deliveryAddress.location': '2dsphere' })
-@Index({
-	shop: 1,
-	orderType: 1,
-	status: 1,
-	'statusTimeline.status': 1,
-	'statusTimeline.timestamp': 1,
-	deletedAt: 1,
-})
-@Index({ shop: 1, orderType: 1, status: 1, processedAt: 1, deletedAt: 1 })
-@Index({ shop: 1, orderType: 1, status: 1, 'deliveryAddress.location': 1, deletedAt: 1 })
-@Index({ shop: 1, orderType: 1, status: 1, deletedAt: 1 })
-@Index({
-	parent: 1,
-	orderType: 1,
-	status: 1,
-	'statusTimeline.status': 1,
-	'statusTimeline.timestamp': 1,
-	deletedAt: 1,
-})
-@Index({ parent: 1, orderType: 1, status: 1, processedAt: 1, deletedAt: 1 })
+@index({ 'deliveryAddress.location': '2dsphere' })
+@index({ user: 1, status: 1, processedAt: -1 })
+@index({ shop: 1, status: 1, processedAt: -1 })
+@index({ parent: 1, status: 1, processedAt: -1 })
+@index({ orderType: 1, status: 1, processedAt: -1 })
+@index({ orderType: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ itemType: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ shop: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ parent: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
+@index({ rider: 1, status: 1, isEndorseLossApplied: 1, processedAt: -1 })
 export class Order extends TimeStamps {
 	@prop({ required: true, type: String, unique: true })
 	public orderId: string;
@@ -94,5 +83,5 @@ export class Order extends TimeStamps {
 	public processedAt?: Date;
 
 	@prop({ type: Boolean, default: false })
-    public isOrderReviewed?: boolean;
+	public isOrderReviewed?: boolean;
 }

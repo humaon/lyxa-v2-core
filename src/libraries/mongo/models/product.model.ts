@@ -10,8 +10,8 @@ import { ProductModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'products' } })
 @Index({ name: 1, shop: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
-@Index({ shop: 1, shopCategory: 1, deletedAt: 1 })
-@Index({ shop: 1, isStockEnabled: 1, stockQuantity: 1, deletedAt: 1 })
+@Index({ shop: 1, shopCategory: 1 }, { partialFilterExpression: { deletedAt: null } })
+@Index({ shop: 1, isStockEnabled: 1, stockQuantity: 1 }, { partialFilterExpression: { deletedAt: null } })
 @pre<Product>('save', async function (next) {
 	// Only set sortingOrder if it's a new document or sortingOrder is not set
 	if (this.isNew || typeof this.sortingOrder === 'undefined') {

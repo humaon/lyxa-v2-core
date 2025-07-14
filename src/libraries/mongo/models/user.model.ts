@@ -1,4 +1,4 @@
-import { index, modelOptions, mongoose, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
+import { index, modelOptions, prop, Ref, ReturnModelType } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { CoreUser } from './core-user.model';
 import { Product } from './product.model';
@@ -10,6 +10,7 @@ import { OnlineStatus, ShopOnlineStatus, Status } from '../../../utilities/enum'
 import { OTPFields } from './embedded/otp-fields.model';
 
 @modelOptions({ schemaOptions: { collection: 'users' } })
+@index({ createdAt: 1, addresses: 1 })
 export class User extends TimeStamps {
 	@prop({ required: true, ref: () => CoreUser })
 	public coreUser!: Ref<CoreUser>;

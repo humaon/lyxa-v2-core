@@ -1,4 +1,4 @@
-import { modelOptions, prop, Ref } from '@typegoose/typegoose';
+import { index, modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Order } from './order.model';
 import { Shop } from './shop.model';
@@ -9,6 +9,8 @@ import { Admin } from './admin.model';
 import { Parent } from './parent.model';
 
 @modelOptions({ schemaOptions: { collection: 'financeSettlements' } })
+@index({ settlementType: 1, createdAt: -1 })
+@index({ accountType: 1, settlementType: 1, createdAt: -1 })
 export class FinanceSettlement extends TimeStamps {
 	@prop({ required: true, type: String, enum: AccountType })
 	public accountType!: AccountType;
