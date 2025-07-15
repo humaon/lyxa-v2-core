@@ -714,11 +714,26 @@ export enum SocketEventType {
 export enum Service {
 	LAUNDRY = 'Laundry',
 	PEST_CONTROL = 'Pest Control',
-	SALON = 'Salon'
+	SALON = 'Salon',
 }
 
 export enum TeamMemberStatus {
 	AVAILABLE = 'available',
 	BUSY = 'busy',
-	FULLY_BOOKED = 'fully_booked'
+	FULLY_BOOKED = 'fully_booked',
+}
+
+export enum ServiceOrderStatus {
+	PENDING = 'pending',
+	CONFIRMED = 'confirmed',
+	IN_PROGRESS = 'in_progress',
+	COMPLETED = 'completed',
+	CANCELLED = 'cancelled',
+	OVERDUE = 'overdue',
+}
+
+export enum ServiceOrderPriority {
+	NORMAL = 'normal',
+	URGENT = 'urgent',
+	FLAGGED = 'flagged'
 }
