@@ -186,6 +186,20 @@ export enum AdminLogsUpdatedFieldsType {
 	DELETE_DEFAULT_CHAT_MESSAGE = 'delete_default_chat_message',
 
 	CHANGE_IN_LYXA_PLUS_CONFIGURATION = 'change_in_lyxa_plux_configuration',
+
+	CHANGE_IN_BANNER_DISPLAY = 'change_in_banner_display',
+	CHANGE_IN_TAG_DISPLAY = 'change_in_tag_display',
+	CHANGE_IN_LIST_CONTAINER_DISPLAY = 'change_in_list_container_display',
+	CHANGE_IN_FILTER_CONTAINER_DISPLAY = 'change_in_filter_container_display',
+	CHANGE_IN_USER_APP_SECTIONS_DISPLAY = 'change_in_user_app_sections_display',
+	CHANGE_IN_FEATURED_SHOP_DISPLAY = 'change_in_featured_shop_display',
+
+	DELETE_BANNER_DISPLAY = 'delete_banner_display',
+	DELETE_TAG_DISPLAY = 'delete_tag_display',
+	DELETE_LIST_CONTAINER_DISPLAY = 'delete_list_container_display',
+	DELETE_FILTER_CONTAINER_DISPLAY = 'delete_filter_container_display',
+	DELETE_USER_APP_SECTION_DISPLAY = 'delete_user_app_section_display',
+	DELETE_FEATURED_SHOP_DISPLAY = 'delete_featured_shop_display'
 }
 
 export enum UserAppSectionType {
