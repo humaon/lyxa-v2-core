@@ -15,7 +15,7 @@ const {
 	BaseSchema: ActivityLogValidationSchema,
 } = schemaBuilder.getAllSchemas({ createdAt: true });
 
-type CreateActivityLogDTO = DTO<typeof ActivityLogValidationSchema>;
+export type CreateActivityLogDTO = DTO<typeof ActivityLogValidationSchema>;
 
 export class AdminActivityLogsEvent extends BaseEvent<Record<string, unknown>> {
 	constructor(payload: CreateActivityLogDTO) {
