@@ -7,7 +7,7 @@ export enum ProjectionType {
 }
 
 const excludedFieldsMap: Record<ProjectionType, string[]> = {
-	[ProjectionType.USER]: ['phoneOtpInfo fcmTokens'],
+	[ProjectionType.USER]: ['phoneOtpInfo', 'fcmTokens'],
 	[ProjectionType.SHOP]: ['fcmTokens'],
 	[ProjectionType.PARENT]: [],
 	[ProjectionType.RIDER]: ['password', 'fcmToken', 'forgetToken', 'forgetExpired'],
