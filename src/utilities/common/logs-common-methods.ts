@@ -1,3 +1,9 @@
+import { mongoose } from "@typegoose/typegoose";
+import { publishEvent } from "../../libraries/event";
+import { BaseEvent } from "../../libraries/event/BaseEvent";
+import { AdminActivityLogsEvent } from "../../libraries/event/events/admin-logs-event";
+import { AdminLogsUpdatedFieldsType } from "../enum";
+
 /**
 	 * Returns changed fields between two objects (shallow comparison).
 	 */
@@ -53,4 +59,20 @@
 		return Object.fromEntries(
 			Object.entries(changes).map(([key, value]) => [key, value[type]])
 		);
+	}
+
+	export async function publishAdminLogsEvent(payload: {
+		deletedBy: mongoose.Types.ObjectId;
+		updatedField: AdminLogsUpdatedFieldsType;
+		oldDoc: any;
+		newDoc: any;
+	}) {
+		const { deletedBy, updatedField, oldDoc, newDoc } = payload;
+		const adminActivityLogsEvent: BaseEvent<Record<string, unknown>> = new AdminActivityLogsEvent({
+			admin: deletedBy,
+			updatedField: updatedField,
+			oldDocument: oldDoc,
+			newDocument: newDoc,
+		});
+		await publishEvent(adminActivityLogsEvent);
 	}

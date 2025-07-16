@@ -19,9 +19,6 @@ export class CoreUser extends TimeStamps {
 	@prop({ required: true, type: String })
 	public countryISO2!: string;
 
-	@prop({ type: () => [String], default: [] })
-	public fcmTokens?: string[];
-
 	@prop({ type: String })
 	public profilePhoto?: string;
 
@@ -35,5 +32,5 @@ export class CoreUser extends TimeStamps {
 	public stripeCustomerId?: string;
 
 	@prop({ type: Number, default: 0 })
-	public RewardPoints?: number;
+	public rewardPoints?: number;
 }
