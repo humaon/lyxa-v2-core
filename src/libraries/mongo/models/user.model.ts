@@ -24,9 +24,6 @@ export class User extends TimeStamps {
 	@prop({ type: () => [UserAddress] })
 	public addresses?: UserAddress[];
 
-	@prop({ type: String, enum: Status, default: Status.ACTIVE })
-	public status?: Status;
-
 	@prop({ type: Number, default: 0 })
 	public orderCompleted?: number;
 
@@ -75,6 +72,9 @@ export class User extends TimeStamps {
 		default: OnlineStatus.OFFLINE,
 	})
 	public onlineStatus?: OnlineStatus;
+
+	@prop({ type: () => [String], default: [] })
+	public fcmTokens?: string[];
 
 	public static async updateWallet(this: ReturnModelType<typeof User>, userId: string, amount: number) {
 		return this.findByIdAndUpdate(userId, { $inc: { walletBalance: amount } }, { new: true });
