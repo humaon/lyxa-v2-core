@@ -6,7 +6,7 @@ export enum ProjectionType {
 	ADMIN = 'admin',
 }
 
-export const excludedFieldsMap: Record<ProjectionType, string[]> = {
+const excludedFieldsMap: Record<ProjectionType, string[]> = {
 	[ProjectionType.USER]: ['phoneOtpInfo fcmTokens'],
 	[ProjectionType.SHOP]: ['fcmTokens'],
 	[ProjectionType.PARENT]: [],
