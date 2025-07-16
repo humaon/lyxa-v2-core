@@ -1,3 +1,19 @@
+export enum ProjectionType {
+	USER = 'user',
+	SHOP = 'shop',
+	PARENT = 'parent',
+	RIDER = 'rider',
+	ADMIN = 'admin',
+}
+
+export const excludedFieldsMap: Record<ProjectionType, string[]> = {
+	[ProjectionType.USER]: ['phoneOtpInfo fcmTokens'],
+	[ProjectionType.SHOP]: ['fcmTokens'],
+	[ProjectionType.PARENT]: [],
+	[ProjectionType.RIDER]: ['password', 'fcmToken', 'forgetToken', 'forgetExpired'],
+	[ProjectionType.ADMIN]: [],
+};
+
 /**
  * Utility to exclude specific fields from a MongoDB projection/select object.
  *
@@ -27,7 +43,17 @@ function excludeFieldsFromProjection(
 	}, {});
 }
 
-// For user schema
-export function userExcludedFields(select: Record<string, any> | null | undefined): Record<string, 0 | 1> {
-	return excludeFieldsFromProjection(select, ['phoneOtpInfo']);
+/**
+ * Dynamically excludes fields from a projection based on model type.
+ *
+ * @param select - The existing MongoDB projection object.
+ * @param model - The model type (e.g., 'user', 'shop').
+ * @returns A new projection object with model-specific fields excluded.
+ */
+export function excludeFields(
+	select: Record<string, any> | null | undefined,
+	type: ProjectionType
+): Record<string, 0 | 1> {
+	const fieldsToExclude = excludedFieldsMap[type] || [];
+	return excludeFieldsFromProjection(select, fieldsToExclude);
 }
