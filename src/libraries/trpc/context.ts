@@ -1,9 +1,10 @@
 import { CreateHTTPContextOptions } from '@trpc/server/adapters/standalone';
+import type { NodeHTTPCreateContextFnOptions } from '@trpc/server/adapters/node-http';
 import type { CreateWSSContextFnOptions } from '@trpc/server/adapters/ws';
 import { AuthEntityType } from '../auth';
 import jwt from 'jsonwebtoken';
 import { TokenType } from '../auth';
-import { request } from 'http';
+import type { IncomingMessage, ServerResponse } from 'http';
 
 export interface EntityContext extends jwt.JwtPayload {
 	id: string;
@@ -19,29 +20,41 @@ export interface LyxaContextParams {
 	tokenRenewed?: boolean;
 }
 
+export interface LyxaHTTPContext extends LyxaContextParams {
+	req: IncomingMessage;
+	res: ServerResponse;
+}
+
+export interface LyxaWSContext extends LyxaContextParams {
+	req: any;
+	res: any;
+}
+
 export const createLyxaContext = async (
-	opts: CreateHTTPContextOptions
-): Promise<CreateHTTPContextOptions & LyxaContextParams> => {
+	opts: CreateHTTPContextOptions | NodeHTTPCreateContextFnOptions<IncomingMessage, ServerResponse>
+): Promise<LyxaHTTPContext> => {
 	return {
-		...opts,
 		entity: undefined,
 		requestId: undefined,
 		tokenType: undefined,
 		usedRefreshToken: false,
 		tokenRenewed: false,
+		req: opts.req,
+		res: opts.res,
 	};
 };
 
-export const createLyxaWsContext = async (opts: CreateWSSContextFnOptions) => {
+export const createLyxaWsContext = async (
+	opts: CreateWSSContextFnOptions
+): Promise<LyxaWSContext> => {
 	return {
-		...opts,
 		entity: undefined,
 		requestId: undefined,
 		tokenType: undefined,
 		usedRefreshToken: false,
 		tokenRenewed: false,
+		req: opts.req,
+		res: opts.res,
 	};
 };
-
 export type LyxaContext = Awaited<ReturnType<typeof createLyxaContext>>;
-export type LyxaWSContext = Awaited<ReturnType<typeof createLyxaWsContext>>;
