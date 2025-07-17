@@ -1,4 +1,4 @@
-import { prop, Ref, index, modelOptions, pre, post, Prop } from '@typegoose/typegoose';
+import { prop, Ref, index, modelOptions } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { User } from './user.model';
 import { Shop } from './shop.model';
@@ -29,8 +29,8 @@ export class Ticket extends TimeStamps {
 
 	@prop({ required: true, type: String, enum: TicketStatus, default: TicketStatus.PENDING })
 	public status!: TicketStatus;
- 
-	@Prop({ ref: () => DefaultChat, required: false })
+
+	@prop({ ref: () => DefaultChat, required: false })
 	public defaultMessage?: Ref<DefaultChat>;
 
 	@prop({ refPath: 'clientType', required: true })
@@ -69,6 +69,6 @@ export class Ticket extends TimeStamps {
 	@prop({ type: Number })
 	public agentScore?: number;
 
-	@Prop({ ref: () => TicketAction, required: true })
+	@prop({ ref: () => TicketAction, required: true })
 	public action?: Ref<TicketAction>;
 }
