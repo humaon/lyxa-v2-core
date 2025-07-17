@@ -712,9 +712,10 @@ export enum SocketEventType {
 }
 
 export enum Service {
-	LAUNDRY = 'Laundry',
-	PEST_CONTROL = 'Pest Control',
-	SALON = 'Salon',
+	CLEANING = 'cleaning',
+	LAUNDRY = 'laundry',
+	PEST_CONTROL = 'pest_control',
+	SALON = 'salon',
 }
 
 export enum TeamMemberStatus {
