@@ -738,3 +738,9 @@ export enum ServiceOrderPriority {
 	URGENT = 'urgent',
 	FLAGGED = 'flagged'
 }
+
+export enum TeamMemberRecurrencePattern {
+	DAILY = 'daily',
+	WEEKLY = 'weekly',
+	MONTHLY = 'monthly'
+}
