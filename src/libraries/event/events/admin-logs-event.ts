@@ -19,6 +19,6 @@ export type CreateActivityLogDTO = DTO<typeof ActivityLogValidationSchema>;
 
 export class AdminActivityLogsEvent extends BaseEvent<Record<string, unknown>> {
 	constructor(payload: CreateActivityLogDTO) {
-		super(PublishEventEnums.ADMIN_ACTIVITY_LOGS_EVENT, payload as Record<string, unknown>);
+		super(PublishEventEnums.ADMIN_ACTIVITY_LOGS_EVENT, payload as Record<string, unknown>);		
 	}
 }
