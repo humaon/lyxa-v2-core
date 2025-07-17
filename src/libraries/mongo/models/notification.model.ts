@@ -93,7 +93,7 @@ export class Notification extends TimeStamps {
 	public clickablePayout?: Ref<Payout>;
 
 	@prop({ ref: () => BOBFinance })
-	public clickableBOBFinance?: Ref<BOBFinance>;
+	public clickableBobFinance?: Ref<BOBFinance>;
 
 	@prop({ ref: () => RequestArea })
 	public clickableRequestArea?: Ref<RequestArea>;
