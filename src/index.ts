@@ -18,7 +18,7 @@ import { initEventBus, subscribeToEvent } from './libraries/event';
 import { SubscriptionRegistry } from './libraries/event/registry/SubscriptionRegistry';
 import { MapService, GoogleMapsService } from './libraries/map';
 import { CachedSettingsService } from './libraries/cache/settings';
-import { FCMService } from './libraries/firebase/fcmService';
+import { FCMService, FCMServiceForRider, FCMServiceForShop, FCMServiceForUser } from './libraries/firebase/fcmService';
 import { BullMQService } from './libraries/bullmq/bull-mq-service';
 
 export { ConfigurationOptions } from './libraries/configuration';
@@ -106,8 +106,15 @@ export async function registerLibraries(options?: ConfigurationOptions) {
 	Container.set(CachedSettingsService, settingsServiceInstance);
 
 	// Setup fcm service
-	const fcmServiceInstance = new FCMService();
+	const firebaseService = getLibraries().getFirebaseService();
+	const fcmServiceInstance = new FCMService(firebaseService.superApp);
+	const fcmServiceInstanceForUser = new FCMService(firebaseService.userApp);
+	const fcmServiceInstanceForRider = new FCMService(firebaseService.riderApp);
+	const fcmServiceInstanceForShop = new FCMService(firebaseService.shopApp);
 	Container.set(FCMService, fcmServiceInstance);
+	Container.set(FCMServiceForUser, fcmServiceInstanceForUser);
+	Container.set(FCMServiceForRider, fcmServiceInstanceForRider);
+	Container.set(FCMServiceForShop, fcmServiceInstanceForShop);
 
 	console.log('Initialized everything');
 
