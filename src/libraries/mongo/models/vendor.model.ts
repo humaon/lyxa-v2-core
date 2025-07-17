@@ -2,7 +2,6 @@ import { modelOptions, prop, Ref, Severity, Index, pre } from '@typegoose/typego
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Status } from '../../../utilities/enum';
 import { ShopDocument } from './embedded/shop-document.model';
-import { Parent } from './parent.model';
 import { Address } from './shared/address.model';
 import { WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
