@@ -105,6 +105,7 @@ import { TeamMember } from './team-member.model';
 import { ServiceOrder } from './service-order.model';
 import { TeamMemberReview } from './team-member-review.model';
 import { TeamMemberBlockedTime } from './team-member-blocked-time';
+import { Service } from './service.model'
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
