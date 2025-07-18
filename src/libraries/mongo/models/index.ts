@@ -103,6 +103,8 @@ import { ServiceCategory } from './service-category.model';
 import { ServicePackage } from './service-package.model';
 import { TeamMember } from './team-member.model';
 import { ServiceOrder } from './service-order.model';
+import { TeamMemberReview } from './team-member-review.model';
+import { TeamMemberBlockedTime } from './team-member-blocked-time';
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -523,3 +525,9 @@ export * from './team-member.model'
 
 export const ServiceOrderModel: ReturnModelType<typeof ServiceOrder> = getModelForClass(ServiceOrder)
 export * from './service-order.model'
+
+export const TeamMemberReviewModel: ReturnModelType<typeof TeamMemberReview> = getModelForClass(TeamMemberReview)
+export * from './team-member-review.model'
+
+export const TeamMemberBlockedTimeModel: ReturnModelType<typeof TeamMemberBlockedTime> = getModelForClass(TeamMemberBlockedTime)
+export * from './team-member-blocked-time'

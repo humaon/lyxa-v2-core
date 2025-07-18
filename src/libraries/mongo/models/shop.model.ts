@@ -102,9 +102,6 @@ export class Shop extends TimeStamps {
 	@prop({ required: true, type: Address })
 	public address!: Address;
 
-	@prop({ required: true, ref: () => Zone })
-	public zone!: Ref<Zone>;
-
 	@prop({ type: String })
 	public logo?: string;
 
