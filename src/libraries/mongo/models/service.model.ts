@@ -9,5 +9,5 @@ export class Service extends TimeStamps {
     public name!: string;
 
     @prop({ ref: () => Service })
-    public parent?: Ref<Service>
+    public parentService?: Ref<Service>
 }
