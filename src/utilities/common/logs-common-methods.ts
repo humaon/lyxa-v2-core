@@ -62,14 +62,14 @@ import { AdminLogsUpdatedFieldsType } from "../enum";
 	}
 
 	export async function publishAdminLogsEvent(payload: {
-		deletedBy: mongoose.Types.ObjectId;
+		admin: mongoose.Types.ObjectId;
 		updatedField: AdminLogsUpdatedFieldsType;
 		oldDoc: any;
 		newDoc: any;
 	}) {
-		const { deletedBy, updatedField, oldDoc, newDoc } = payload;
+		const { admin, updatedField, oldDoc, newDoc } = payload;
 		const adminActivityLogsEvent: BaseEvent<Record<string, unknown>> = new AdminActivityLogsEvent({
-			admin: deletedBy,
+			admin: admin,
 			updatedField: updatedField,
 			oldDocument: oldDoc,
 			newDocument: newDoc,

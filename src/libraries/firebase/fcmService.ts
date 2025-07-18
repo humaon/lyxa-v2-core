@@ -9,6 +9,10 @@ export interface FCMNotificationPayload {
 	data?: Record<string, string>;
 }
 
+export const FCMServiceForUser = 'fcm.service.user';
+export const FCMServiceForRider = 'fcm.service.rider';
+export const FCMServiceForShop = 'fcm.service.shop';
+
 @Service()
 export class FCMService {
 	private messaging!: messaging.Messaging;
