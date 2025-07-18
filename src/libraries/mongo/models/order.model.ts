@@ -84,4 +84,16 @@ export class Order extends TimeStamps {
 
 	@prop({ type: Boolean, default: false })
 	public isOrderReviewed?: boolean;
+
+	@prop({
+		type: Number,
+		required: true,
+		min: 1000,
+		max: 9999,
+		validate: {
+			validator: (v: number) => Number.isInteger(v),
+			message: 'Pin code must be an integer',
+		},
+	})
+	public pinCode!: number
 }
