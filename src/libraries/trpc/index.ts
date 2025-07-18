@@ -37,4 +37,5 @@ export const createCallerFactory = t.createCallerFactory;
 
 export type { inferRouterInputs, inferRouterOutputs } from '@trpc/server';
 export type { AnyTRPCRouter } from '@trpc/server';
+export { createHTTPHandler } from '@trpc/server/adapters/standalone';
 export type LyxaRouter = ReturnType<typeof createTRPCRouter>;
