@@ -69,6 +69,6 @@ export class Ticket extends TimeStamps {
 	@prop({ type: Number })
 	public agentScore?: number;
 
-	@prop({ ref: () => TicketAction, required: true })
+	@prop({ ref: () => TicketAction, required: false })
 	public action?: Ref<TicketAction>;
 }
