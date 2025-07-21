@@ -9,7 +9,8 @@ import {
 	refreshTokens,
 	handleTokenRenewal,
 } from '../../auth';
-import { AdminModel, UserModel } from '../../mongo/models';
+import { AdminModel, getCoreUserModel, UserModel } from '../../mongo/models';
+import { Status } from '../../../utilities/enum';
 
 interface AuthOptions {
 	entityTypes: AuthEntityType[];
@@ -49,9 +50,12 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 		let entity = await verifyAccessToken(entityTypes, accessToken);
 
 		if (entity?.type == 'USER') {
-			const user = await UserModel.findOne({ _id: entity.id });
+			const user = await getCoreUserModel().findOne({ _id: entity.parameters.coreUserId });
 			if (!user) {
 				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'User not found' });
+			}
+			if (user.status !== Status.ACTIVE) {
+				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'User is not active' });
 			}
 		}
 		if (entity?.type == 'CRM') {
@@ -59,7 +63,7 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 			if (!admin) {
 				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Admin not found' });
 			}
-			if (admin.status !== 'ACTIVE') {
+			if (admin.status !== Status.ACTIVE) {
 				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Admin is not active' });
 			}
 		}
