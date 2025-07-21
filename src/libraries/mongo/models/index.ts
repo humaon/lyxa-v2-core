@@ -105,6 +105,8 @@ import { TeamMember } from './team-member.model';
 import { ServiceOrder } from './service-order.model';
 import { TeamMemberReview } from './team-member-review.model';
 import { TeamMemberBlockedTime } from './team-member-blocked-time';
+import { Service } from './service.model'
+import { TicketAction } from './ticket-action.model';
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -505,6 +507,9 @@ export * from './chat-room.model';
 
 export * from './embedded/chat-participant.model';
 
+export const ServiceModel: ReturnModelType<typeof Service> = getModelForClass(Service);
+export * from './service.model'
+
 export const ServiceParentModel: ReturnModelType<typeof ServiceParent> = getModelForClass(ServiceParent);
 export * from './service-parent.model';
 
@@ -531,3 +536,6 @@ export * from './team-member-review.model'
 
 export const TeamMemberBlockedTimeModel: ReturnModelType<typeof TeamMemberBlockedTime> = getModelForClass(TeamMemberBlockedTime)
 export * from './team-member-blocked-time'
+
+export const TicketActionModel: ReturnModelType<typeof TicketAction> = getModelForClass(TicketAction);
+export * from './ticket-action.model';

@@ -199,7 +199,7 @@ export enum AdminLogsUpdatedFieldsType {
 	DELETE_LIST_CONTAINER_DISPLAY = 'delete_list_container_display',
 	DELETE_FILTER_CONTAINER_DISPLAY = 'delete_filter_container_display',
 	DELETE_USER_APP_SECTION_DISPLAY = 'delete_user_app_section_display',
-	DELETE_FEATURED_SHOP_DISPLAY = 'delete_featured_shop_display'
+	DELETE_FEATURED_SHOP_DISPLAY = 'delete_featured_shop_display',
 }
 
 export enum UserAppSectionType {
@@ -526,6 +526,7 @@ export enum RegularOrderStatus {
 	PREPARING = 'preparing',
 	READY_FOR_PICKUP = 'ready_to_pickup',
 	ON_THE_WAY = 'on_the_way',
+	REPLACEMENT_DROP_AND_PICKUP = 'replacement_drop_and_pickup',
 	DELIVERED = 'delivered',
 	CANCELLED = 'cancelled',
 }
@@ -736,11 +737,11 @@ export enum ServiceOrderStatus {
 export enum ServiceOrderPriority {
 	NORMAL = 'normal',
 	URGENT = 'urgent',
-	FLAGGED = 'flagged'
+	FLAGGED = 'flagged',
 }
 
 export enum TeamMemberRecurrencePattern {
 	DAILY = 'daily',
 	WEEKLY = 'weekly',
-	MONTHLY = 'monthly'
+	MONTHLY = 'monthly',
 }

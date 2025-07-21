@@ -1,6 +1,6 @@
 import { modelOptions, pre, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { BannerClickType, BannerLinkType, BannerUserType, ItemType, Status } from '../../../utilities/enum';
+import { BannerClickType, BannerLinkType, BannerUserType, ItemType, Status, UserAppSectionItemType } from '../../../utilities/enum';
 import { Shop } from './shop.model';
 import { Product } from './product.model';
 import { ListContainer } from './list-container.model';
@@ -42,7 +42,7 @@ export class Banner extends TimeStamps {
 	public image!: string;
 
 	@prop({ required: true, type: String, enum: ItemType })
-	public itemType!: ItemType;
+	public itemType!: UserAppSectionItemType;
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
 	public status?: Status;
