@@ -9,7 +9,7 @@ import {
 	refreshTokens,
 	handleTokenRenewal,
 } from '../../auth';
-import { UserModel } from '../../mongo/models';
+import { AdminModel, UserModel } from '../../mongo/models';
 
 interface AuthOptions {
 	entityTypes: AuthEntityType[];
@@ -25,7 +25,6 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 	const { entityTypes, allowRefreshToken = true, autoRefresh = true } = options;
 
 	return publicProcedure.use(async ({ ctx, next }) => {
-		console.log('from core ', ctx);
 		const authHeader = ctx.req.headers['authorization'];
 		const refreshTokenHeader = ctx.req.headers['x-refresh-token'];
 
@@ -55,8 +54,16 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'User not found' });
 			}
 		}
+		if (entity?.type == 'CRM') {
+			const admin = await AdminModel.findOne({ _id: entity.id });
+			if (!admin) {
+				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Admin not found' });
+			}
+			if (admin.status !== 'ACTIVE') {
+				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Admin is not active' });
+			}
+		}
 		if (entity) {
-			console.log(entity);
 			ctx.entity = entity;
 			ctx.tokenType = TokenType.ACCESS;
 			ctx.usedRefreshToken = false;
