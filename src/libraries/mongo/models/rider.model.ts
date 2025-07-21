@@ -69,8 +69,8 @@ export class Rider extends TimeStamps {
 	@prop({ type: String, enum: LiveStatus, default: LiveStatus.OFFLINE })
 	public liveStatus?: LiveStatus;
 
-	@prop({ type: () => [String], default: [] })
-	public fcmToken?: string[];
+	@prop({ type: () => String })
+	public fcmToken?: string;
 
 	@prop({ type: Date })
 	public lastLogin?: Date;
