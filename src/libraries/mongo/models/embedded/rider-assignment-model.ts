@@ -4,7 +4,7 @@ import { RiderAssignmentStatus } from '../../../../utilities/enum';
 
 export class RiderAssignment {
 	@prop({ required: true, ref: () => Rider })
-	rider?: Ref<Rider>;
+	rider!: Ref<Rider>;
 
 	@prop({
 		required: true,

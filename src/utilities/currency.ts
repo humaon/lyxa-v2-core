@@ -38,7 +38,7 @@ export const roundCurrency = async (
 	roundingFactor?: number
 ): Promise<number> => {
 	roundingFactor = roundingFactor ?? (await getRoundingFactor(currency));
-	return Math.round(amount / roundingFactor) * roundingFactor;
+	return Math.ceil(amount / roundingFactor) * roundingFactor;
 };
 
 export const convertToSecondary = async (
