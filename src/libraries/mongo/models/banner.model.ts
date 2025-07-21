@@ -65,7 +65,7 @@ export class Banner extends TimeStamps {
 	@prop({ ref: () => Shop })
 	public shop?: Ref<Shop>;
 
-	@prop({ required: true, ref: () => Zone, type: () => [String] })
+	@prop({ required: true, ref: () => Zone })
 	public zones!: Ref<Zone>[];
 
 	@prop({ ref: () => Product })
