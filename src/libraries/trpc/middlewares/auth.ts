@@ -59,7 +59,7 @@ export function createAuthenticatedProcedure(options: AuthOptions) {
 			}
 		}
 		if (entity?.type == 'CRM') {
-			const admin = await AdminModel.findOne({ _id: entity.id });
+			const admin = await AdminModel.findOne({ _id: entity.parameters.adminId });
 			if (!admin) {
 				throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Admin not found' });
 			}

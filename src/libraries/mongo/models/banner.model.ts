@@ -4,7 +4,7 @@ import { BannerClickType, BannerLinkType, BannerUserType, ItemType, Status, User
 import { Shop } from './shop.model';
 import { Product } from './product.model';
 import { ListContainer } from './list-container.model';
-import { BannerModel } from '.';
+import { BannerModel, Zone } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'banners' } })
 @pre<Banner>('save', async function (next) {
@@ -64,6 +64,9 @@ export class Banner extends TimeStamps {
 
 	@prop({ ref: () => Shop })
 	public shop?: Ref<Shop>;
+
+	@prop({ required: true, ref: () => Zone, type: () => [String] })
+	public zones!: Ref<Zone>[];
 
 	@prop({ ref: () => Product })
 	public product?: Ref<Product>;
