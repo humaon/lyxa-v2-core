@@ -13,7 +13,7 @@ interface RoleProtectedOptions {
 export function createRoleProtectedProcedure(options: RoleProtectedOptions) {
 	return createAuthenticatedProcedure({ entityTypes: options.entityTypes }).use(async ({ ctx, next }) => {
 		if (!ctx.entity) {
-			throw new TRPCError({ code: 'UNAUTHORIZED', message: 'User not authenticated' });
+			throw new TRPCError({ code: 'UNAUTHORIZED', message: 'User not authorized' });
 		}
 
 		const role = ctx.entity.parameters?.role;
