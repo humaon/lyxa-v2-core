@@ -3,8 +3,9 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { BannerClickType, BannerLinkType, BannerUserType, ItemType, Status, UserAppSectionItemType } from '../../../utilities/enum';
 import { Shop } from './shop.model';
 import { Product } from './product.model';
+import { Zone } from './zone.model';
 import { ListContainer } from './list-container.model';
-import { BannerModel, Zone } from '.';
+import { BannerModel } from '.';
 
 @modelOptions({ schemaOptions: { collection: 'banners' } })
 @pre<Banner>('save', async function (next) {
@@ -65,7 +66,7 @@ export class Banner extends TimeStamps {
 	@prop({ ref: () => Shop })
 	public shop?: Ref<Shop>;
 
-	@prop({ required: true, ref: () => Zone, type: () => [String] })
+	@prop({ required: true, ref: () => Zone })
 	public zones!: Ref<Zone>[];
 
 	@prop({ ref: () => Product })

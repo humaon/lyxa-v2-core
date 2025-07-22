@@ -34,3 +34,11 @@ export const t = initTRPC.context<LyxaContext>().create({
 export const publicProcedure = t.procedure;
 export const createTRPCRouter = t.router;
 export const createCallerFactory = t.createCallerFactory;
+
+export type { inferRouterInputs, inferRouterOutputs } from '@trpc/server';
+export type { AnyTRPCRouter } from '@trpc/server';
+export { createHTTPHandler } from '@trpc/server/adapters/standalone';
+export { observable } from '@trpc/server/observable';
+export { TRPCError } from '@trpc/server';
+
+export type LyxaRouter = ReturnType<typeof createTRPCRouter>;

@@ -12,6 +12,7 @@ import { RequestArea } from './request-area.model';
 import { Rider } from './rider.model';
 import { Shop } from './shop.model';
 import { User } from './user.model';
+import { Zone } from './zone.model';
 
 @modelOptions({ schemaOptions: { collection: 'notifications' } })
 @index(
@@ -46,6 +47,9 @@ export class Notification extends TimeStamps {
 
 	@prop({ type: String })
 	public sound?: string;
+
+	@prop({ ref: () => Zone, default: [] })
+	public zones?: Ref<Zone>[];
 
 	@prop({ required: true, type: String, enum: NotificationAccountType })
 	public accountType!: NotificationAccountType;
