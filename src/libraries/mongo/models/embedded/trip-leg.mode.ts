@@ -13,6 +13,9 @@ export class TripLeg {
 	@prop({ type: String })
 	address?: string;
 
+	@prop({ type: String })
+	addressDescription?: string;
+
 	@prop({ required: true, type: Number })
 	latitude?: number;
 
