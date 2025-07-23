@@ -1,5 +1,5 @@
 import { modelOptions, prop, Ref, Severity } from "@typegoose/typegoose";
-import { TeamMember } from "./team-member.model";
+import { Professional } from "./professional.model";
 import { User } from "./user.model";
 import { ServiceOrder } from "./service-order.model";
 import { ServicePackage } from "./service-package.model";
@@ -8,15 +8,15 @@ import mongoose from "mongoose";
 
 @modelOptions({
     schemaOptions: {
-        collection: "teamMemberReviews"
+        collection: "professionalReviews"
     },
     options: {
         allowMixed: Severity.ALLOW
     }
 })
-export class TeamMemberReview extends TimeStamps {
-    @prop({ ref: () => TeamMember, required: true })
-    public professional!: Ref<TeamMember>
+export class ProfessionalReview extends TimeStamps {
+    @prop({ ref: () => Professional, required: true })
+    public professional!: Ref<Professional>
 
     @prop({ ref: () => User, required: true })
     public user!: Ref<User>;

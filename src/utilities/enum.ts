@@ -509,6 +509,12 @@ export enum RiderBagSize {
 	LARGE = 'large',
 }
 
+export enum OrderSize {
+	SMALL = 'small',
+	MEDIUM = 'medium',
+	LARGE = 'large',
+}
+
 export enum Language {
 	EN = 'en',
 	AR = 'ar',
@@ -517,6 +523,7 @@ export enum Language {
 export enum OrderType {
 	REGULAR = 'regular',
 	COURIER = 'courier',
+	SHOP_COURIER = 'shop_courier',
 }
 
 export enum RegularOrderStatus {
@@ -533,6 +540,14 @@ export enum RegularOrderStatus {
 
 export enum CourierOrderStatus {
 	SCHEDULED = 'schedule',
+	PLACED = 'placed',
+	ACCEPTED_BY_RIDER = 'accepted_by_rider',
+	ON_THE_WAY = 'on_the_way',
+	DELIVERED = 'delivered',
+	CANCELLED = 'cancelled',
+}
+
+export enum ShopCourierOrderStatus {
 	PLACED = 'placed',
 	ACCEPTED_BY_RIDER = 'accepted_by_rider',
 	ON_THE_WAY = 'on_the_way',
@@ -712,6 +727,12 @@ export enum SocketEventType {
 	TICKET_NOTIFICATION = 'ticket.notification',
 }
 
+export enum ServiceCartStatus {
+	ACTIVE = 'active',
+	LOCKED = 'locked',
+	SUBMITTED = 'submitted',
+}
+
 export enum Service {
 	CLEANING = 'cleaning',
 	LAUNDRY = 'laundry',
@@ -719,7 +740,7 @@ export enum Service {
 	SALON = 'salon',
 }
 
-export enum TeamMemberStatus {
+export enum ProfessionalStatus {
 	AVAILABLE = 'available',
 	BUSY = 'busy',
 	FULLY_BOOKED = 'fully_booked',
@@ -740,7 +761,7 @@ export enum ServiceOrderPriority {
 	FLAGGED = 'flagged',
 }
 
-export enum TeamMemberRecurrencePattern {
+export enum ProfessionalRecurrencePattern {
 	DAILY = 'daily',
 	WEEKLY = 'weekly',
 	MONTHLY = 'monthly',

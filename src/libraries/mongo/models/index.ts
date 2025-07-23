@@ -1,3 +1,4 @@
+import { ServiceLineItem } from './service-line-item.model';
 import { RiderPayout } from './providers/rider-payout.model';
 import { ShopPayout } from './providers/shop-payout.model';
 import { getDiscriminatorModelForClass, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
@@ -95,18 +96,20 @@ import { Ticket } from './ticket.model';
 import { Message } from './message.model';
 import { AgentPerformance } from './agent-performance.model';
 import { Chatroom } from './chat-room.model';
-import {initializeRefreshTokenModel} from "../../auth";
+import { initializeRefreshTokenModel } from "../../auth";
 import { ServiceParent } from './service-parent.model';
 import { Vendor } from './vendor.model';
 import { VendorAccessControl } from './vendor-access-control.model';
 import { ServiceCategory } from './service-category.model';
 import { ServicePackage } from './service-package.model';
-import { TeamMember } from './team-member.model';
+import { Professional } from './professional.model';
 import { ServiceOrder } from './service-order.model';
-import { TeamMemberReview } from './team-member-review.model';
-import { TeamMemberBlockedTime } from './team-member-blocked-time';
+import { ProfessionalReview } from './professional-review.model';
+import { ProfessionalSchedule } from './professional-schedule';
 import { Service } from './service.model'
 import { TicketAction } from './ticket-action.model';
+import { ServiceCart } from './service-cart.model';
+import { ShopCourierOrder } from './providers/shop-courier.model';
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -379,9 +382,17 @@ export const CourierOrderModel: ReturnModelType<typeof CourierOrder> = getDiscri
 	CourierOrder,
 	OrderType.COURIER
 );
+
+export const ShopCourierOrderModel: ReturnModelType<typeof ShopCourierOrder> = getDiscriminatorModelForClass(
+	OrderModel,
+	ShopCourierOrder,
+	OrderType.SHOP_COURIER
+);
+
 export * from './order.model';
 export * from './providers/regular-order.model';
 export * from './providers/courier-order.model';
+export * from './providers/shop-courier.model';
 
 export const OrderDeliveryModel: ReturnModelType<typeof OrderDelivery> = getModelForClass(OrderDelivery);
 export * from './order-delivery.model';
@@ -520,22 +531,29 @@ export const VendorAccessControlModel: ReturnModelType<typeof VendorAccessContro
 export * from './vendor-access-control.model';
 
 export const ServiceCategoryModel: ReturnModelType<typeof ServiceCategory> = getModelForClass(ServiceCategory);
-export * from './service-category.model'; 
+export * from './service-category.model';
 
 export const ServicePackageModel: ReturnModelType<typeof ServicePackage> = getModelForClass(ServicePackage);
 export * from './service-package.model';
 
-export const TeamMemberModel: ReturnModelType<typeof TeamMember> = getModelForClass(TeamMember)
-export * from './team-member.model'
+export const ProfessionalModel: ReturnModelType<typeof Professional> = getModelForClass(Professional)
+export * from './professional.model'
+
+export const ServiceCartModel: ReturnModelType<typeof ServiceCart> = getModelForClass(ServiceCart);
+export * from './service-cart.model';
+
+export const ServiceLineItemModel: ReturnModelType<typeof ServiceLineItem> = getModelForClass(ServiceLineItem);
+export * from './service-line-item.model';
+
 
 export const ServiceOrderModel: ReturnModelType<typeof ServiceOrder> = getModelForClass(ServiceOrder)
 export * from './service-order.model'
 
-export const TeamMemberReviewModel: ReturnModelType<typeof TeamMemberReview> = getModelForClass(TeamMemberReview)
-export * from './team-member-review.model'
+export const ProfessionalReviewModel: ReturnModelType<typeof ProfessionalReview> = getModelForClass(ProfessionalReview)
+export * from './professional-review.model'
 
-export const TeamMemberBlockedTimeModel: ReturnModelType<typeof TeamMemberBlockedTime> = getModelForClass(TeamMemberBlockedTime)
-export * from './team-member-blocked-time'
+export const ProfessionalScheduleModel: ReturnModelType<typeof ProfessionalSchedule> = getModelForClass(ProfessionalSchedule)
+export * from './professional-schedule'
 
 export const TicketActionModel: ReturnModelType<typeof TicketAction> = getModelForClass(TicketAction);
 export * from './ticket-action.model';

@@ -10,4 +10,7 @@ export class Service extends TimeStamps {
 
     @prop({ ref: () => Service })
     public parentService?: Ref<Service>
+
+    @prop({ type: String })
+    public image?: string;
 }
