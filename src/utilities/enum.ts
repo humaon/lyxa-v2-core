@@ -712,6 +712,12 @@ export enum SocketEventType {
 	TICKET_NOTIFICATION = 'ticket.notification',
 }
 
+export enum ServiceCartStatus {
+	ACTIVE = 'active',
+	LOCKED = 'locked',
+	SUBMITTED = 'submitted',
+}
+
 export enum Service {
 	CLEANING = 'cleaning',
 	LAUNDRY = 'laundry',
