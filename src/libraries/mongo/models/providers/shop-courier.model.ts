@@ -26,6 +26,9 @@ export class ShopCourierOrder extends Order {
 	@prop({ type: String, enum: OrderSize })
 	public size?: OrderSize;
 
+	@prop({ required: true, _id: false, type: () => Customer })
+	public customer!: Customer;
+
 	@prop({ type: () => [CourierOrderStatusTimeline], default: [] })
 	public statusTimeline: CourierOrderStatusTimeline[];
 
