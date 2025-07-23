@@ -1,4 +1,4 @@
-import { prop } from '@typegoose/typegoose';
+import { prop, Ref } from '@typegoose/typegoose';
 
 import { Order } from '../order.model';
 import { ShopCourierOrderStatus, OrderType, OrderSize } from '../../../../utilities/enum';
@@ -16,6 +16,9 @@ export class Customer {
 
 export class ShopCourierOrder extends Order {
 	public orderType = OrderType.SHOP_COURIER as const;
+
+	@prop({ required: true, type: String, unique: true })
+	public shop!: Ref<Shop>;
 
 	@prop({ type: String, enum: ShopCourierOrderStatus, default: ShopCourierOrderStatus.PLACED })
 	public status: ShopCourierOrderStatus;
