@@ -11,9 +11,13 @@ import { RegularOrderFinance } from '../embedded/regular-order-finance.model';
 import { EndorseLoss } from '../embedded/order-cancel.model';
 import { ReplacementOrder } from '../embedded/replacement-order.model';
 import { LineItem } from '../line-item.model';
+import { User } from '../user.model';
 
 export class RegularOrder extends Order {
 	public orderType = OrderType.REGULAR as const;
+
+	@prop({ required: true, ref: () => User })
+	public user: Ref<User>;
 
 	@prop({ type: String, enum: RegularOrderStatus, default: RegularOrderStatus.PLACED })
 	public status: string;
@@ -73,12 +77,12 @@ export class RegularOrder extends Order {
 	public adjustedFinance?: RegularOrderFinance;
 
 	@prop({ type: Number })
-	public earnedLoyaltyPoints?: number
+	public earnedLoyaltyPoints?: number;
 
-	  @prop({
-		ref: ()=> LineItem,
+	@prop({
+		ref: () => LineItem,
 		foreignField: 'cart',
-		localField: 'cart'
+		localField: 'cart',
 	})
-	public lineItems: Ref<LineItem>[]
+	public lineItems: Ref<LineItem>[];
 }
