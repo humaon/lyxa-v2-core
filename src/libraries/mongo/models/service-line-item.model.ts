@@ -3,9 +3,7 @@ import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { ServiceCart } from './service-cart.model';
 import { User } from './user.model';
 import { Vendor } from './vendor.model';
-import { ServiceParent } from './service-parent.model';
 import { ServicePackage } from './service-package.model';
-import { ServiceCategory } from './service-category.model';
 
 /**
  * ServiceLineItem model - Represents individual items in a cart
@@ -34,12 +32,6 @@ export class ServiceLineItem extends TimeStamps {
 
 	@prop({ required: true, ref: () => Vendor })
 	public vendor!: Ref<Vendor>;
-
-	@prop({ required: true, ref: () => ServiceParent })
-	public parent!: Ref<ServiceParent>;
-
-	@prop({ required: true, ref: () => ServiceCategory })
-	public category!: Ref<ServiceCategory>;
 
 	@prop({ require: true, ref: () => ServicePackage })
 	public package!: Ref<ServicePackage>;
