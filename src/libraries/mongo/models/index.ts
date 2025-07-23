@@ -95,16 +95,16 @@ import { Ticket } from './ticket.model';
 import { Message } from './message.model';
 import { AgentPerformance } from './agent-performance.model';
 import { Chatroom } from './chat-room.model';
-import {initializeRefreshTokenModel} from "../../auth";
+import { initializeRefreshTokenModel } from "../../auth";
 import { ServiceParent } from './service-parent.model';
 import { Vendor } from './vendor.model';
 import { VendorAccessControl } from './vendor-access-control.model';
 import { ServiceCategory } from './service-category.model';
 import { ServicePackage } from './service-package.model';
-import { TeamMember } from './team-member.model';
+import { Professional } from './professional.model';
 import { ServiceOrder } from './service-order.model';
-import { TeamMemberReview } from './team-member-review.model';
-import { TeamMemberBlockedTime } from './team-member-blocked-time';
+import { ProfessionalReview } from './professional-review.model';
+import { ProfessionalSchedule } from './professional-schedule';
 import { Service } from './service.model'
 import { TicketAction } from './ticket-action.model';
 
@@ -520,22 +520,22 @@ export const VendorAccessControlModel: ReturnModelType<typeof VendorAccessContro
 export * from './vendor-access-control.model';
 
 export const ServiceCategoryModel: ReturnModelType<typeof ServiceCategory> = getModelForClass(ServiceCategory);
-export * from './service-category.model'; 
+export * from './service-category.model';
 
 export const ServicePackageModel: ReturnModelType<typeof ServicePackage> = getModelForClass(ServicePackage);
 export * from './service-package.model';
 
-export const TeamMemberModel: ReturnModelType<typeof TeamMember> = getModelForClass(TeamMember)
-export * from './team-member.model'
+export const ProfessionalModel: ReturnModelType<typeof Professional> = getModelForClass(Professional)
+export * from './professional.model'
 
 export const ServiceOrderModel: ReturnModelType<typeof ServiceOrder> = getModelForClass(ServiceOrder)
 export * from './service-order.model'
 
-export const TeamMemberReviewModel: ReturnModelType<typeof TeamMemberReview> = getModelForClass(TeamMemberReview)
-export * from './team-member-review.model'
+export const ProfessionalReviewModel: ReturnModelType<typeof ProfessionalReview> = getModelForClass(ProfessionalReview)
+export * from './professional-review.model'
 
-export const TeamMemberBlockedTimeModel: ReturnModelType<typeof TeamMemberBlockedTime> = getModelForClass(TeamMemberBlockedTime)
-export * from './team-member-blocked-time'
+export const ProfessionalScheduleModel: ReturnModelType<typeof ProfessionalSchedule> = getModelForClass(ProfessionalSchedule)
+export * from './professional-schedule'
 
 export const TicketActionModel: ReturnModelType<typeof TicketAction> = getModelForClass(TicketAction);
 export * from './ticket-action.model';

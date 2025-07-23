@@ -3,7 +3,7 @@ import { User } from "./user.model";
 import { Vendor } from "./vendor.model";
 import { ServicePackage } from "./service-package.model";
 import { ServiceOrderPriority, ServiceOrderStatus } from "../../../utilities/enum";
-import { TeamMember } from "./team-member.model";
+import { Professional } from "./professional.model";
 import { ServiceTimer } from "./embedded/service-timer.model";
 import { ServiceOrderFlag } from "./embedded/service-order-flag.model";
 
@@ -43,8 +43,8 @@ export class ServiceOrder {
     @prop({ type: String })
     public vendorNotes?: string;
 
-    @prop({ ref: () => TeamMember, default: [] })
-    public assignedProfessional?: Ref<TeamMember>[]
+    @prop({ ref: () => Professional, default: [] })
+    public assignedProfessional?: Ref<Professional>[]
 
     @prop({ type: () => ServiceTimer })
     public serviceTimer?: ServiceTimer
