@@ -725,7 +725,7 @@ export enum Service {
 	SALON = 'salon',
 }
 
-export enum TeamMemberStatus {
+export enum ProfessionalStatus {
 	AVAILABLE = 'available',
 	BUSY = 'busy',
 	FULLY_BOOKED = 'fully_booked',
@@ -746,7 +746,7 @@ export enum ServiceOrderPriority {
 	FLAGGED = 'flagged',
 }
 
-export enum TeamMemberRecurrencePattern {
+export enum ProfessionalRecurrencePattern {
 	DAILY = 'daily',
 	WEEKLY = 'weekly',
 	MONTHLY = 'monthly',
