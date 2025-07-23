@@ -39,8 +39,8 @@ export class ProfessionalSchedule {
     public recurrencePattern?: ProfessionalRecurrencePattern
 
     @prop({ enum: ProfessionalStatus })
-    public status?: string
+    public professionalStatus?: string
 
     @prop({ enum: ServiceOrderStatus, default: ServiceOrderStatus.PENDING })
-    serviceOderStatus!: ServiceOrderStatus
+    serviceOderStatus?: ServiceOrderStatus
 }
