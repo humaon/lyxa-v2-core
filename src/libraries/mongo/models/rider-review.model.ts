@@ -9,6 +9,6 @@ import { Rider } from './rider.model';
 	},
 })
 export class RiderReview extends BaseReview {
-	@prop({ required: true, Rider: () => Rider })
+	@prop({ required: true, ref: () => Rider })
 	public rider!: Ref<Rider>;
 }
