@@ -27,12 +27,9 @@ export class TeamMember {
   @prop({ ref: () => ServicePackage, default: [], type: [String] })
   public worksOn!: Ref<ServicePackage>[];
 
-  @prop({ default: false })
-  public isResponsible!: boolean;
-
   @prop({ default: 0 })
   public averageRating?: number;
 
-  @prop({ enum: TeamMemberStatus, default: 'available', })
+  @prop({ enum: TeamMemberStatus, default: TeamMemberStatus.AVAILABLE })
   public status?: string
 }

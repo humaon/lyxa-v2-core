@@ -26,7 +26,7 @@ export class ServicePackage extends TimeStamps {
     public secondaryPrice!: number;
 
     @prop({ required: true, type: Number, min: 0 })
-    public duration!: number;
+    public duration!: number;  // in hours
 
     @prop({ required: true, type: Number, min: 1 })
     public numberOfProfessionals!: number;
