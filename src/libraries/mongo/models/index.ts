@@ -1,3 +1,4 @@
+import { ServiceLineItem } from './service-line-item.model';
 import { RiderPayout } from './providers/rider-payout.model';
 import { ShopPayout } from './providers/shop-payout.model';
 import { getDiscriminatorModelForClass, getModelForClass, ReturnModelType } from '@typegoose/typegoose';
@@ -107,6 +108,7 @@ import { TeamMemberReview } from './team-member-review.model';
 import { TeamMemberBlockedTime } from './team-member-blocked-time';
 import { Service } from './service.model'
 import { TicketAction } from './ticket-action.model';
+import { ServiceCart } from './service-cart.model';
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -524,6 +526,12 @@ export * from './service-category.model';
 
 export const ServicePackageModel: ReturnModelType<typeof ServicePackage> = getModelForClass(ServicePackage);
 export * from './service-package.model';
+
+export const ServiceCartModel: ReturnModelType<typeof ServiceCart> = getModelForClass(ServiceCart);
+export * from './service-cart.model';
+
+export const ServiceLineItemModel: ReturnModelType<typeof ServiceLineItem> = getModelForClass(ServiceLineItem);
+export * from './service-line-item.model';
 
 export const TeamMemberModel: ReturnModelType<typeof TeamMember> = getModelForClass(TeamMember)
 export * from './team-member.model'
