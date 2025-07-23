@@ -1,7 +1,8 @@
 import { Index, modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
-import { Service, Status } from '../../../utilities/enum';
+import { Status } from '../../../utilities/enum';
 import { Vendor } from './vendor.model';
+import { Service } from './service.model';
 
 @modelOptions({ schemaOptions: { collection: 'serviceCategories' } })
 @Index(
@@ -12,8 +13,8 @@ export class ServiceCategory extends TimeStamps {
 	@prop({ required: true, type: String, trim: true, maxlength: 20 })
 	public name!: string;
 
-    @prop({ required: true, type: String, enum: Service })
-	public service!: string;
+    @prop({ required: true, type:()=> Service })
+	public service!: Ref<Service>
 
     @prop({ required: true, ref: () => Vendor })
     public vendor!: Ref<Vendor>;
