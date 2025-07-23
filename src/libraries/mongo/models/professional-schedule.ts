@@ -41,6 +41,6 @@ export class ProfessionalSchedule {
     @prop({ enum: ProfessionalStatus })
     public professionalStatus?: string
 
-    @prop({ enum: ServiceOrderStatus, default: ServiceOrderStatus.PENDING })
+    @prop({ enum: ServiceOrderStatus})
     serviceOderStatus?: ServiceOrderStatus
 }
