@@ -5,6 +5,7 @@ import { ShopCourierOrderStatus, OrderType, OrderSize } from '../../../../utilit
 import { CourierAddress } from '../shared/address.model';
 import { CourierOrderStatusTimeline } from '../embedded/status-timeline.model';
 import { CourierOrderFinance } from '../embedded/courier-order-finance.model';
+import { Shop } from '../shop.model';
 
 export class Customer {
 	@prop({ required: true, type: String })
@@ -17,7 +18,7 @@ export class Customer {
 export class ShopCourierOrder extends Order {
 	public orderType = OrderType.SHOP_COURIER as const;
 
-	@prop({ required: true, type: String, unique: true })
+	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
 
 	@prop({ type: String, enum: ShopCourierOrderStatus, default: ShopCourierOrderStatus.PLACED })
