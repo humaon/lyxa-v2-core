@@ -1,9 +1,10 @@
-import { prop } from '@typegoose/typegoose';
+import { prop, Ref } from '@typegoose/typegoose';
 import { Order } from '../order.model';
 import { CourierOrderStatus, CourierServiceType, OrderType } from '../../../../utilities/enum';
 import { CourierAddress } from '../shared/address.model';
 import { CourierOrderStatusTimeline } from '../embedded/status-timeline.model';
 import { CourierOrderFinance } from '../embedded/courier-order-finance.model';
+import { User } from '../user.model';
 
 class CourierItem {
 	@prop({ required: true })
@@ -30,6 +31,9 @@ class CourierItem {
 
 export class CourierOrder extends Order {
 	public orderType = OrderType.COURIER as const;
+
+	@prop({ required: true, ref: () => User })
+	public user: Ref<User>;
 
 	@prop({ type: String, enum: CourierOrderStatus, default: CourierOrderStatus.PLACED })
 	public status: CourierOrderStatus;
