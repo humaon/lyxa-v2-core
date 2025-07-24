@@ -1,7 +1,7 @@
 import { CourierOrderStatus, RegularOrderStatus } from "./enum";
 
 // Order mapping with numeric values for easy comparison
-const REGULAR_ORDER_STATUS_MAP: Record<RegularOrderStatus, number> = {
+export const REGULAR_ORDER_STATUS_MAP: Record<RegularOrderStatus, number> = {
 	[RegularOrderStatus.SCHEDULED]: 1,
 	[RegularOrderStatus.PLACED]: 2,
 	[RegularOrderStatus.ACCEPTED_BY_RIDER]: 3,
@@ -12,7 +12,7 @@ const REGULAR_ORDER_STATUS_MAP: Record<RegularOrderStatus, number> = {
 	[RegularOrderStatus.DELIVERED]: 8,
 	[RegularOrderStatus.CANCELLED]: 99, 
 };
-const COURIER_ORDER_STATUS_MAP: Record<CourierOrderStatus, number> = {
+export const COURIER_ORDER_STATUS_MAP: Record<CourierOrderStatus, number> = {
 	[CourierOrderStatus.SCHEDULED]: 1,
 	[CourierOrderStatus.PLACED]: 2,
 	[CourierOrderStatus.ACCEPTED_BY_RIDER]: 3,
