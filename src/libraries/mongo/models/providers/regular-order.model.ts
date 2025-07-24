@@ -20,7 +20,7 @@ export class RegularOrder extends Order {
 	public user: Ref<User>;
 
 	@prop({ type: String, enum: RegularOrderStatus, default: RegularOrderStatus.PLACED })
-	public status: string;
+	public status: RegularOrderStatus;
 
 	@prop({ type: () => [RegularOrderStatusTimeline], default: [] })
 	public statusTimeline: RegularOrderStatusTimeline[];
