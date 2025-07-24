@@ -109,6 +109,7 @@ import { ProfessionalSchedule } from './professional-schedule';
 import { Service } from './service.model'
 import { TicketAction } from './ticket-action.model';
 import { ServiceCart } from './service-cart.model';
+import { ShopCourierOrder } from './providers/shop-courier.model';
 
 // Regular models (using standard getModelForClass)
 export const ActivityLogModel: ReturnModelType<typeof ActivityLog> = getModelForClass(ActivityLog);
@@ -381,9 +382,17 @@ export const CourierOrderModel: ReturnModelType<typeof CourierOrder> = getDiscri
 	CourierOrder,
 	OrderType.COURIER
 );
+
+export const ShopCourierOrderModel: ReturnModelType<typeof ShopCourierOrder> = getDiscriminatorModelForClass(
+	OrderModel,
+	ShopCourierOrder,
+	OrderType.SHOP_COURIER
+);
+
 export * from './order.model';
 export * from './providers/regular-order.model';
 export * from './providers/courier-order.model';
+export * from './providers/shop-courier.model';
 
 export const OrderDeliveryModel: ReturnModelType<typeof OrderDelivery> = getModelForClass(OrderDelivery);
 export * from './order-delivery.model';

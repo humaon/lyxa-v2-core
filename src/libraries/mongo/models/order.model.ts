@@ -32,11 +32,11 @@ export class Order extends TimeStamps {
 	@prop({ type: String, enum: OrderType, default: OrderType.REGULAR })
 	public orderType?: OrderType;
 
-	@prop({ required: true, ref: () => User })
-	public user: Ref<User>;
-
 	@prop({ ref: () => Rider, index: true })
 	public rider?: Ref<Rider>;
+
+	@prop({ ref: () => Rider })
+	public supportRiders?: Ref<Rider>[];
 
 	@prop({ type: () => DeliveryFeeInformation })
 	public deliveryFeeInformation?: DeliveryFeeInformation;
@@ -95,5 +95,5 @@ export class Order extends TimeStamps {
 			message: 'Pin code must be an integer',
 		},
 	})
-	public pinCode!: number
+	public pinCode!: number;
 }
