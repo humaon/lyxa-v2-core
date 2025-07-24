@@ -34,7 +34,7 @@ export class ServiceLineItem extends TimeStamps {
 	public vendor!: Ref<Vendor>;
 
 	@prop({ require: true, ref: () => ServicePackage })
-	public package!: Ref<ServicePackage>;
+	public servicePackage!: Ref<ServicePackage>;
 
 	@prop({ min: 1, default: 1 })
 	public quantity?: number;
