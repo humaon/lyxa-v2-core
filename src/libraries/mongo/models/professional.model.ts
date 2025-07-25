@@ -1,7 +1,7 @@
 import { prop, Ref, modelOptions } from '@typegoose/typegoose';
 import { Vendor } from './vendor.model';
 import { ServicePackage } from './service-package.model';
-import { ProfessionalStatus} from '../../../utilities/enum';
+import { ProfessionalStatus, Status } from '../../../utilities/enum';
 
 
 @modelOptions({ schemaOptions: { collection: 'professionals', timestamps: true } })
@@ -15,7 +15,7 @@ export class Professional {
   @prop({ required: true, unique: true })
   public phoneNumber!: string;
 
-  @prop({ required: true ,unique: true})
+  @prop({ required: true, unique: true })
   public email!: string;
 
   @prop()
@@ -24,12 +24,13 @@ export class Professional {
   @prop({ ref: () => Vendor, required: true })
   public vendor!: Ref<Vendor>;
 
-  @prop({ ref: () => ServicePackage, default: [], type: [String] })
+  @prop({ ref: () => ServicePackage, default: [] })
   public worksOn!: Ref<ServicePackage>[];
 
   @prop({ default: 0 })
   public averageRating?: number;
 
-  @prop({ enum: ProfessionalStatus, default: ProfessionalStatus.AVAILABLE })
-  public status?: string
+  @prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
+  public status!: Status;
+
 }
