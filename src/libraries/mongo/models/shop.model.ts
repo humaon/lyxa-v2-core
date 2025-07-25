@@ -7,7 +7,6 @@ import { Parent } from './parent.model';
 import { Address } from './shared/address.model';
 import { StartEndTime, WorkHourSetting } from './shared/work-hour.model';
 import { Tag } from './tag.model';
-import { Zone } from './zone.model';
 import { DeliveryInfo } from './embedded/delivery-info.model';
 import { ShopModel } from '.';
 import slugify from 'slugify';
