@@ -12,10 +12,10 @@ export class Professional {
   @prop({ required: true })
   public image!: string;
 
-  @prop({ required: true, unique: false })
+  @prop({ required: true, unique: true })
   public phoneNumber!: string;
 
-  @prop({ required: true })
+  @prop({ required: true ,unique: true})
   public email!: string;
 
   @prop()

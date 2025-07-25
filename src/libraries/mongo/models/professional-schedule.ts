@@ -1,6 +1,6 @@
 import { modelOptions, prop, Ref } from "@typegoose/typegoose";
 import { Professional } from "./professional.model";
-import { ProfessionalRecurrencePattern, ProfessionalStatus, ServiceOrderStatus, Status } from "../../../utilities/enum";
+import { ProfessionalRecurrencePattern, ProfessionalScheduleType, ProfessionalStatus, ServiceOrderStatus, Status } from "../../../utilities/enum";
 import { ServiceOrder } from "./service-order.model";
 import { ServicePackage } from "./service-package.model";
 
@@ -28,7 +28,7 @@ export class ProfessionalSchedule {
     @prop({ ref: () => ServiceOrder })
     public serviceOrder?: Ref<ServiceOrder>
 
-    @prop({ ref: () => ServicePackage})
+    @prop({ ref: () => ServicePackage })
     public servicePackage?: Ref<ServicePackage>
 
 
@@ -38,10 +38,7 @@ export class ProfessionalSchedule {
     @prop({ enum: ProfessionalRecurrencePattern })
     public recurrencePattern?: ProfessionalRecurrencePattern
 
-    @prop({ enum: ProfessionalStatus })
-    public professionalStatus?: string
+    @prop({ type: String, required: true, enum: ProfessionalScheduleType })
+    public type!: ProfessionalScheduleType
 
-
-    @prop({ enum: ServiceOrderStatus})
-    serviceOderStatus?: ServiceOrderStatus
 }

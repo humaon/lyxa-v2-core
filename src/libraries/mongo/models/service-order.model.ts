@@ -43,8 +43,8 @@ export class ServiceOrder {
     @prop({ type: String })
     public vendorNotes?: string;
 
-    @prop({ ref: () => Professional, default: [] })
-    public assignedProfessional?: Ref<Professional>[]
+    @prop({ ref: () => Professional })
+    public assignedProfessional?: Ref<Professional>
 
     @prop({ type: () => ServiceTimer })
     public serviceTimer?: ServiceTimer
