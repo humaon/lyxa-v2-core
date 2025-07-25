@@ -6,8 +6,9 @@ import { Shop } from './shop.model';
 import { UserAddress } from './shared/address.model';
 import { Coupon } from './coupon.model';
 import { Subscription } from './subscription.model';
-import { OnlineStatus, ShopOnlineStatus, Status } from '../../../utilities/enum';
+import { OnlineStatus } from '../../../utilities/enum';
 import { OTPFields } from './embedded/otp-fields.model';
+import { GeoLocation } from './shared/geo-location.model';
 
 @modelOptions({ schemaOptions: { collection: 'users' } })
 @index({ createdAt: 1, addresses: 1 })
@@ -21,8 +22,11 @@ export class User extends TimeStamps {
 	@prop({ type: () => [String], ref: () => Shop })
 	public favoriteShops?: Ref<Shop>[];
 
-	@prop({ type: () => [UserAddress] })
+	@prop({ type: () => [UserAddress], default: [] })
 	public addresses?: UserAddress[];
+
+	@prop({ type: GeoLocation }) // Last order location for finding user zone
+	public location?: GeoLocation;
 
 	@prop({ type: Number, default: 0 })
 	public orderCompleted?: number;
