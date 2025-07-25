@@ -766,3 +766,9 @@ export enum ProfessionalRecurrencePattern {
 	WEEKLY = 'weekly',
 	MONTHLY = 'monthly',
 }
+
+
+export enum ProfessionalScheduleType {
+	 BLOCK = 'block',
+	 ORDER = 'order'
+}
