@@ -35,9 +35,6 @@ export class Order extends TimeStamps {
 	@prop({ ref: () => Rider, index: true })
 	public rider?: Ref<Rider>;
 
-	@prop({ ref: () => Rider })
-	public supportRiders?: Ref<Rider>[];
-
 	@prop({ type: () => DeliveryFeeInformation })
 	public deliveryFeeInformation?: DeliveryFeeInformation;
 
