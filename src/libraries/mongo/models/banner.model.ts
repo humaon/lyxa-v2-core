@@ -42,7 +42,7 @@ export class Banner extends TimeStamps {
 	@prop({ required: true, type: String })
 	public image!: string;
 
-	@prop({ required: true, type: String, enum: ItemType })
+	@prop({ required: true, type: String, enum: UserAppSectionItemType })
 	public itemType!: UserAppSectionItemType;
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })
