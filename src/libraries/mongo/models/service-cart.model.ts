@@ -24,7 +24,7 @@ import { UserAddress } from './shared/address.model';
 	{
 		unique: true,
 		partialFilterExpression: {
-			status: { $in: [] },
+			status: { $in: [ServiceCartStatus.ACTIVE, ServiceCartStatus.LOCKED] },
 			deletedAt: null,
 		},
 	}
