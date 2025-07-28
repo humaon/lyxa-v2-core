@@ -25,6 +25,9 @@ export class ShopCourierOrder extends Order {
 	@prop({ ref: () => Rider })
 	public supportRiders?: Ref<Rider>[];
 
+	@prop({ type: Number, default: 0 })
+	public supportRidersRequested?: number;
+
 	@prop({ type: String, enum: ShopCourierOrderStatus, default: ShopCourierOrderStatus.PLACED })
 	public status: ShopCourierOrderStatus;
 

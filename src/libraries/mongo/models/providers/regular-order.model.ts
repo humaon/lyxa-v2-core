@@ -23,6 +23,9 @@ export class RegularOrder extends Order {
 	@prop({ ref: () => Rider })
 	public supportRiders?: Ref<Rider>[];
 
+	@prop({ type: Number, default: 0 })
+	public supportRidersRequested?: number;
+
 	@prop({ type: String, enum: RegularOrderStatus, default: RegularOrderStatus.PLACED })
 	public status: RegularOrderStatus;
 
