@@ -10,7 +10,8 @@ export enum AuthEntityType {
 	SELLER = 'SELLER',
 	DELIVERY_BOY = 'DELIVERY_BOY',
 	CRM = 'CRM',
-	VENDOR = 'VENDOR'
+	VENDOR = 'VENDOR',
+	PROFESSIONAL = 'PROFESSIONAL'
 }
 
 export enum TokenType {
