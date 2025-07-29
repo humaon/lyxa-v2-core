@@ -717,6 +717,8 @@ export enum UserRef {
 	ADMIN = 'Admin',
 	SHOP = 'Shop',
 	RIDER = 'Rider',
+	VENDOR = 'Vendor',
+	PROFESSIONAL = 'Professional'
 }
 
 export enum ChatroomType {
