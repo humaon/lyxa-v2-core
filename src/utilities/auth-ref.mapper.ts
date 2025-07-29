@@ -6,5 +6,6 @@ export const AuthEntityToUserRefMap: Record<AuthEntityType, UserRef> = {
 	[AuthEntityType.SELLER]: UserRef.SHOP,
 	[AuthEntityType.DELIVERY_BOY]: UserRef.RIDER,
 	[AuthEntityType.CRM]: UserRef.ADMIN,
-	[AuthEntityType.VENDOR]: UserRef.SHOP,
+	[AuthEntityType.VENDOR]: UserRef.VENDOR,
+	[AuthEntityType.PROFESSIONAL]: UserRef.PROFESSIONAL
 };
