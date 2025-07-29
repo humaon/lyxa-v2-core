@@ -82,6 +82,9 @@ export class Order extends TimeStamps {
 	@prop({ type: Boolean, default: false })
 	public isOrderReviewed?: boolean;
 
+	@prop({ type: Boolean, default: false })
+	public isReviewNotificationSent?: boolean;
+
 	@prop({
 		type: Number,
 		required: true,
