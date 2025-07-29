@@ -35,7 +35,10 @@ export class ServicePackage extends TimeStamps {
     public description?: string;
 
     @prop({ type: String })
-    public image?: string;
+    public image!: string;
+
+    @prop({ type: String, maxlength: 250})
+    public vendorNotes?: string;
 
     @prop({ ref: () => ServicePackage, default: [], type: [String] })
     public addons?: Ref<ServicePackage>[];
