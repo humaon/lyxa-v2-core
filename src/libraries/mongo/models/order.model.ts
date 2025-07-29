@@ -35,9 +35,6 @@ export class Order extends TimeStamps {
 	@prop({ ref: () => Rider, index: true })
 	public rider?: Ref<Rider>;
 
-	@prop({ ref: () => Rider })
-	public supportRiders?: Ref<Rider>[];
-
 	@prop({ type: () => DeliveryFeeInformation })
 	public deliveryFeeInformation?: DeliveryFeeInformation;
 
@@ -84,6 +81,9 @@ export class Order extends TimeStamps {
 
 	@prop({ type: Boolean, default: false })
 	public isOrderReviewed?: boolean;
+
+	@prop({ type: Boolean, default: false })
+	public isReviewNotificationSent?: boolean;
 
 	@prop({
 		type: Number,

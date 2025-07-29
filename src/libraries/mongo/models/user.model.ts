@@ -11,6 +11,7 @@ import { OTPFields } from './embedded/otp-fields.model';
 import { GeoLocation } from './shared/geo-location.model';
 
 @modelOptions({ schemaOptions: { collection: 'users' } })
+@index({ location: '2dsphere' })
 @index({ createdAt: 1, addresses: 1 })
 export class User extends TimeStamps {
 	@prop({ required: true, ref: () => CoreUser })

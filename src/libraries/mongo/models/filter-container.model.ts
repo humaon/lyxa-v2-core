@@ -40,7 +40,7 @@ export class FilterContainer extends TimeStamps {
 	@prop({ required: true, type: [String] })
 	public deals!: string[]; // e.g., "5", "10", "20", "30", "double_menu"
 
-	@prop({ type: String, enum: ItemType })
+	@prop({ type: String, enum: UserAppSectionItemType })
 	public itemType?: UserAppSectionItemType;
 
 	@prop({ type: String, enum: Status, default: Status.ACTIVE })

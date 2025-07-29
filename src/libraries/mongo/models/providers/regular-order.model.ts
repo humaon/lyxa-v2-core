@@ -12,12 +12,19 @@ import { EndorseLoss } from '../embedded/order-cancel.model';
 import { ReplacementOrder } from '../embedded/replacement-order.model';
 import { LineItem } from '../line-item.model';
 import { User } from '../user.model';
+import { Rider } from '../rider.model';
 
 export class RegularOrder extends Order {
 	public orderType = OrderType.REGULAR as const;
 
 	@prop({ required: true, ref: () => User })
 	public user: Ref<User>;
+
+	@prop({ ref: () => Rider })
+	public supportRiders?: Ref<Rider>[];
+
+	@prop({ type: Number, default: 0 })
+	public supportRidersRequested?: number;
 
 	@prop({ type: String, enum: RegularOrderStatus, default: RegularOrderStatus.PLACED })
 	public status: RegularOrderStatus;

@@ -6,6 +6,7 @@ import { CourierAddress } from '../shared/address.model';
 import { CourierOrderStatusTimeline } from '../embedded/status-timeline.model';
 import { CourierOrderFinance } from '../embedded/courier-order-finance.model';
 import { Shop } from '../shop.model';
+import { Rider } from '../rider.model';
 
 export class Customer {
 	@prop({ required: true, type: String })
@@ -20,6 +21,12 @@ export class ShopCourierOrder extends Order {
 
 	@prop({ required: true, ref: () => Shop })
 	public shop!: Ref<Shop>;
+
+	@prop({ ref: () => Rider })
+	public supportRiders?: Ref<Rider>[];
+
+	@prop({ type: Number, default: 0 })
+	public supportRidersRequested?: number;
 
 	@prop({ type: String, enum: ShopCourierOrderStatus, default: ShopCourierOrderStatus.PLACED })
 	public status: ShopCourierOrderStatus;
