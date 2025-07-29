@@ -3,7 +3,8 @@ export enum AccountType {
 	SHOP = 'shop',
 	RIDER = 'rider',
 	COMPANY = 'company',
-	VENDOR = 'vendor'
+	VENDOR = 'vendor',
+	PROFESSIONAL = 'professional'
 }
 
 export enum Status {
