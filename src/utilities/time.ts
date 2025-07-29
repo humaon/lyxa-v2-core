@@ -5,7 +5,7 @@ import timezone from 'dayjs/plugin/timezone';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-export const LyxaTimezone = dayjs.tz.guess();
+export const LyxaTimezone = 'Asia/Dhaka';
 
 // input: timeStr: 1500
 // output: 1200
