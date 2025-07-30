@@ -1,8 +1,16 @@
-import { prop, Ref, modelOptions } from '@typegoose/typegoose';
+import { prop, Ref, modelOptions, pre } from '@typegoose/typegoose';
 import { Vendor } from './vendor.model';
 import { ServicePackage } from './service-package.model';
 import { ProfessionalStatus, Status } from '../../../utilities/enum';
+import { hashPassword } from '../../../utilities/common/password';
 
+
+@pre<Professional>('save', async function (next) {
+  if (this.isModified('password')) {
+    this.password = await hashPassword(this.password)
+  }
+  next()
+})
 
 @modelOptions({ schemaOptions: { collection: 'professionals', timestamps: true } })
 export class Professional {
@@ -35,5 +43,4 @@ export class Professional {
 
   @prop({ required: true, type: String, enum: Status, default: Status.ACTIVE })
   public status!: Status;
-
 }
