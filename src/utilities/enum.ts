@@ -608,6 +608,7 @@ export enum SettlementType {
 	SETTLE_PAYOUT = 'settle_payout',
 	ORDER_REFUND = 'order_refund',
 	TOP_UP = 'top_up',
+	WALLET_TOP_UP = 'wallet_top_up',
 }
 
 export enum AddRemoveCreditSettlementType {
