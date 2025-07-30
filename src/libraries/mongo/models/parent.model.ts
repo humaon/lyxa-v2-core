@@ -62,4 +62,10 @@ export class Parent extends TimeStamps {
 		match: { deletedAt: null },
 	})
 	public shopCount?: number;
+
+	@prop({ type: Boolean, default: false })
+	public allowTakingOrders?: boolean;
+
+	@prop({ type: Boolean, default: false })
+	public showCustomerNumber?: boolean;
 }
