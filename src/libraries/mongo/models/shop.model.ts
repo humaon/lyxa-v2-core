@@ -192,4 +192,7 @@ export class Shop extends TimeStamps {
 
 	@prop({ default: 0, type: () => Number })
 	public customersCount?: number;
+
+	@prop({ default: 0, type: () => Number })
+	public vat_reg_number?: number;
 }
