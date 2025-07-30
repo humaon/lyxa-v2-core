@@ -64,9 +64,6 @@ export class Parent extends TimeStamps {
 	public shopCount?: number;
 
 	@prop({ type: Boolean, default: false })
-	public chargeServiceFee?: boolean;
-
-	@prop({ type: Boolean, default: false })
 	public allowTakingOrders?: boolean;
 
 	@prop({ type: Boolean, default: false })
