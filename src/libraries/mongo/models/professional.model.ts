@@ -18,6 +18,9 @@ export class Professional {
   @prop({ required: true, unique: true })
   public email!: string;
 
+  @prop({ type: String })
+  public password!: string;
+
   @prop()
   public nationality?: string;
 
