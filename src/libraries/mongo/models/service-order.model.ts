@@ -6,6 +6,7 @@ import { ServiceOrderPriority, ServiceOrderStatus } from "../../../utilities/enu
 import { Professional } from "./professional.model";
 import { ServiceTimer } from "./embedded/service-timer.model";
 import { ServiceOrderFlag } from "./embedded/service-order-flag.model";
+import { ServiceCart } from "./service-cart.model";
 
 @modelOptions({
     schemaOptions: {
@@ -21,6 +22,9 @@ export class ServiceOrder {
 
     @prop({ ref: () => Vendor, required: true })
     public vendor!: Ref<Vendor>
+
+    @prop({ ref: () => ServiceCart, required: true })
+    public cart!: Ref<ServiceCart>
 
     @prop({ ref: () => ServicePackage, required: true })
     public package!: Ref<ServicePackage>
