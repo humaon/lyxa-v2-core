@@ -1,6 +1,5 @@
 import { prop } from '@typegoose/typegoose';
-import { ProductDietaryType, ProductType } from '../../../../utilities/enum';
-import { ProductNutrition } from './product-nutrition.model';
+import { ProductType } from '../../../../utilities/enum';
 
 export class ProductSnap {
 	@prop({ required: true, type: String })
@@ -22,35 +21,5 @@ export class ProductSnap {
 	public description?: string;
 
 	@prop({ type: Boolean, default: false })
-	public isNutritionEnabled?: boolean;
-
-	@prop({ type: Number })
-	public nutritionPackSize?: number;
-
-	@prop({ type: String })
-	public nutritionPackSizeUnit?: string;
-
-	@prop({ type: [ProductNutrition], default: [] })
-	public nutritions?: ProductNutrition[];
-
-	@prop({ type: [String], enum: ProductDietaryType, default: [] })
-	public dietaryTypes?: ProductDietaryType[];
-
-	@prop({ type: Number })
-	public storedTemperature?: number;
-
-	@prop({ type: Boolean, default: false })
 	public isDrinkIncluded?: boolean;
-
-	@prop({ type: Boolean, default: false })
-	public isLargeItem?: boolean;
-
-	@prop({ type: Boolean, default: false })
-	public isPreOrderEnabled?: boolean;
-
-	@prop({ type: Number })
-	public numberOfPreparingHours?: number;
-
-	@prop({ type: String })
-	public note?: string;
 }
