@@ -2,10 +2,12 @@ import { modelOptions, prop, Ref } from "@typegoose/typegoose";
 import { User } from "./user.model";
 import { Vendor } from "./vendor.model";
 import { ServicePackage } from "./service-package.model";
-import { ServiceOrderPriority, ServiceOrderStatus } from "../../../utilities/enum";
+import { PaymentMethod, ServiceOrderPriority, ServiceOrderStatus } from "../../../utilities/enum";
 import { Professional } from "./professional.model";
 import { ServiceTimer } from "./embedded/service-timer.model";
 import { ServiceOrderFlag } from "./embedded/service-order-flag.model";
+import { ServiceCart } from "./service-cart.model";
+import { PaymentInformation } from "./embedded/payment-infromation.model";
 
 @modelOptions({
     schemaOptions: {
@@ -21,6 +23,9 @@ export class ServiceOrder {
 
     @prop({ ref: () => Vendor, required: true })
     public vendor!: Ref<Vendor>
+
+    @prop({ ref: () => ServiceCart, required: true })
+    public cart!: Ref<ServiceCart>
 
     @prop({ ref: () => ServicePackage, required: true })
     public package!: Ref<ServicePackage>
@@ -69,4 +74,17 @@ export class ServiceOrder {
 
     @prop()
     public overdueAt?: Date;
+
+   // @prop({type: ServiceOrderFinance})       // financials service will be added later
+   // public finance: ServiceOrderFinance   
+
+    @prop({ default: false })
+	public isPaid!: boolean;
+
+    @prop({ enum: PaymentMethod, type: String })
+    public paymentMethod?: PaymentMethod;
+
+    @prop({ type: () => PaymentInformation })
+    public paymentInformation?: PaymentInformation;
+
 }
