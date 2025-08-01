@@ -10,6 +10,7 @@ import { Shop } from './shop.model';
 import { Parent } from './parent.model';
 import { Category } from './category.model';
 import { Marketing } from './marketing.model';
+import { ProductSnap } from './embedded/product-snap.model';
 
 /**
  * LineItem model - Represents individual items in a cart
@@ -51,6 +52,9 @@ export class LineItem extends TimeStamps {
 	@prop({ required: true, ref: () => Product })
 	public product!: Ref<Product>;
 
+	@prop({ type: ProductSnap })
+	public productSnap?: ProductSnap;
+
 	@prop({ ref: () => Marketing, default: [] })
 	public marketings?: Ref<Marketing>[];
 
@@ -69,7 +73,7 @@ export class LineItem extends TimeStamps {
 	@prop({ type: () => [String], default: [] })
 	public removedIngredients?: string[];
 
-	@prop()
+	@prop({ type: String })
 	public specialInstructions?: string;
 
 	@prop({ type: mongoose.Schema.Types.Mixed })
