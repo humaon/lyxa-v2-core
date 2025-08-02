@@ -27,6 +27,7 @@ export class CachedSettingsService {
 
 	async updateSettings(): Promise<string> {
 		const key = getSettingsKey();
+		console.log(key);
 		await this.redisService.deleteCachedObject(key);
 		return 'Settings cache cleared successfully';
 	}
